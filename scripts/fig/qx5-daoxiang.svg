@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="540" viewBox="0 0 760 540">
+<defs><marker id="ah" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#7C6D5C"/></marker></defs>
+<rect x="10" y="16" width="740" height="508" fill="#F7F4EE" stroke="#7C6D5C" stroke-width="1.0"/>
+<rect x="22" y="28" width="716" height="484" fill="none" stroke="#DCD5C8" stroke-width="0.8"/>
+<text x="380" y="52" font-size="15" fill="#25211D" text-anchor="middle" font-family="Noto Serif CJK SC, Noto Serif SC, Songti SC, serif" letter-spacing="3">图五　发趣道相·三发心递升</text>
+<line x1="230" y1="66" x2="530" y2="66" stroke="#994433" stroke-width="1.0"/>
+<rect x="110" y="320" width="170" height="64" fill="#F7F4EE" stroke="#7C6D5C" stroke-width="1.0"/>
+<text x="195" y="346" font-size="12" fill="#25211D" text-anchor="middle" font-family="Noto Serif CJK SC, Noto Serif SC, Songti SC, serif">信成就发心</text>
+<text x="195" y="366" font-size="9" fill="#9A9186" text-anchor="middle" font-family="Noto Serif CJK SC, Noto Serif SC, Songti SC, serif">万劫入正定聚</text>
+<rect x="295" y="248" width="170" height="64" fill="#F7F4EE" stroke="#7C6D5C" stroke-width="1.0"/>
+<text x="380" y="274" font-size="12" fill="#25211D" text-anchor="middle" font-family="Noto Serif CJK SC, Noto Serif SC, Songti SC, serif">解行发心</text>
+<text x="380" y="294" font-size="9" fill="#9A9186" text-anchor="middle" font-family="Noto Serif CJK SC, Noto Serif SC, Songti SC, serif">六度离相，深解现前</text>
+<rect x="480" y="176" width="170" height="64" fill="#F7F4EE" stroke="#7C6D5C" stroke-width="1.0"/>
+<text x="565" y="202" font-size="12" fill="#25211D" text-anchor="middle" font-family="Noto Serif CJK SC, Noto Serif SC, Songti SC, serif">证发心</text>
+<text x="565" y="222" font-size="9" fill="#9A9186" text-anchor="middle" font-family="Noto Serif CJK SC, Noto Serif SC, Songti SC, serif">证真如，名法身</text>
+<line x1="280" y1="330" x2="295" y2="286" stroke="#7C6D5C" stroke-width="1.0" marker-end="url(#ah)"/>
+<line x1="465" y1="258" x2="480" y2="214" stroke="#7C6D5C" stroke-width="1.0" marker-end="url(#ah)"/>
+<line x1="60" y1="444" x2="700" y2="444" stroke="#7C6D5C" stroke-width="0.9" stroke-dasharray="3,3"/>
+<text x="380" y="470" font-size="13" fill="#25211D" text-anchor="middle" font-family="Noto Serif CJK SC, Noto Serif SC, Songti SC, serif" letter-spacing="1">由信而解行，由解行而证法身</text>
+</svg>

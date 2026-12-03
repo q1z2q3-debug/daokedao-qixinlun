@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23994433'/%3E%3Ctext x='32' y='46' font-size='30' text-anchor='middle' fill='%23F7F4EE' font-family='serif'%3E%E4%BF%A1%3C/text%3E%3C/svg%3E">
+<title>润泽说 道可道之起信论 · 阅读版</title>
+<style>
+:root{--paper:#F7F4EE;--paper2:#FCFAF6;--ink:#25211D;--ink2:#3B352F;--ochre:#994433;--brown:#7C6D5C;--line:#DCD5C8;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:"Noto Serif SC","Songti SC","Source Han Serif SC",serif;
+  -webkit-font-smoothing:antialiased;line-height:1.95;}
+.page{max-width:780px;margin:0 auto;padding:56px 28px 80px;}
+
+.toc{background:var(--paper2);border:1px solid var(--line);padding:22px 24px;margin-bottom:52px;}
+.toc h4{margin:0 0 14px;font-size:13px;letter-spacing:.22em;color:var(--brown);font-weight:400;}
+.toc ol{list-style:none;margin:0;padding:0;}
+.toc li a{display:flex;gap:9px;align-items:baseline;text-decoration:none;color:var(--ink);
+  font-size:14px;padding:5px 0;border-bottom:1px dotted #E4DDD0;}
+.toc li a:hover{color:var(--ochre);}
+.toc li.wide a{border-bottom:1px solid #E4DDD0;margin-top:6px;color:var(--brown);letter-spacing:.06em;}
+.toc i{font-style:normal;font-size:11.5px;color:var(--ochre);min-width:20px;text-align:right;}
+
+.toc .search{position:relative;margin:0 0 12px;}
+.toc .search input{width:100%;padding:9px 12px;font-size:14.5px;color:var(--ink);
+  background:var(--paper);border:1px solid var(--line);border-radius:6px;font-family:inherit;}
+.toc .search input:focus{outline:none;border-color:var(--ochre);}
+.sr{position:absolute;left:0;right:0;top:100%;margin-top:6px;background:var(--paper2);border:1px solid var(--line);
+  border-radius:6px;box-shadow:0 6px 18px rgba(60,45,30,.14);max-height:320px;overflow:auto;z-index:30;}
+.sr a{display:block;padding:8px 12px;text-decoration:none;color:var(--ink2);font-size:14px;border-bottom:1px dotted #EAE3D6;}
+.sr a:hover{background:#F1EAE0;color:var(--ochre);}
+.sr a .ss{display:block;font-size:12px;color:var(--brown);}
+.sr .none{padding:10px 12px;font-size:13px;color:var(--brown);}
+
+details.vol{border-top:1px solid #EAE3D6;}
+details.vol:first-of-type{border-top:none;}
+details.vol summary{cursor:pointer;list-style:none;display:flex;justify-content:flex-start;align-items:baseline;
+  gap:8px;padding:11px 2px;font-size:15px;font-weight:600;letter-spacing:.12em;color:var(--ink);}
+details.vol summary::before{content:"▾";color:var(--ochre);font-size:12px;}
+details.vol:not([open]) summary::before{content:"▸";}
+details.vol summary em{font-style:normal;font-size:12px;color:var(--brown);letter-spacing:.05em;margin-left:auto;}
+details.vol ol{padding:2px 0 8px 26px;}
+.toc li a{display:flex;gap:9px;align-items:baseline;text-align:left;}
+.toc li a span{flex:1;}
+.ltag{display:inline-block;margin:2px 0 0;font-size:12px;font-weight:400;letter-spacing:.14em;color:var(--ochre);background:#F1EAE0;border:1px solid var(--line);border-radius:2px;padding:2px 10px;}
+.lead{margin:2px 0 24px;padding:12px 16px;background:#FBF3EE;border-left:2px solid var(--ochre);font-size:15.5px;color:var(--brown);line-height:1.85;}
+.ldesc{margin:6px 2px 10px;font-size:12.5px;color:var(--brown);line-height:1.7;}
+.line-nav{margin-top:20px;border-top:1px solid var(--line);padding-top:12px;}
+.line-head{font-size:12px;letter-spacing:.22em;color:var(--brown);margin:0 0 10px;}
+ol.wide-list{list-style:none;margin:10px 0 0;padding:0;border-top:1px solid #EAE3D6;}
+ol.wide-list li.wide a{margin-top:0;}
+
+#progress{position:fixed;top:0;left:0;height:2.5px;background:var(--ochre);width:0;z-index:50;}
+
+h2{font-size:24px;font-weight:700;letter-spacing:.06em;margin:56px 0 24px;
+  padding-top:20px;border-top:1px solid var(--line);}
+h2::before{content:"";display:block;width:30px;height:2px;background:var(--ochre);margin:0 0 16px;}
+h2.part{display:flex;flex-direction:column;gap:6px;padding-top:26px;margin-top:72px;}
+h2.part::before{margin-bottom:14px;}
+h2.part .pn{font-size:13px;font-weight:400;letter-spacing:.3em;color:var(--brown);}
+h2.part .pt{font-size:27px;letter-spacing:.1em;}
+h3{font-size:15px;font-weight:600;letter-spacing:.14em;color:var(--ochre);
+  margin:30px 0 10px;display:flex;align-items:center;gap:10px;}
+h3::after{content:"";flex:1;height:1px;background:#EAE3D6;}
+
+p{margin:0 0 1.02em;font-size:17px;color:var(--ink2);text-align:justify;}
+ul{margin:0 0 16px;padding-left:0;list-style:none;}
+li{font-size:16.5px;color:var(--ink2);margin-bottom:8px;padding-left:16px;position:relative;text-align:justify;}
+li::before{content:"";position:absolute;left:0;top:.85em;width:5px;height:5px;background:#C9B7A4;border-radius:50%;}
+ol{margin:0 0 16px;padding-left:1.8em;}
+ol li{padding-left:0;}
+ol li::before{content:none;}
+
+blockquote.sutra{margin:24px 0 28px;padding:18px 22px;background:#FBF3EE;
+  border-left:3px solid var(--ochre);}
+blockquote.sutra p{margin:0 0 .62em;font-size:16px;line-height:2.05;color:#4A4139;letter-spacing:.03em;}
+blockquote.sutra p:last-child{margin-bottom:0;}
+blockquote.sutra p strong{color:var(--ochre);font-weight:600;}
+
+table.t{width:100%;border-collapse:collapse;margin:14px 0 26px;font-size:14px;}
+table.t th,table.t td{border:1px solid var(--line);padding:9px 11px;text-align:left;
+  vertical-align:top;line-height:1.72;word-break:break-word;}
+table.t th{background:#F1EAE0;font-weight:600;color:var(--ink);}
+table.t td{color:var(--ink2);}
+
+.fig-todo{margin:10px 0;font-size:13.5px;color:var(--brown);letter-spacing:.08em;
+  padding:18px;border:1px dashed var(--line);text-align:center;}
+.foot{margin-top:68px;padding-top:24px;border-top:1px solid var(--line);text-align:center;
+  font-size:13px;color:var(--brown);letter-spacing:.1em;line-height:2.1;}
+
+@media (max-width:640px){
+  .page{padding:30px 17px 54px;}
+  h2.part .pt{font-size:22px;}
+  h2{font-size:21px;margin-top:42px;}
+  p{font-size:16px;}
+  li{font-size:15.3px;}
+  input{font-size:16px;}
+  .toc li a{min-height:44px;align-items:center;padding:10px 0;}
+  .line-head{font-size:13px;}
+  .ldesc{font-size:13.5px;line-height:1.8;}
+  table.t{font-size:13px;display:block;overflow-x:auto;white-space:nowrap;}
+}
+
+.cover{position:relative;margin-bottom:44px;padding:78px 46px 56px;min-height:560px;display:flex;flex-direction:column;justify-content:center;overflow:hidden;
+  border:1px solid var(--line);background:radial-gradient(130% 90% at 50% 0%,#FCFAF6 0%,#F7F4EE 62%,#F1EADB 100%);}
+.cover::before{content:"";position:absolute;inset:13px;border:1px solid #E0D6C4;pointer-events:none;}
+.cover::after{content:"";position:absolute;inset:18px;border:1px solid #EFE7D8;pointer-events:none;}
+.cover .series{font-size:11.5px;letter-spacing:.52em;color:var(--brown);text-align:center;}
+.cover .stage{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;margin-top:30px;}
+.cover .gatha{writing-mode:vertical-rl;font-size:14px;line-height:2.5;letter-spacing:.2em;color:#6E6153;}
+.cover .gatha.l{justify-self:start;text-align:left;}
+.cover .gatha.r{justify-self:end;text-align:left;}
+.cover .center{text-align:center;}
+.cover h1{writing-mode:vertical-rl;font-size:54px;font-weight:700;letter-spacing:.2em;line-height:1.35;
+  margin:0 auto;color:var(--ink);}
+.cover .sub{margin-top:18px;font-size:13px;color:var(--brown);letter-spacing:.14em;}
+.cover .tag{display:inline-block;margin-top:12px;padding:2px 10px;font-size:11.5px;letter-spacing:.4em;
+  color:var(--ochre);border:1px solid #D8B9AE;}
+.cover .seal{width:46px;height:46px;margin:22px auto 0;background:var(--ochre);color:#FCFAF6;
+  display:grid;place-items:center;font-size:17px;letter-spacing:0;box-shadow:0 0 0 3px #F7F4EE,0 0 0 4px #E2D5C0;}
+.cover .meta{margin-top:30px;padding-top:16px;border-top:1px solid #E6DECF;
+  font-size:11.5px;color:#9C8E7C;letter-spacing:.16em;text-align:center;}
+.cover .meta span:not(:last-child)::after{content:"　·　";color:#C4B9A8;}
+
+.frontis{position:relative;margin:0 0 46px;padding:72px 40px 56px;border:1px solid var(--line);
+  background:var(--paper2);text-align:center;}
+.frontis .fseries{font-size:11.5px;letter-spacing:.5em;color:var(--brown);}
+.frontis .ftitle{font-size:34px;font-weight:700;letter-spacing:.28em;margin:26px 0 10px;color:var(--ink);}
+.frontis .fsub{font-size:13.5px;color:var(--brown);letter-spacing:.16em;}
+.frontis .frule{width:46px;height:1px;background:#C8B79F;margin:30px auto 26px;}
+.frontis .fname{font-size:15px;letter-spacing:.4em;color:var(--ink);}
+.frontis .fmeta{margin-top:26px;font-size:12px;line-height:2.35;color:#8E8071;letter-spacing:.1em;}
+.frontis .fseal{width:34px;height:34px;margin:30px auto 0;background:none;border:1px solid var(--ochre);
+  color:var(--ochre);display:grid;place-items:center;font-size:13px;letter-spacing:.02em;}
+
+figure.fig{margin:34px 0 38px;padding:0;}
+figure.fig img,figure.fig svg{display:block;width:100%;height:auto;border:1px solid var(--line);background:var(--paper2);}
+figure.fig figcaption{margin-top:11px;font-size:12.5px;line-height:1.9;color:var(--brown);text-align:center;letter-spacing:.06em;}
+figure.fig figcaption span{color:#9C8E7C;}
+
+figure.fig .fig-bg{width:100%;background-size:100% 100%;background-repeat:no-repeat;
+  background-position:center;border:1px solid var(--line);background-color:var(--paper2);
+  box-shadow:0 1px 4px rgba(60,45,30,.08);}
+figure.fig svg{display:none;}
+.cover .meta{line-height:2;}
+.cover .meta span{display:inline-block;margin:2px 0;}
+</style>
+</head>
+<body>
+<div class="page">
+    <section class="cover">
+    <div class="series">润 泽 说 · 道 可 道</div>
+    <div class="stage">
+      <div class="gatha l">不觉还觉<br>信入修行</div>
+      <div class="center">
+        <h1>起信</h1>
+        <div class="sub">《大乘起信论》通释</div>
+        <div class="tag">一 卷 七 节</div>
+        <div class="seal">信</div>
+      </div>
+      <div class="gatha r">一心二门<br>真如生灭</div>
+    </div>
+    <div class="meta"><span>梁真谛译 · 唐实叉难陀译 会勘</span><span>一心二门 · 三大熏习</span><span>四信五行 · 三贤十地</span><span>二〇二六年十二月</span></div>
+  </section>
+
+  <div class="frontis">
+  <div class="fseries">润 泽 说 · 道 可 道</div>
+  <div class="ftitle">起信</div>
+  <div class="fsub">《大乘起信论》通释</div>
+  <div class="frule"></div>
+  <div class="fname">润泽　著</div>
+  <div class="fmeta">底本　梁·真谛译一卷、唐·实叉难陀译二卷，两译会勘并列（CBETA 编号待核）<br>体例　一卷 · 义理分节 · 每节七段 · 历代诸说小栏<br>参证　楞伽藏识 · 楞严真心 · 坛经自性<br>版本　v0.1.0 · 二〇二六年十二月</div>
+  <div class="fseal">信</div>
+</div>
+
+  <nav class="toc"><h4>目　录</h4><div class="search"><input id="q" type="text" autocomplete="off" placeholder="检索名相、人物、概念…"><div class="sr" id="sr" hidden></div></div>
+<div class="line-nav"><p class="line-head">循主线读</p><details class="vol linevol" open><summary>立纲<em>2 节</em></summary><p class="ldesc">因缘与立义：归敬造论因缘，立一心二门三大总纲，全论由是而开。</p><ol><li><a href="#第一节-因缘分"><i>1</i><span>因缘分</span></a></li>
+<li><a href="#第二节-立义分"><i>2</i><span>立义分</span></a></li></ol></details>
+<details class="vol linevol" open><summary>显义<em>3 节</em></summary><p class="ldesc">解释分：开真如生灭二门，辨和合熏习，对治邪执，明发趣道相位次。</p><ol><li><a href="#第三节-解释分显示正义"><i>3</i><span>解释分·显示正义</span></a></li>
+<li><a href="#第四节-解释分对治邪执"><i>4</i><span>解释分·对治邪执</span></a></li>
+<li><a href="#第五节-解释分分别发趣道相"><i>5</i><span>解释分·分别发趣道相</span></a></li></ol></details>
+<details class="vol linevol" open><summary>修行<em>2 节</em></summary><p class="ldesc">行果与劝修：四信五行、往生方便，结劝持说、利益回向。</p><ol><li><a href="#第六节-修行信心分"><i>6</i><span>修行信心分</span></a></li>
+<li><a href="#第七节-劝修利益分"><i>7</i><span>劝修利益分</span></a></li></ol></details></div>
+<ol class="wide-list"><li class="wide"><a href="#第一节-因缘分"><i>·</i><span>第一节 因缘分</span></a></li>
+<li class="wide"><a href="#第二节-立义分"><i>·</i><span>第二节 立义分</span></a></li>
+<li class="wide"><a href="#第三节-解释分显示正义"><i>·</i><span>第三节 解释分·显示正义</span></a></li>
+<li class="wide"><a href="#第四节-解释分对治邪执"><i>·</i><span>第四节 解释分·对治邪执</span></a></li>
+<li class="wide"><a href="#第五节-解释分分别发趣道相"><i>·</i><span>第五节 解释分·分别发趣道相</span></a></li>
+<li class="wide"><a href="#第六节-修行信心分"><i>·</i><span>第六节 修行信心分</span></a></li>
+<li class="wide"><a href="#第七节-劝修利益分"><i>·</i><span>第七节 劝修利益分</span></a></li>
+<li class="wide"><a href="#第一节-因缘分"><i>·</i><span>第1节　因缘分</span></a></li>
+<li class="wide"><a href="#第二节-立义分"><i>·</i><span>第2节　立义分</span></a></li>
+<li class="wide"><a href="#第三节-解释分显示正义"><i>·</i><span>第3节　解释分·显示正义</span></a></li>
+<li class="wide"><a href="#第四节-解释分对治邪执"><i>·</i><span>第4节　解释分·对治邪执</span></a></li>
+<li class="wide"><a href="#第五节-解释分分别发趣道相"><i>·</i><span>第5节　解释分·分别发趣道相</span></a></li>
+<li class="wide"><a href="#第六节-修行信心分"><i>·</i><span>第6节　修行信心分</span></a></li>
+<li class="wide"><a href="#第七节-劝修利益分"><i>·</i><span>第7节　劝修利益分</span></a></li></ol></nav>
+  <main><h1 id="润泽说-道可道之起信论">润泽说 道可道之起信论</h1>
+<h3 id="前言-一心开二门真如与生灭的和合相">前言　一心开二门：真如与生灭的和合相</h3> <h3 id="一源流与定位">一、源流与定位</h3>
+<p>《大乘起信论》传为马鸣菩萨造，南朝梁·真谛译（一卷）；另有唐·实叉难陀重译本（二卷）。全论以「一心二门」为纲：一心者，如来藏心，含摄一切世间、出世间法；二门者，心真如门（清净、不生不灭）与心生灭门（随缘、生灭流转）。真如随缘成生灭，生灭不离真如，二者非一非异，和合名为阿赖耶识。</p>
+<p>本书定位：真常唯心系枢纽论典。上承《楞伽》藏识与真心不一不异之辨，下启《楞严》常住真心、《坛经》自性印心；把「真心与妄识是什么关系、如何不觉还觉」讲成一套由体起用、从还归源的框架。</p>
+<blockquote class="sutra">
+<p>说明：本稿为基线骨架
+v0.1.0。经文底本、逐段深解、历代诸说待可靠文本源核入后回填；义理断语为通释稿，待作者定见复核。</p>
+</blockquote>
+<h3 id="二两译会勘口径已定">二、两译会勘口径（已定）</h3> <ul>
+<li>底本取舍采
+<strong>A3：两译会勘并列，不立主从</strong>。真谛译（梁译）与实叉难陀译（唐译）异文并列对照；文义顺畅者旁注，不专从一译。</li>
+<li>经文引文（blockquote
+底本）存原字；释文、名相、表格、图注用今字。异体字全局校订时跳过引文行。</li>
+<li>两译 CBETA 经号：真谛译 T1666、实叉难陀译
+T1667；大正藏册号待核，不写死。</li>
+</ul>
+<h3 id="三真伪与考辨另置附录不入正文">三、真伪与考辨（另置附录，不入正文）</h3>
+<p>此论在近代有真伪之辨：传统传马鸣造、真谛译；近代梁启超、望月信亨、欧阳竟无（支那内学院）等有疑伪之辨，印顺《起信论讲记》亦有重新审定。本书采
+<strong>B1：两存并陈</strong>——正文不以真伪之争破义，造译者归属与近代考辨另置附录；疑义诸说在附录并陈存疑，不混正文。此与系列「被否定稿另库存疑、不毁不混」的规矩一致。</p>
+<h3 id="四本书读法循二门辨真心落回自心">四、本书读法：循二门辨真心，落回自心</h3> <p>本书读法仍循系列三层：</p>
+<ul>
+<li><strong>第一层 ·
+字上探究</strong>：一心、二门、三大、真如、生灭、无明熏习、不觉还觉、四信五行等核心名相，先查梵文原词、汉译流变、古义勘正，不以后世义训倒灌。</li>
+<li><strong>第二层 ·
+由名入义、由义入心</strong>：名相落到当下这一念，勘验妄识如何起、真心如何在。</li>
+<li><strong>第三层 ·
+连名相也不必抓</strong>：得意忘言，此层不入纸面，只在修证处验。</li>
+</ul>
+<h3 id="五杯管模型-本书观法">五、杯管模型 · 本书观法</h3>
+<p>本书沿用系列五蕴杯管模型作观路譬喻，与二门正相呼应：</p>
+<ul>
+<li><strong>杯以容</strong>：色为底，受想行识为四瓣竖壁，摄当下蕴聚、依止之相；心真如门如杯之体，自性清净、平等不增不减，是能容之体。</li>
+<li><strong>管以通</strong>：色受想行识为五瓣纵壁，横放无底，摄流转相续；心生灭门如管之流，无明熏习、生灭前后相续。</li>
+<li>二器并置，不合成一器：观体相看杯，观流转看管。空非杯内狭小中空，不画盛水盛物之相；杯管皆是观路譬喻，义理断语仍以逐段深解为准。</li>
+</ul>
+<figure class="fig">
+<div class="fig-bg"
+style="padding-bottom:71.05%;background-image:url(&#39;data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22760%22%20height%3D%22540%22%20viewBox%3D%220%200%20760%20540%22%3E%0A%3Cdefs%3E%3Cmarker%20id%3D%22ah%22%20markerWidth%3D%228%22%20markerHeight%3D%228%22%20refX%3D%227%22%20refY%3D%223%22%20orient%3D%22auto%22%3E%3Cpath%20d%3D%22M0%2C0%20L7%2C3%20L0%2C6%20z%22%20fill%3D%22%237C6D5C%22%2F%3E%3C%2Fmarker%3E%3C%2Fdefs%3E%0A%3Crect%20x%3D%2210%22%20y%3D%2216%22%20width%3D%22740%22%20height%3D%22508%22%20fill%3D%22%23F7F4EE%22%20stroke%3D%22%237C6D5C%22%20stroke-width%3D%221.0%22%2F%3E%0A%3Crect%20x%3D%2222%22%20y%3D%2228%22%20width%3D%22716%22%20height%3D%22484%22%20fill%3D%22none%22%20stroke%3D%22%23DCD5C8%22%20stroke-width%3D%220.8%22%2F%3E%0A%3Ctext%20x%3D%22380%22%20y%3D%2252%22%20font-size%3D%2215%22%20fill%3D%22%2325211D%22%20text-anchor%3D%22middle%22%20font-family%3D%22Noto%20Serif%20CJK%20SC%2C%20Noto%20Serif%20SC%2C%20Songti%20SC%2C%20serif%22%20letter-spacing%3D%223%22%3E%E5%9B%BE%E9%9B%B6%E3%80%80%E6%9D%AF%E7%AE%A1%E7%9B%B8%E5%BA%94%C2%B7%E4%BA%8C%E9%97%A8%E8%A7%82%E8%B7%AF%3C%2Ftext%3E%0A%3Cline%20x1%3D%22230%22%20y1%3D%2266%22%20x2%3D%22530%22%20y2%3D%2266%22%20stroke%3D%22%23994433%22%20stroke-width%3D%221.0%22%2F%3E%0A%3Cline%20x1%3D%22140%22%20y1%3D%22180%22%20x2%3D%22320%22%20y2%3D%22180%22%20stroke%3D%22%237C6D5C%22%20stroke-width%3D%221.2%22%2F%3E%0A%3Cpath%20d%3D%22M150%2C180%20Q230%2C302%20310%2C180%22%20fill%3D%22%23F7F4EE%22%20stroke%3D%22%237C6D5C%22%20stroke-width%3D%221.2%22%2F%3E%0A%3Ctext%20x%3D%22230%22%20y%3D%22156%22%20font-size%3D%2213%22%20fill%3D%22%2325211D%22%20text-anchor%3D%22middle%22%20font-family%3D%22Noto%20Serif%20CJK%20SC%2C%20Noto%20Serif%20SC%2C%20Songti%20SC%2C%20serif%22%3E%E7%9C%9F%E5%A6%82%E9%97%A8%3C%2Ftext%3E%0A%3Ctext%20x%3D%22230%22%20y%3D%22228%22%20font-size%3D%2211%22%20fill%3D%22%237C6D5C%22%20text-anchor%3D%22middle%22%20font-family%3D%22Noto%20Serif%20CJK%20SC%2C%20Noto%20Serif%20SC%2C%20Songti%20SC%2C%20serif%22%3E%E8%83%BD%E5%AE%B9%E4%B9%8B%E4%BD%93%3C%2Ftext%3E%0A%3Ctext%20x%3D%22230%22%20y%3D%22262%22%20font-size%3D%2210%22%20fill%3D%22%239A9186%22%20text-anchor%3D%22middle%22%20font-family%3D%22Noto%20Serif%20CJK%20SC%2C%20Noto%20Serif%20SC%2C%20Songti%20SC%2C%20serif%22%3E%E7%9C%9F%E5%A6%82%E5%B9%B3%E7%AD%89%E4%B8%8D%E5%87%8F%3C%2Ftext%3E%0A%3Cline%20x1%3D%22470%22%20y1%3D%22130%22%20x2%3D%22470%22%20y2%3D%22310%22%20stroke%3D%22%237C6D5C%22%20stroke-width%3D%221.2%22%2F%3E%0A%3Cline%20x1%3D%22590%22%20y1%3D%22130%22%20x2%3D%22590%22%20y2%3D%22310%22%20stroke%3D%22%237C6D5C%22%20stroke-width%3D%221.2%22%2F%3E%0A%3Ctext%20x%3D%22530%22%20y%3D%22112%22%20font-size%3D%2213%22%20fill%3D%22%2325211D%22%20text-anchor%3D%22middle%22%20font-family%3D%22Noto%20Serif%20CJK%20SC%2C%20Noto%20Serif%20SC%2C%20Songti%20SC%2C%20serif%22%3E%E7%94%9F%E7%81%AD%E9%97%A8%3C%2Ftext%3E%0A%3Ctext%20x%3D%22530%22%20y%3D%22220%22%20font-size%3D%2211%22%20fill%3D%22%237C6D5C%22%20text-anchor%3D%22middle%22%20font-family%3D%22Noto%20Serif%20CJK%20SC%2C%20Noto%20Serif%20SC%2C%20Songti%20SC%2C%20serif%22%3E%E6%B5%81%E8%BD%AC%E4%B9%8B%E6%B5%81%3C%2Ftext%3E%0A%3Ctext%20x%3D%22530%22%20y%3D%22252%22%20font-size%3D%2210%22%20fill%3D%22%239A9186%22%20text-anchor%3D%22middle%22%20font-family%3D%22Noto%20Serif%20CJK%20SC%2C%20Noto%20Serif%20SC%2C%20Songti%20SC%2C%20serif%22%3E%E6%9F%93%E5%87%80%E7%9B%B8%E7%BB%AD%3C%2Ftext%3E%0A%3Cline%20x1%3D%22320%22%20y1%3D%22220%22%20x2%3D%22470%22%20y2%3D%22220%22%20stroke%3D%22%23994433%22%20stroke-width%3D%221.0%22%20stroke-dasharray%3D%224%2C3%22%2F%3E%0A%3Ctext%20x%3D%22395%22%20y%3D%22208%22%20font-size%3D%2210%22%20fill%3D%22%23994433%22%20text-anchor%3D%22middle%22%20font-family%3D%22Noto%20Serif%20CJK%20SC%2C%20Noto%20Serif%20SC%2C%20Songti%20SC%2C%20serif%22%3E%E5%90%8C%E5%B1%9E%E4%B8%80%E5%BF%83%3C%2Ftext%3E%0A%3Cline%20x1%3D%2260%22%20y1%3D%22444%22%20x2%3D%22700%22%20y2%3D%22444%22%20stroke%3D%22%237C6D5C%22%20stroke-width%3D%220.9%22%20stroke-dasharray%3D%223%2C3%22%2F%3E%0A%3Ctext%20x%3D%22380%22%20y%3D%22470%22%20font-size%3D%2213%22%20fill%3D%22%2325211D%22%20text-anchor%3D%22middle%22%20font-family%3D%22Noto%20Serif%20CJK%20SC%2C%20Noto%20Serif%20SC%2C%20Songti%20SC%2C%20serif%22%20letter-spacing%3D%221%22%3E%E6%9D%AF%E7%AE%A1%E5%90%8C%E5%B1%9E%E4%B8%80%E5%99%A8%EF%BC%8C%E4%BA%8C%E9%97%A8%E5%90%8C%E4%BE%9D%E4%B8%80%E5%BF%83%3C%2Ftext%3E%0A%3C%2Fsvg%3E&#39;)">
+
+</div>
+<figcaption>
+图零　杯管相应·二门观路：杯摄真如能容之体，管摄生灭流转之流<br><span>杯喻真如能容之体，管喻生灭流转之流，二器并置，同属一心</span>
+</figcaption>
+</figure>
+<hr />
+<h3 id="体例与总纲">体例与总纲</h3> <h3 id="一全书体例每节七段另立诸说一栏">一、全书体例（每节七段，另立诸说一栏）</h3>
+<p>每一节统一按七段展开：</p>
+<ol type="1">
+<li><strong>原文底本</strong>（两译会勘并列；异文旁注，存原字）</li>
+<li><strong>节题释义</strong>（科判标题的字面与义理；标题非经，须标明）</li>
+<li><strong>字源与名相</strong>（梵文原词、汉译流变、古义勘正）</li>
+<li><strong>白话讲读</strong>（家常话、故事化场景串讲，先通俗后精解；不另立义理断语）</li>
+<li><strong>逐段深解</strong>（本节核心义理，逐句落地）</li>
+<li><strong>俗见勘破</strong>（列常见误读，逐条正解）</li>
+<li><strong>跨典互参</strong>（佛典内部互参优先，外典至多一条）</li>
+</ol>
+<p>每节末另挂一栏
+<strong>「历代诸说」</strong>：注家｜要点｜出处。历代注疏、近代考辨一路并陈，分歧两存，不替古人下断语。</p>
+<p><strong>跨典互参次第（已定）</strong>：①《楞伽经》（藏识真心源头）→②《楞严经》（常住见性）→③《坛经》（宗下印心、自性般若）；《起信论》自身为一心二门枢纽。其余佛典旁参与外典每节至多一条，列三典之后，标「旁参」。</p>
+<h3 id="二科判总纲一卷七节-v0.1-已定切分口径">二、科判总纲（一卷七节 · v0.1 已定切分口径）</h3>
+<p>论典五分：因缘分、立义分、解释分、修行信心分、劝修利益分；解释分再开显示正义、对治邪执、分别发趣道相三子目，共七节。节次字句以母本定稿为准：</p>
+<table class="t">
+<thead>
+<tr class="header">
+<th>节</th>
+<th>纲目</th>
+<th>核心义</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>第一节</td>
+<td>因缘分</td>
+<td>造论因缘，归敬三宝</td>
+</tr>
+<tr class="even">
+<td>第二节</td>
+<td>立义分</td>
+<td>一法二义、一心二门三大总纲</td>
+</tr>
+<tr class="odd">
+<td>第三节</td>
+<td>解释分·显示正义</td>
+<td>真如门／生灭门、真如与生灭和合、无明熏习</td>
+</tr>
+<tr class="even">
+<td>第四节</td>
+<td>解释分·对治邪执</td>
+<td>离我执、法执</td>
+</tr>
+<tr class="odd">
+<td>第五节</td>
+<td>解释分·分别发趣道相</td>
+<td>三贤十地、修行位次</td>
+</tr>
+<tr class="even">
+<td>第六节</td>
+<td>修行信心分</td>
+<td>四信、五行、往生方便</td>
+</tr>
+<tr class="odd">
+<td>第七节</td>
+<td>劝修利益分</td>
+<td>结劝持说、利益回向</td>
+</tr>
+</tbody>
+</table>
+<blockquote class="sutra">
+<p>说明：七节义理深解、白话讲读、俗见勘破、跨典互参已回填；义理图待绘制后补入
+<code>scripts/build_html.py</code>。历代诸说条目须核到注疏原文后入栏，未核到不臆造。</p>
+</blockquote>
+<hr />
+<h2 class="part" id="第一节-因缘分"><span class="pn">第一节</span><span class="pt">因缘分</span><span class="ltag">立纲</span></h2><p class="lead">因缘分：造论因缘，归敬三宝，全论发起之由。</p> <h3 id="原文底本">原文底本</h3>
+<p><strong>梁译（真谛译 · T1666）</strong></p>
+<blockquote class="sutra">
+<p>論曰：有法能起摩訶衍信根，是故應說。說有五分。云何為五？一者、因緣分，二者、立義分，三者、解釋分，四者、修行信心分，五者、勸修利益分。初說因緣分。問曰：「有何因緣而造此論？」答曰：「是因緣有八種。云何為八？一者、因緣總相，所謂為令眾生離一切苦得究竟樂，非求世間名利恭敬故。二者、為欲解釋如來根本之義，令諸眾生正解不謬故。三者、為令善根成熟眾生於摩訶衍法堪任不退信故。四者、為令善根微少眾生修習信心故。五者、為示方便消惡業障善護其心，遠離癡慢出邪網故。六者、為示修習止觀，對治凡夫二乘心過故。七者、為示專念方便，生於佛前必定不退信心故。八者、為示利益勸修行故。有如是等因緣，所以造論。」問曰：「修多羅中具有此法，何須重說？」答曰：「修多羅中雖有此法，以眾生根行不等、受解緣別。所謂如來在世眾生利根，能說之人色心業勝，圓音一演異類等解，則不須論。若如來滅後，或有眾生能以自力廣聞而取解者；或有眾生亦以自力少聞而多解者；或有眾生無自心力因於廣論而得解者；自有眾生復以廣論文多為煩，心樂總持少文而攝多義能取解者。如是此論，為欲總攝如來廣大深法無邊義故，應說此論。」</p>
+</blockquote>
+<p><strong>唐译（实叉难陀译 · T1667）</strong></p>
+<blockquote class="sutra">
+<p>論曰：為欲發起大乘淨信、斷諸眾生疑暗邪執，令佛種性相續不斷，故造此論。有法能生大乘信根，是故應說。說有五分，一作因、二立義、三解釋、四修信、五利益。此中作因有八，一總相，為令眾生離苦得樂，不為貪求利養等故。二為顯如來根本實義，令諸眾生生正解故。三為令善根成熟眾生不退信心，於大乘法有堪任故。四為令善根微少眾生，發起信心至不退故。五為令眾生消除業障，調伏自心離三毒故。六為令眾生修正止觀，對治凡小過失心故。七為令眾生於大乘法如理思惟，得生佛前究竟不退大乘信故。八為顯信樂大乘利益，勸諸含識令歸向故。此諸句義，大乘經中雖已具有，然由所化根欲不同、待悟緣別，是故造論。此復云何？謂如來在世所化利根，佛色心勝，一音開演無邊義味，故不須論。佛涅槃後，或有能以自力，少見於經而解多義；復有能以自力，廣見諸經乃生正解；或有自無智力，因他廣論而得解義；亦有自無智力，怖於廣說、樂聞略論攝廣大義而正修行。我今為彼最後人故，略攝如來最勝甚深無邊之義，而造此論。</p>
+</blockquote>
+<h3 id="节题释义">节题释义</h3> <p>「因缘分」是本书所立科判名，非论中自标篇目。此分先明造论的缘起：归敬三宝已摄于卷首偈颂，正文先立全论五分纲格，再列造论八因缘，又答「经中已有、何须重说」之疑。因缘即造论所由、所为何事。</p>
+<h3 id="字源与名相">字源与名相</h3>
+<ul>
+<li><strong>摩訶衍（mahāyāna）</strong>：摩訶（mahā）译「大」，衍（yāna）译「乘」，即大乘；对小乘而言，指能运载众生到佛地的教法。</li>
+<li><strong>信根</strong>：信为道元、善法之根；于深法忍可无疑、堪能不退，能生长一切善法。根有能生、坚固二义。</li>
+<li><strong>五分</strong>：因缘分、立义分、解释分、修行信心分、劝修利益分，全论五个段落；解释分后开显示正义、对治邪执、分别发趣道相三子目。</li>
+<li><strong>修多羅（sūtra）</strong>：又译修单罗，即经藏、契经；此指佛所说经。</li>
+<li><strong>根行不等、受解缘别</strong>：众生根器利钝、修行浅深不同，领受与悟入的因缘各别，故须论典分别开演。</li>
+</ul>
+<h3 id="白话讲读">白话讲读</h3> <p>这部论为什么要造起来？先说总目的：让众生离苦得乐，不是为了求世间名利恭敬。接着列八条具体因缘：解清如来根本义、让善根成熟的人不退信心、让善根浅的人学着起信、消业障护持自心、修止观对治凡夫二乘的毛病、专念得不退、最后劝人修行。</p>
+<p>有人会问：佛经里已经讲过这些道理，何必再造一部论？论里回答：佛在世时众生利根，一音演说法，各人当下就解了；佛灭度后不一样——有人靠自己多听能解，有人少听却能悟得多，有人自己没力气、要靠广论引导，也有人嫌经文太多太繁，喜欢抓总纲、以少文摄多义。所以这部论是把如来广大深法的无边义理总摄起来，给不同根器的人一个入手处。</p>
+<h3 id="逐段深解">逐段深解</h3>
+<p>此分两层：</p>
+<p><strong>一、造论八因缘。</strong>
+初八为「因缘总相」，标利他根本：不为名利恭敬，唯令众生离苦得乐。次二解释如来根本之义、令正解不谬，属解门；三、四摄受善根成熟与微少两类众生，令堪任、令修习信心；五消业障护心、六修止观对治心过，属行门；七专念方便得不退、八示利益劝修行，结归行果。八因缘由利他根本，次第落到解、行、果，与全论五分相应。</p>
+<p><strong>二、重说之由。</strong>
+经中虽具其法，而众生根行不等、受解缘别。论主分四类根器：自力广闻而解、自力少闻多解、无力依广论而解、厌广乐略、以少文摄多义。造论即是为最后一类及一切根器，总摄深义，使各得入手。此明论不离经、论为经释，非于经外别立一法。</p>
+<figure class="fig">
+<div class="fig-bg"
+style="padding-bottom:71.05%;background-image:url(&#39;data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22760%22%20height%3D%22540%22%20viewBox%3D%220%200%20760%20540%22%3E%0A%3Cdefs%3E%3Cmarker%20id%3D%22ah%22%20markerWidth%3D%228%22%20markerHeight%3D%228%22%20refX%3D%227%22%20refY%3D%223%22%20orient%3D%22auto%22%3E%3Cpath%20d%3D%22M0%2C0%20L7%2C3%20L0%2C6%20z%22%20fill%3D%22%237C6D5C%22%2F%3E%3C%2Fmarker%3E%3C%2Fdefs%3E%0A%3Crect%20x%3D%2210%22%20y%3D%2216%22%20width%3D%22740%22%20height%3D%22508%22%20fill%3D%22%23F7F4EE%22%20stroke%3D%22%237C6D5C%22%20stroke-width%3D%221.0%22%2F%3E%0A%3Crect%20x%3D%2222%22%20y%3D%2228%22%20width%3D%22716%22%20height%3D%22484%22%20fill%3D%22none%22%20stroke%3D%22%23DCD5C8%22%20stroke-width%3D%220.8%22%2F%3E%0A%3Ctext%20x%3D%22380%22%20y%3D%2252%22%20font-size%3D%2215%22%20fill%3D%22%2325211D%22%20text-anchor%3D%22middle%22%20font-family%3D%22Noto%20Serif%20CJK%20SC%2C%20Noto%20Serif%20SC%2C%20Songti%20SC%2C%20serif%22%20letter-spacing%3D%223%22%3E%E5%9B%BE%E4%B8%80%E3%80%80%E5%9B%A0%E7%BC%98%E5%88%86%C2%B7%E9%80%A0%E8%AE%BA%E5%85%AB%E5%9B%A0%E7%BC%98%3C%2Ftext%3E%0A%3Cline%20x1%3D%22230%22%20y1%3D%2266%22%20x2%3D%22530%22%20y2%3D%2266%22%20stroke%3D%22%23994433%22%20stroke-width%3D%221.0%22%2F%3E%0A%3Crect%20x%3D%22230%22%20y%3D%2292%22%20width%3D%22300%22%20height%3D%2236%22%20fill%3D%22%23F7F4EE%22%20stroke%3D%22%237C6D5C%22%20stroke-width%3D%221.0%22%2F%3E%0A%3Ctext%20x%3D%22380%22%20y%3D%22114%22%20font-size%3D%2211%22%20fill%3D%22%2325211D%22%20text-anchor%3D%22middle%22%20font-family%3D%22Noto%20Serif%20CJK%20SC%2C%20Noto%20Serif%20SC%2C%20Songti%20SC%2C%20serif%22%3E%E5%9B%A0%E7%BC%98%E6%80%BB%E7%9B%B8%EF%BC%9A%E7%A6%BB%E8%8B%A6%E5%BE%97%E4%B9%90%EF%BC%8C%E4%B8%8D%E6%B1%82%E5%90%8D%E5%88%A9%E6%81%AD%E6%95%AC%3C%2Ftext%3E%0A%3Crect%20x%3D%22110%22%20y%3D%22162%22%20width%3D%22250%22%20height%3D%2244%22%20fill%3D%22%23F7F4EE%22%20stroke%3D%22%237C6D5C%22%20stroke-width%3D%221.0%22%2F%3E%0A%3Ctext%20x%3D%22235%22%20y%3D%22189%22%20font-size%3D%2210%22%20fill%3D%22%2325211D%22%20text-anchor%3D%22middle%22%20font-family%3D%22Noto%20Serif%20CJK%20SC%2C%20Noto%20Serif%20SC%2C%20Songti%20SC%2C%20serif%22%3E%E4%BA%8C%E3%80%80%E8%A7%A3%E9%87%8A%E5%A6%82%E6%9D%A5%E6%9C%AC%E4%B9%89%EF%BC%8C%E4%BB%A4%E6%AD%A3%E8%A7%A3%E4%B8%8D%E8%B0%AC%3C%2Ftext%3E%0A%3Crect%20x%3D%22110%22%20y%3D%22222%22%20width%3D%22250%22%20height%3D%2244%22%20fill%3D%22%23F7F4EE%22%20stroke%3D%22%237C6D5C%22%20stroke-width%3D%221.0%22%2F%3E%0A%3Ctext%20x%3D%22235%22%20y%3D%22249%22%20font-size%3D%2210%22%20fill%3D%22%2325211D%22%20text-anchor%3D%22middle%22%20font-family%3D%22Noto%20Serif%20CJK%20SC%2C%20Noto%20Serif%20SC%2C%20Songti%20SC%2C%20serif%22%3E%E4%B8%89%E3%80%80%E6%88%90%E7%86%9F%E5%96%84%E6%A0%B9%EF%BC%8C%E5%A0%AA%E4%BB%BB%E4%B8%8D%E9%80%80%E4%BF%A1%3C%2Ftext%3E%0A%3Crect%20x%3D%22110%22%20y%3D%22282%22%20width%3D%22250%22%20height%3D%2244%22%20fill%3D%22%23F7F4EE%22%20stroke%3D%22%237C6D5C%22%20stroke-width%3D%221.0%22%2F%3E%0A%3Ctext%20x%3D%22235%22%20y%3D%22309%22%20font-size%3D%2210%22%20fill%3D%22%2325211D%22%20text-anchor%3D%22middle%22%20font-family%3D%22Noto%20Serif%20CJK%20SC%2C%20Noto%20Serif%20SC%2C%20Songti%20SC%2C%20serif%22%3E%E5%9B%9B%E3%80%80%E5%96%84%E6%A0%B9%E5%BE%AE%E5%B0%91%EF%BC%8C%E4%BF%AE%E4%B9%A0%E4%BF%A1%E5%BF%83%3C%2Ftext%3E%0A%3Crect%20x%3D%22110%22%20y%3D%22342%22%20width%3D%22250%22%20height%3D%2244%22%20fill%3D%22%23F7F4EE%22%20stroke%3D%22%237C6D5C%22%20stroke-width%3D%221.0%22%2F%3E%0A%3Ctext%20x%3D%22235%22%20y%3D%22369%22%20font-size%3D%2210%22%20fill%3D%22%2325211D%22%20text-anchor%3D%22middle%22%20font-family%3D%22Noto%20Serif%20CJK%20SC%2C%20Noto%20Serif%20SC%2C%20Songti%20SC%2C%20serif%22%3E%E4%BA%94%E3%80%80%E6%B6%88%E4%B8%9A%E6%8A%A4%E5%BF%83%EF%BC%8C%E8%BF%9C%E7%A6%BB%E7%97%B4%E6%85%A2%E9%82%AA%E7%BD%91%3C%2Ftext%3E%0A%3Crect%20x%3D%22400%22%20y%3D%22162%22%20width%3D%22250%22%20height%3D%2244%22%20fill%3D%22%23F7F4EE%22%20stroke%3D%22%237C6D5C%22%20stroke-width%3D%221.0%22%2F%3E%0A%3Ctext%20x%3D%22525%22%20y%3D%22189%22%20font-size%3D%2210%22%20fill%3D%22%2325211D%22%20text-anchor%3D%22middle%22%20font-family%3D%22Noto%20Serif%20CJK%20SC%2C%20Noto%20Serif%20SC%2C%20Songti%20SC%2C%20serif%22%3E%E5%85%AD%E3%80%80%E4%BF%AE%E6%AD%A2%E8%A7%82%EF%BC%8C%E5%AF%B9%E6%B2%BB%E5%87%A1%E5%A4%AB%E4%BA%8C%E4%B9%98%E5%BF%83%E8%BF%87%3C%2Ftext%3E%0A%3Crect%20x%3D%22400%22%20y%3D%22222%22%20width%3D%22250%22%20height%3D%2244%22%20fill%3D%22%23F7F4EE%22%20stroke%3D%22%237C6D5C%22%20stroke-width%3D%221.0%22%2F%3E%0A%3Ctext%20x%3D%22525%22%20y%3D%22249%22%20font-size%3D%2210%22%20fill%3D%22%2325211D%22%20text-anchor%3D%22middle%22%20font-family%3D%22Noto%20Serif%20CJK%20SC%2C%20Noto%20Serif%20SC%2C%20Songti%20SC%2C%20serif%22%3E%E4%B8%83%E3%80%80%E4%B8%93%E5%BF%B5%E6%96%B9%E4%BE%BF%EF%BC%8C%E7%94%9F%E4%BD%9B%E5%89%8D%E4%B8%8D%E9%80%80%E4%BF%A1%3C%2Ftext%3E%0A%3Crect%20x%3D%22400%22%20y%3D%22282%22%20width%3D%22250%22%20height%3D%2244%22%20fill%3D%22%23F7F4EE%22%20stroke%3D%22%237C6D5C%22%20stroke-width%3D%221.0%22%2F%3E%0A%3Ctext%20x%3D%22525%22%20y%3D%22309%22%20font-size%3D%2210%22%20fill%3D%22%2325211D%22%20text-anchor%3D%22middle%22%20font-family%3D%22Noto%20Serif%20CJK%20SC%2C%20Noto%20Serif%20SC%2C%20Songti%20SC%2C%20serif%22%3E%E5%85%AB%E3%80%80%E7%A4%BA%E5%88%A9%E7%9B%8A%EF%BC%8C%E5%8A%9D%E8%AF%B8%E4%BC%97%E7%94%9F%E4%BF%AE%E8%A1%8C%3C%2Ftext%3E%0A%3Cline%20x1%3D%2260%22%20y1%3D%22444%22%20x2%3D%22700%22%20y2%3D%22444%22%20stroke%3D%22%237C6D5C%22%20stroke-width%3D%220.9%22%20stroke-dasharray%3D%223%2C3%22%2F%3E%0A%3Ctext%20x%3D%22380%22%20y%3D%22470%22%20font-size%3D%2213%22%20fill%3D%22%2325211D%22%20text-anchor%3D%22middle%22%20font-family%3D%22Noto%20Serif%20CJK%20SC%2C%20Noto%20Serif%20SC%2C%20Songti%20SC%2C%20serif%22%20letter-spacing%3D%221%22%3E%E5%85%AB%E5%9B%A0%E7%BC%98%E7%9A%86%E4%B8%BA%E5%88%A9%E4%BB%96%EF%BC%8C%E8%AE%BA%E6%80%BB%E6%91%84%E5%A6%82%E6%9D%A5%E6%B7%B1%E6%B3%95%3C%2Ftext%3E%0A%3C%2Fsvg%3E&#39;)">
+
+</div>
+<figcaption>
+因缘分·造论八因缘：为利他而造论，总摄经义<br><span>总相牌居上，七因缘两列并立，皆为利他</span>
+</figcaption>
+</figure>
+<h3 id="俗见勘破">俗见勘破</h3> <ul>
+<li><strong>误</strong>：造论是在佛经之外另起一套新说。<strong>正</strong>：论是释经、总摄经义，八因缘与五分皆从经中流出，不违经、不背佛。</li>
+<li><strong>误</strong>：起信只是求外在加持、保平安。<strong>正</strong>：信根依善根熏习为内因，值佛菩萨善知识为外缘，因缘具足方得成熟；信是自心忍可、堪能不退，不是向外求一个果报。</li>
+<li><strong>误</strong>：论典是给学者研究的，修行不必读论。<strong>正</strong>：论为钝根、乐略者立总纲，正是修行入手的方便；不解义理，止观与信心都无所依止。</li>
+</ul>
+<h3 id="跨典互参">跨典互参</h3>
+<ul>
+<li><strong>《楞伽经》</strong>：同属如来藏—真常唯心系。《楞伽》辨藏识与真心不一不异，此论承其绪而开一心二门；两论皆以「心」为宗，一辨识藏，一立二门，可对读源头。</li>
+<li><strong>旁参</strong>：本节为发起因缘，义理待后文二门、熏习处展开，余典互参从略。</li>
+</ul>
+<h3 id="历代诸说">历代诸说</h3> <p>〔待补：法藏《大乘起信论义记》、憨山德清《起信论直解》、印顺《起信论讲记》等注疏，核到原说后入栏；近代真伪之辨另置附录，不入此栏。〕</p>
+<h2 class="part" id="第二节-立义分"><span class="pn">第二节</span><span class="pt">立义分</span><span class="ltag">立纲</span></h2><p class="lead">立义分：一法二义，一心二门三大，总摄全论纲要。</p>
+<h3 id="原文底本-1">原文底本</h3> <p><strong>梁译（真谛译 · T1666）</strong></p>
+<blockquote class="sutra">
+<p>已說因緣分。次說立義分。摩訶衍者，總說有二種。云何為二？一者、法，二者、義。所言法者，謂眾生心，是心則攝一切世間法、出世間法。依於此心顯示摩訶衍義。何以故？是心真如相，即示摩訶衍體故；是心生滅因緣相，能示摩訶衍自體相用故。所言義者，則有三種。云何為三？一者、體大，謂一切法真如平等不增減故。二者、相大，謂如來藏具足無量性功德故。三者、用大，能生一切世間、出世間善因果故。一切諸佛本所乘故，一切菩薩皆乘此法到如來地故。</p>
+</blockquote>
+<p><strong>唐译（实叉难陀译 · T1667）</strong></p>
+<blockquote class="sutra">
+<p>云何立義分？謂摩訶衍略有二種，有法及法。言有法者，謂一切眾生心。是心則攝一切世間出世間法，依此顯示摩訶衍義，以此心真如相即示大乘體故，此心生滅因緣相能顯示大乘體相用故。所言法者，略有三種。一體大，謂一切法真如，在染在淨性恒平等，無增無減無別異故。二者相大，謂如來藏本求具足無量無邊性功德故。三者用大，能生一切世出世間善因果故，一切諸佛本所乘故，一切菩薩皆乘於此入佛地故。</p>
+</blockquote>
+<h3 id="节题释义-1">节题释义</h3>
+<p>「立义分」是全论纲领：先就<strong>法</strong>标出一心（众生心，摄世间出世间法），就<strong>义</strong>开三大（体、相、用）。一心复含真如、生灭二相，即后文二门所依。此分只立纲格，广释在解释分。</p>
+<h3 id="字源与名相-1">字源与名相</h3> <ul>
+<li><strong>法、义</strong>：法是能摄的一心（众生心）；义是此心所显三大之义。法为体，义为相用。</li>
+<li><strong>众生心（一心）</strong>：统摄世间、出世间一切法；真如、生灭皆依此心，非单指妄念。</li>
+<li><strong>心真如相／心生灭因缘相</strong>：一心之二相。真如相示大乘体；生灭因缘相显大乘自体相用。</li>
+<li><strong>体大</strong>：一切法真如平等，在染在净，不增不减、无别异。</li>
+<li><strong>相大</strong>：如来藏本具无量无边性功德。</li>
+<li><strong>用大</strong>：能生一切世间、出世间善因果。</li>
+</ul>
+<h3 id="白话讲读-1">白话讲读</h3>
+<p>这部大乘说到底讲什么？总说两样：一是法，二是义。法就是众生心——这一个心把世间法、出世间法都收摄在内。心有真如一面，就是大乘的本体；又有生灭因缘一面，显出大乘的体、相、用。义又分三大：体大，是真如平等不变、不增不减；相大，是如来藏具足无量功德相；用大，是能生起一切善的因果。诸佛本来乘这个法到佛地，一切菩萨也乘这个法入佛地。</p>
+<h3 id="逐段深解-1">逐段深解</h3> <p>此分纲骨可概括为 <strong>一心、二门、三大</strong>：</p>
+<p><strong>一、法门立一心。</strong>
+大乘不离心外求法；众生心摄世出世间法，依此心方显大乘义。心有真如相与生灭因缘相：真如相即大乘体，生灭因缘相显自体相用。二相即二门所依。</p>
+<p><strong>二、义门开三大。</strong>
+体大就真如平等说，在染在净其性恒等；相大就如来藏具德说，性功德无量；用大就起用说，生世出世间善因果。体相用一体三分，不离一心。</p>
+<p><strong>三、归宗。</strong>
+诸佛本所乘、菩萨乘此法到如来地，明大乘即是一心三门，非心外别得。后文解释分，皆开此一心二门三大而广说。</p>
+<blockquote class="sutra">
+<p><strong>杯管模型相应</strong>：杯以容喻真如能容之体——自性清净、平等不减，是体大；管以通喻生灭流转相续——因缘相用、染净相续，是相用之所依。杯管同属一器，二门同依一心。</p>
+</blockquote>
+<figure class="fig">
+<div class="fig-bg"
+style="padding-bottom:71.05%;background-image:url(&#39;data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22760%22%20height%3D%22540%22%20viewBox%3D%220%200%20760%20540%22%3E%0A%3Cdefs%3E%3Cmarker%20id%3D%22ah%22%20markerWidth%3D%228%22%20markerHeight%3D%228%22%20refX%3D%227%22%20refY%3D%223%22%20orient%3D%22auto%22%3E%3Cpath%20d%3D%22M0%2C0%20L7%2C3%20L0%2C6%20z%22%20fill%3D%22%237C6D5C%22%2F%3E%3C%2Fmarker%3E%3C%2Fdefs%3E%0A%3Crect%20x%3D%2210%22%20y%3D%2216%22%20width%3D%22740%22%20height%3D%22508%22%20fill%3D%22%23F7F4EE%22%20stroke%3D%22%237C6D5C%22%20stroke-width%3D%221.0%22%2F%3E%0A%3Crect%20x%3D%2222%22%20y%3D%2228%22%20width%3D%22716%22%20height%3D%22484%22%20fill%3D%22none%22%20stroke%3D%22%23DCD5C8%22%20stroke-width%3D%220.8%22%2F%3E%0A%3Ctext%20x%3D%22380%22%20y%3D%2252%22%20font-size%3D%2215%22%20fill%3D%22%2325211D%22%20text-anchor%3D%22middle%22%20font-family%3D%22Noto%20Serif%20CJK%20SC%2C%20Noto%20Serif%20SC%2C%20Songti%20SC%2C%20serif%22%20letter-spacing%3D%223%22%3E%E5%9B%BE%E4%BA%8C%E3%80%80%E7%AB%8B%E4%B9%89%E5%88%86%C2%B7%E4%B8%80%E5%BF%83%E4%BA%8C%E9%97%A8%E4%B8%89%E5%A4%A7%3C%2Ftext%3E%0A%3Cline%20x1%3D%22230%22%20y1%3D%2266%22%20x2%3D%22530%22%20y2%3D%2266%22%20stroke%3D%22%23994433%22%20stroke-width%3D%221.0%22%2F%3E%0A%3Crect%20x%3D%22290%22%20y%3D%2296%22%20width%3D%22180%22%20height%3D%2256%22%20fill%3D%22%23F7F4EE%22%20stroke%3D%22%237C6D5C%22%20stroke-width%3D%221.2%22%2F%3E%0A%3Ctext%20x%3D%22380%22%20y%3D%22120%22%20font-size%3D%2213%22%20fill%3D%22%2325211D%22%20text-anchor%3D%22middle%22%20font-family%3D%22Noto%20Serif%20CJK%20SC%2C%20Noto%20Serif%20SC%2C%20Songti%20SC%2C%20serif%22%3E%E4%B8%80%E5%BF%83%3C%2Ftext%3E%0A%3Ctext%20x%3D%22380%22%20y%3D%22138%22%20font-size%3D%229%22%20fill%3D%22%239A9186%22%20text-anchor%3D%22middle%22%20font-family%3D%22Noto%20Serif%20CJK%20SC%2C%20Noto%20Serif%20SC%2C%20Songti%20SC%2C%20serif%22%3E%E4%BC%97%E7%94%9F%E5%BF%83%E6%91%84%E4%B8%96%E5%87%BA%E4%B8%96%E9%97%B4%E6%B3%95%3C%2Ftext%3E%0A%3Cline%20x1%3D%22340%22%20y1%3D%22152%22%20x2%3D%22220%22%20y2%3D%22196%22%20stroke%3D%22%237C6D5C%22%20stroke-width%3D%221.0%22%20marker-end%3D%22url%28%23ah%29%22%2F%3E%0A%3Cline%20x1%3D%22420%22%20y1%3D%22152%22%20x2%3D%22540%22%20y2%3D%22196%22%20stroke%3D%22%237C6D5C%22%20stroke-width%3D%221.0%22%20marker-end%3D%22url%28%23ah%29%22%2F%3E%0A%3Crect%20x%3D%22120%22%20y%3D%22196%22%20width%3D%22180%22%20height%3D%2248%22%20fill%3D%22%23F7F4EE%22%20stroke%3D%22%237C6D5C%22%20stroke-width%3D%221.0%22%2F%3E%0A%3Ctext%20x%3D%22210%22%20y%3D%22225%22%20font-size%3D%2212%22%20fill%3D%22%2325211D%22%20text-anchor%3D%22middle%22%20font-family%3D%22Noto%20Serif%20CJK%20SC%2C%20Noto%20Serif%20SC%2C%20Songti%20SC%2C%20serif%22%3E%E7%9C%9F%E5%A6%82%E9%97%A8%3C%2Ftext%3E%0A%3Crect%20x%3D%22460%22%20y%3D%22196%22%20width%3D%22180%22%20height%3D%2248%22%20fill%3D%22%23F7F4EE%22%20stroke%3D%22%237C6D5C%22%20stroke-width%3D%221.0%22%2F%3E%0A%3Ctext%20x%3D%22550%22%20y%3D%22225%22%20font-size%3D%2212%22%20fill%3D%22%2325211D%22%20text-anchor%3D%22middle%22%20font-family%3D%22Noto%20Serif%20CJK%20SC%2C%20Noto%20Serif%20SC%2C%20Songti%20SC%2C%20serif%22%3E%E7%94%9F%E7%81%AD%E9%97%A8%3C%2Ftext%3E%0A%3Crect%20x%3D%22180%22%20y%3D%22292%22%20width%3D%22400%22%20height%3D%2232%22%20fill%3D%22%23F7F4EE%22%20stroke%3D%22%237C6D5C%22%20stroke-width%3D%221.0%22%2F%3E%0A%3Ctext%20x%3D%22380%22%20y%3D%22313%22%20font-size%3D%2210%22%20fill%3D%22%2325211D%22%20text-anchor%3D%22middle%22%20font-family%3D%22Noto%20Serif%20CJK%20SC%2C%20Noto%20Serif%20SC%2C%20Songti%20SC%2C%20serif%22%3E%E4%BD%93%E5%A4%A7%E3%80%80%E7%9C%9F%E5%A6%82%E5%B9%B3%E7%AD%89%EF%BC%8C%E4%B8%8D%E5%A2%9E%E4%B8%8D%E5%87%8F%3C%2Ftext%3E%0A%3Crect%20x%3D%22180%22%20y%3D%22332%22%20width%3D%22400%22%20height%3D%2232%22%20fill%3D%22%23F7F4EE%22%20stroke%3D%22%237C6D5C%22%20stroke-width%3D%221.0%22%2F%3E%0A%3Ctext%20x%3D%22380%22%20y%3D%22353%22%20font-size%3D%2210%22%20fill%3D%22%2325211D%22%20text-anchor%3D%22middle%22%20font-family%3D%22Noto%20Serif%20CJK%20SC%2C%20Noto%20Serif%20SC%2C%20Songti%20SC%2C%20serif%22%3E%E7%9B%B8%E5%A4%A7%E3%80%80%E5%A6%82%E6%9D%A5%E8%97%8F%E5%85%B7%E8%B6%B3%E6%80%A7%E5%8A%9F%E5%BE%B7%3C%2Ftext%3E%0A%3Crect%20x%3D%22180%22%20y%3D%22372%22%20width%3D%22400%22%20height%3D%2232%22%20fill%3D%22%23F7F4EE%22%20stroke%3D%22%237C6D5C%22%20stroke-width%3D%221.0%22%2F%3E%0A%3Ctext%20x%3D%22380%22%20y%3D%22393%22%20font-size%3D%2210%22%20fill%3D%22%2325211D%22%20text-anchor%3D%22middle%22%20font-family%3D%22Noto%20Serif%20CJK%20SC%2C%20Noto%20Serif%20SC%2C%20Songti%20SC%2C%20serif%22%3E%E7%94%A8%E5%A4%A7%E3%80%80%E7%94%9F%E4%B8%96%E5%87%BA%E4%B8%96%E9%97%B4%E5%96%84%E5%9B%A0%E6%9E%9C%3C%2Ftext%3E%0A%3Cline%20x1%3D%2260%22%20y1%3D%22444%22%20x2%3D%22700%22%20y2%3D%22444%22%20stroke%3D%22%237C6D5C%22%20stroke-width%3D%220.9%22%20stroke-dasharray%3D%223%2C3%22%2F%3E%0A%3Ctext%20x%3D%22380%22%20y%3D%22470%22%20font-size%3D%2213%22%20fill%3D%22%2325211D%22%20text-anchor%3D%22middle%22%20font-family%3D%22Noto%20Serif%20CJK%20SC%2C%20Noto%20Serif%20SC%2C%20Songti%20SC%2C%20serif%22%20letter-spacing%3D%221%22%3E%E4%B8%80%E5%BF%83%E5%BC%80%E4%BA%8C%E9%97%A8%EF%BC%8C%E4%BA%8C%E9%97%A8%E5%85%B7%E8%B6%B3%E4%B8%89%E5%A4%A7%3C%2Ftext%3E%0A%3C%2Fsvg%3E&#39;)">
+
+</div>
+<figcaption>
+立义分·一心二门：一心开真如、生灭二门，三大具足<br><span>一心居中，分真如、生灭二门，下具体、相、用三大</span>
+</figcaption>
+</figure>
+<h3 id="俗见勘破-1">俗见勘破</h3>
+<ul>
+<li><strong>误</strong>：这里的「一心」就是凡夫那个杂念纷飞的心。<strong>正</strong>：此一心统真如与生灭，非妄念之流；真如门显其本体，生灭门辨其染净，妄念只是生灭门中一时不觉。</li>
+<li><strong>误</strong>：三大是三样并列分开的法。<strong>正</strong>：体、相、用一体三分；真如具德为相，具德起善为用，皆不离一体。</li>
+<li><strong>误</strong>：大乘心只在佛、不在凡夫。<strong>正</strong>：正就众生心显大乘义；凡夫心本具真如、本藏如来藏，只是未显，非别有一个佛心可求。</li>
+</ul>
+<h3 id="跨典互参-1">跨典互参</h3> <ul>
+<li><strong>《楞伽经》</strong>：辨藏识与真心不一不异；此论「一心含真如、生灭二相」承其绪，而开出真如门、生灭门二门。</li>
+<li><strong>《楞严经》</strong>：常住见性为真如门旁参；《坛经》自性为体大旁参。</li>
+<li><strong>旁参</strong>：本节立纲，熏习、还觉等义待第三节展开。</li>
+</ul>
+<h3 id="历代诸说-1">历代诸说</h3>
+<p>〔待补：法藏《大乘起信论义记》、憨山德清《起信论直解》、印顺《起信论讲记》等注疏，核到原说后入栏；近代真伪之辨另置附录，不入此栏。〕</p>
+<h2 class="part" id="第三节-解释分显示正义"><span class="pn">第三节</span><span class="pt">解释分·显示正义</span><span class="ltag">显义</span></h2><p class="lead">显示正义：心真如门、心生灭门，真如与生灭和合，无明熏习。</p> <h3 id="原文底本-2">原文底本</h3>
+<p><strong>梁译（真谛译 · T1666）</strong></p>
+<blockquote class="sutra">
+<p>已說立義分。次說解釋分。解釋分有三種。云何為三？一者、顯示正義，二者、對治邪執，三者、分別發趣道相。顯示正義者，依一心法，有二種門。云何為二？一者、心真如門，二者、心生滅門。是二種門，皆各總攝一切法。此義云何？以是二門不相離故。心真如者，即是一法界大總相法門體。所謂心性不生不滅，一切諸法唯依妄念而有差別，若離妄念則無一切境界之相。是故一切法從本已來，離言說相、離名字相、離心緣相，畢竟平等、無有變異、不可破壞。唯是一心故名真如，以一切言說假名無實，但隨妄念不可得故。言真如者，亦無有相。謂言說之極因言遣言，此真如體無有可遣，以一切法悉皆真故；亦無可立，以一切法皆同如故。當知一切法不可說、不可念故，名為真如。問曰：「若如是義者，諸眾生等云何隨順而能得入？」答曰：「若知一切法雖說，無有能說可說，雖念，亦無能念可念，是名隨順。若離於念，名為得入。」復次，真如者，依言說分別有二種義。云何為二？一者、如實空，以能究竟顯實故。二者、如實不空，以有自體，具足無漏性功德故。所言空者，從本已來一切染法不相應故，謂離一切法差別之相，以無虛妄心念故。當知真如自性，非有相、非無相、非非有相、非非無相、非有無俱相，非一相、非異相、非非一相、非非異相、非一異俱相。乃至總說，依一切眾生以有妄心念念分別，皆不相應故說為空，若離妄心實無可空故。所言不空者，已顯法體空無妄故，即是真心常恒不變淨法滿足，故名不空，亦無有相可取，以離念境界唯證相應故。心生滅者，依如來藏故有生滅心，所謂不生不滅與生滅和合，非一非異，名為阿梨耶識。此識有二種義，能攝一切法、生一切法。云何為二？一者、覺義，二者、不覺義。所言覺義者，謂心體離念。離念相者，等虛空界無所不遍，法界一相即是如來平等法身，依此法身說名本覺。何以故？本覺義者，對始覺義說，以始覺者即同本覺。始覺義者，依本覺故而有不覺，依不覺故說有始覺。又以覺心源故名究竟覺，不覺心源故非究竟覺。此義云何？如凡夫人覺知前念起惡故，能止後念令其不起，雖復名覺，即是不覺故。如二乘觀智、初發意菩薩等，覺於念異，念無異相，以捨麁分別執著相故，名相似覺；如法身菩薩等，覺於念住，念無住相，以離分別麁念相故，名隨分覺；如菩薩地盡，滿足方便一念相應，覺心初起心無初相，以遠離微細念故得見心性，心即常住，名究竟覺。是故修多羅說：「若有眾生能觀無念者，則為向佛智故。」又心起者，無有初相可知，而言知初相者，即謂無念。是故一切眾生不名為覺，以從本來念念相續未曾離念故，說無始無明。若得無念者，則知心相生住異滅。以無念等故，而實無有始覺之異，以四相俱時而有皆無自立，本來平等同一覺故。復次，本覺隨染，分別生二種相，與彼本覺不相捨離。云何為二？一者、智淨相，二者、不思議業相。智淨相者，謂依法力熏習，如實修行，滿足方便故，破和合識相，滅相續心相，顯現法身，智淳淨故。此義云何？以一切心識之相皆是無明，無明之相不離覺性，非可壞非不可壞。如大海水因風波動，水相風相不相捨離，而水非動性，若風止滅動相則滅，濕性不壞故。如是眾生自性清淨心，因無明風動，心與無明俱無形相、不相捨離，而心非動性。若無明滅相續則滅，智性不壞故。不思議業相者，以依智淨能作一切勝妙境界，所謂無量功德之相常無斷絕，隨眾生根自然相應，種種而見，得利益故。復次，覺體相者，有四種大義，與虛空等，猶如淨鏡。云何為四？一者、如實空鏡。遠離一切心境界相，無法可現，非覺照義故。二者、因熏習鏡。謂如實不空，一切世間境界悉於中現，不出不入、不失不壞，常住一心，以一切法即真實性故；又一切染法所不能染，智體不動，具足無漏熏眾生故。三者、法出離鏡。謂不空法，出煩惱礙、智礙，離和合相，淳淨明故。四者、緣熏習鏡。謂依法出離故，遍照眾生之心，令修善根，隨念示現故。所言不覺義者，謂不如實知真如法一故，不覺心起而有其念，念無自相不離本覺，猶如迷人依方故迷，若離於方則無有迷。眾生亦爾，依覺故迷，若離覺性則無不覺，以有不覺妄想心故，能知名義為說真覺。若離不覺之心，則無真覺自相可說。復次，依不覺故生三種相，與彼不覺相應不離。云何為三？一者、無明業相。以依不覺故心動，說名為業；覺則不動。動則有苦，果不離因故。二者、能見相。以依動故能見；不動則無見。三者、境界相。以依能見故境界妄現；離見則無境界。以有境界緣故，復生六種相。云何為六？一者、智相。依於境界，心起分別愛與不愛故。二者相續相。依於智故生其苦樂，覺心起念相應不斷故。三者、執取相。依於相續緣念境界，住持苦樂，心起著故。四者、計名字相。依於妄執，分別假名言相故。五者、起業相。依於名字，尋名取著，造種種業故。六者、業繫苦相。以依業受果不自在故。當知無明能生一切染法，以一切染法皆是不覺相故。復次，覺與不覺有二種相。云何為二？一者、同相，二者、異相。同相者，譬如種種瓦器皆同微塵性相，如是無漏無明種種業幻皆同真如性相。是故修多羅中依於此真如義故，說一切眾生本來常住入於涅槃，菩提之法非可修相、非可作相，畢竟無得，亦無色相可見；而有見色相者，唯是隨染業幻所作，非是智色不空之性，以智相無可見故。異相者，如種種瓦器各各不同，如是無漏無明隨染幻差別，性染幻差別故。復次，生滅因緣者，所謂眾生依心、意、意識轉故。此義云何？以依阿梨耶識說有無明不覺而起，能見、能現、能取境界，起念相續，故說為意。此意復有五種名。云何為五？一者、名為業識，謂無明力不覺心動故。二者、名為轉識，依於動心能見相故。三者、名為現識，所謂能現一切境界，猶如明鏡現於色像；現識亦爾，隨其五塵對至，即現無有前後，以一切時任運而起常在前故。四者、名為智識，謂分別染淨法故。五者、名為相續識，以念相應不斷故，住持過去無量世等善惡之業令不失故，復能成熟現在未來苦樂等報無差違故，能令現在已經之事忽然而念，未來之事不覺妄慮。是故三界虛偽唯心所作，離心則無六塵境界。此義云何？以一切法皆從心起妄念而生，一切分別即分別自心，心不見心無相可得。當知世間一切境界，皆依眾生無明妄心而得住持，是故一切法，如鏡中像無體可得，唯心虛妄。以心生則種種法生，心滅則種種法滅故。復次，言意識者，即此相續識，依諸凡夫取著轉深計我我所，種種妄執隨事攀緣，分別六塵名為意識，亦名分離識。又復說名分別事識，此識依見愛煩惱增長義故。依無明熏習所起識者，非凡夫能知，亦非二乘智慧所覺。謂依菩薩，從初正信發心觀察，若證法身得少分知，乃至菩薩究竟地不能知盡，唯佛窮了。何以故？是心從本已來自性清淨而有無明，為無明所染，有其染心。雖有染心而常恒不變，是故此義唯佛能知。所謂心性常無念故名為不變，以不達一法界故心不相應，忽然念起名為無明。染心者有六種。云何為六？一者、執相應染，依二乘解脫及信相應地遠離故。二者、不斷相應染，依信相應地修學方便漸漸能捨，得淨心地究竟離故。三者、分別智相應染，依具戒地漸離，乃至無相方便地究竟離故。四者、現色不相應染，依色自在地能離故。五者、能見心不相應染，依心自在地能離故。六者、根本業不相應染，依菩薩盡地得入如來地能離故。不了一法界義者，從信相應地觀察學斷，入淨心地隨分得離，乃至如來地能究竟離故。言相應義者，謂心念法異，依染淨差別，而知相緣相同故。不相應義者，謂即心不覺常無別異，不同知相緣相故。又染心義者，名為煩惱礙，能障真如根本智故。無明義者，名為智礙，能障世間自然業智故。此義云何？以依染心能見、能現、妄取境界，違平等性故。以一切法常靜無有起相，無明不覺妄與法違故；不能得隨順世間一切境界種種智故。復次，分別生滅相者，有二種。云何為二？一者、麁，與心相應故。二者、細，與心不相應故。又麁中之麁，凡夫境界；麁中之細及細中之麁，菩薩境界；細中之細，是佛境界。此二種生滅，依於無明熏習而有，所謂依因、依緣。依因者，不覺義故；依緣者，妄作境界義故。若因滅則緣滅，因滅故不相應心滅，緣滅故相應心滅。問曰：「若心滅者，云何相續？若相續者，云何說究竟滅？」答曰：「所言滅者，唯心相滅，非心體滅。如風依水而有動相。若水滅者，則風相斷絕無所依止。以水不滅，風相相續，唯風滅故動相隨滅，非是水滅。無明亦爾，依心體而動，若心體滅，則眾生斷絕無所依止。以體不滅，心得相續，唯癡滅故心相隨滅，非心智滅。」復次，有四種法熏習義故，染法、淨法起不斷絕。云何為四？一者、淨法，名為真如。二者、一切染因，名為無明。三者、妄心，名為業識。四者、妄境界、所謂六塵。熏習義者，如世間衣服實無於香，若人以香而熏習故則有香氣。此亦如是，真如淨法實無於染，但以無明而熏習故則有染相。無明染法實無淨業，但以真如而熏習故則有淨用。云何熏習起染法不斷？所謂以依真如法故有於無明，以有無明染法因故即熏習真如；以熏習故則有妄心，以有妄心即熏習無明。不了真如法故，不覺念起現妄境界。以有妄境界染法緣故，即熏習妄心，令其念著造種種業，受於一切身心等苦。此妄境界熏習義則有二種。云何為二？一者、增長念熏習，二者、增長取熏習。妄心熏習義則有二種。云何為二？一者業識根本熏習，能受阿羅漢、辟支佛、一切菩薩生滅苦故。二者、增長分別事識熏習，能受凡夫業繫苦故。無明熏習義有二種。云何為二？一者、根本熏習，以能成就業識義故。二者、所起見愛熏習，以能成就分別事識義故。云何熏習起淨法不斷？所謂以有真如法故能熏習無明，以熏習因緣力故，則令妄心厭生死苦、樂求涅槃。以此妄心有厭求因緣故，即熏習真如。自信己性，知心妄動無前境界，修遠離法，以如實知無前境界故，種種方便起隨順行，不取不念，乃至久遠熏習力故，無明則滅。以無明滅故心無有起，以無起故境界隨滅，以因緣俱滅故心相皆盡，名得涅槃成自然業。妄心熏習義有二種。云何為二？一者、分別事識熏習，依諸凡夫二乘人等，厭生死苦，隨力所能，以漸趣向無上道故。二者、意熏習，謂諸菩薩發心勇猛速趣涅槃故。真如熏習義有二種。云何為二？一者、自體相熏習，二者、用熏習。自體相熏習者，從無始世來，具無漏法備，有不思議業，作境界之性。依此二義恒常熏習，以有力故，能令眾生厭生死苦、樂求涅槃，自信己身有真如法，發心修行。問曰：「若如是義者，一切眾生悉有真如，等皆熏習，云何有信、無信，無量前後差別？皆應一時自知有真如法，勤修方便等入涅槃。」答曰：「真如本一，而有無量無邊無明，從本已來自性差別厚薄不同故。過恒沙等上煩惱依無明起差別，我見愛染煩惱依無明起差別。如是一切煩惱，依於無明所起，前後無量差別，唯如來能知故。又諸佛法有因有緣，因緣具足乃得成辦。如木中火性是火正因，若無人知，不假方便能自燒木，無有是處。眾生亦爾，雖有正因熏習之力，若不值遇諸佛菩薩善知識等以之為緣，能自斷煩惱入涅槃者，則無是處。若雖有外緣之力，而內淨法未有熏習力者，亦不能究竟厭生死苦、樂求涅槃。若因緣具足者，所謂自有熏習之力，又為諸佛菩薩等慈悲願護故，能起厭苦之心，信有涅槃，修習善根。以修善根成熟故，則值諸佛菩薩示教利喜，乃能進趣，向涅槃道。」用熏習者，即是眾生外緣之力。如是外緣有無量義，略說二種。云何為二？一者、差別緣，二者、平等緣。差別緣者，此人依於諸佛菩薩等，從初發意始求道時乃至得佛，於中若見若念，或為眷屬父母諸親，或為給使，或為知友，或為怨家，或起四攝，乃至一切所作無量行緣，以起大悲熏習之力，能令眾生增長善根，若見若聞得利益故。此緣有二種。云何為二？一者、近緣，速得度故。二者、遠緣，久遠得度故。是近遠二緣，分別復有二種。云何為二？一者、增長行緣，二者、受道緣。平等緣者，一切諸佛菩薩，皆願度脫一切眾生，自然熏習恒常不捨。以同體智力故，隨應見聞而現作業。所謂眾生依於三昧，乃得平等見諸佛故。此體用熏習，分別復有二種。云何為二？一者、未相應，謂凡夫、二乘、初發意菩薩等，以意、意識熏習，依信力故而能修行；未得無分別心與體相應故，未得自在業修行與用相應故。二者、已相應，謂法身菩薩得無分別心，與諸佛智用相應，唯依法力自然修行，熏習真如，滅無明故。復次，染法從無始已來熏習不斷，乃至得佛後則有斷。淨法熏習則無有斷，盡於未來。此義云何？以真如法常熏習故，妄心則滅、法身顯現，起用熏習，故無有斷。復次，真如自體相者，一切凡夫、聲聞、緣覺、菩薩、諸佛，無有增減，非前際生、非後際滅，畢竟常恒。從本已來，性自滿足一切功德。所謂自體有大智慧光明義故，遍照法界義故，真實識知義故，自性清淨心義故，常樂我淨義故，清涼不變自在義故。具足如是過於恒沙不離、不斷、不異、不思議佛法，乃至滿足無有所少義故，名為如來藏，亦名如來法身。問曰：「上說真如，其體平等離一切相，云何復說體有如是種種功德？」答曰：「雖實有此諸功德義，而無差別之相，等同一味，唯一真如。此義云何？以無分別離分別相。是故無二。復以何義得說差別？以依業識，生滅相示。此云何示？以一切法本來唯心，實無於念，而有妄心，不覺起念，見諸境界故說無明。心性不起，即是大智慧光明義故。若心起見，則有不見之相。心性離見，即是遍照法界義故。若心有動，非真識知，無有自性，非常、非樂、非我、非淨，熱惱衰變則不自在，乃至具有過恒沙等妄染之義。對此義故，心性無動則有過恒沙等諸淨功德相義示現。若心有起，更見前法可念者則有所少。如是淨法無量功德，即是一心，更無所念，是故滿足。名為法身如來之藏。」復次，真如用者，所謂諸佛如來，本在因地發大慈悲，修諸波羅蜜，攝化眾生。立大誓願，盡欲度脫等眾生界。亦不限劫數盡於未來，以取一切眾生如己身故，而亦不取眾生相。此以何義？謂如實知一切眾生及與己身真如平等無別異故。以有如是大方便智，除滅無明、見本法身，自然而有不思議業種種之用，即與真如等遍一切處，又亦無有用相可得。何以故？謂諸佛如來唯是法身智相之身，第一義諦無有世諦境界，離於施作，但隨眾生見聞得益故說為用。此用有二種。云何為二？一者、依分別事識，凡夫、二乘心所見者，名為應身。以不知轉識現故見從外來，取色分齊不能盡知故。二者、依於業識，謂諸菩薩從初發意，乃至菩薩究竟地，心所見者，名為報身。身有無量色，色有無量相，相有無量好，所住依果亦有無量種種莊嚴隨所示現，即無有邊不可窮盡離分齊相，隨其所應，常能住持不毀不失。如是功德，皆因諸波羅蜜等無漏行熏，及不思議熏之所成就，具足無量樂相故，說為報身。又為凡夫所見者，是其麁色，隨於六道各見不同，種種異類非受樂相故，說為應身。復次，初發意菩薩等所見者，以深信真如法故，少分而見，知彼色相莊嚴等事，無來無去、離於分齊，唯依心現、不離真如。然此菩薩猶自分別，以未入法身位故。若得淨心，所見微妙其用轉勝，乃至菩薩地盡見之究竟。若離業識則無見相，以諸佛法身無有彼此色相迭相見故。問曰：「若諸佛法身離於色相者，云何能現色相？」答曰：「即此法身是色體故，能現於色。所謂從本已來色心不二，以色性即智故色體無形，說名智身；以智性即色故，說名法身遍一切處。所現之色無有分齊，隨心能示十方世界，無量菩薩無量報身，無量莊嚴各各差別，皆無分齊而不相妨。此非心識分別能知，以真如自在用義故。」復次，顯示從生滅門即入真如門。所謂推求五陰色之與心，六塵境界畢竟無念，以心無形相，十方求之終不可得。如人迷故謂東為西，方實不轉。眾生亦爾，無明迷故謂心為念，心實不動。若能觀察知心無念，即得隨順入真如門故。</p>
+</blockquote>
+<p><strong>唐译（实叉难陀译 · T1667）</strong></p>
+<blockquote class="sutra">
+<p>云何解釋分？此有三種，所謂顯示實義故、對治邪執故、分別修行正道相故。此中顯示實義者，依於一心有二種門，所謂心真如門、心生滅門。此二種門各攝一切法，以此展轉不相離故。心真如者，即是一法界大總相法門體，以心本性不生不滅相，一切諸法皆由妄念而有差別，若離妄念則無境界差別之相。是故諸法從本已來性離語言，一切文字不能顯說，離心攀緣無有諸相，究竟平等永無變異不可破壞，唯是一心，說名真如。以真如故，從本已來不可言說不可分別，一切言說唯假非實，但隨妄念無所有故。言真如者，此亦無相，但是一切言說中極以言遣言，非其體性有少可遣、有少可立。問曰：若如是者，眾生云何隨順悟入？答曰：若知雖說一切法而無能說所說，雖念一切法而無能念所念，爾時隨順妄念都盡，名為悟入。復次真如者，依言說建立有二種別。一真實空，究竟遠離不實之相，顯實體故。二真實不空，本性具足無邊功德，有自體故。復次真實空者，從本已來一切染法不相應故，離一切法差別相故，無有虛妄分別心故。應知真如非有相、非無相、非有無相、非非有無相，非一相、非異相、非一異相、非非一異相。略說以一切眾生妄分別心所不能觸，故立為空。據實道理，妄念非有、空性亦空，以所遮是無、能遮亦無故。言真實不空者，由妄念空無故，即顯真心常恒不變淨法圓滿，故名不空。亦無不空相，以非妄念心所行故，唯離念智之所證故。心生滅門者，謂依如來藏有生滅心轉，不生滅與生滅和合，非一非異，名阿賴耶識。此識有二種義，謂能攝一切法、能生一切法。復有二種義，一者覺義、二者不覺義。言覺義者，謂心第一義，性離一切妄念相。離一切妄念相故，等虛空界無所不遍，法界一相，即是一切如來平等法身。依此法身，說一切如來為本覺，以待始覺立為本覺。然始覺時即是本覺，無別覺起。立始覺者，謂依本覺有不覺，依不覺說有始覺。又以覺心源故名究竟覺，不覺心源故非究竟覺。如凡夫人，前念不覺起於煩惱，後念制伏令不更生。此雖名覺，即是不覺。如二乘人及初業菩薩，覺有念無念體相別異，以捨麁分別故名相似覺。如法身菩薩，覺念無念皆無有相，捨中品分別故名隨分覺。若超過菩薩地，究竟道滿足，一念相應覺心初起始名為覺。遠離覺相微細分別究竟永盡，心根本性常住現前，是為如來，名究竟覺。是故經說：若有眾生能觀一切妄念無相，則為證得如來智慧。又言：心初起者但隨俗說，求其初相終不可得。心尚無有，何況有初？是故一切眾生不名為覺，以無始來恒有無明妄念相續未曾離故。若妄念息，即知心相生住異滅皆悉無相，以於一心前後同時皆不相應無自性故，如是知已則知始覺不可得，以不異本覺故。復次本覺隨染，分別生二種差別相，一淨智相、二不思議用相。淨智相者，謂依法熏習、如實修行功行滿足，破和合識、滅轉識相，顯現法身清淨智故。一切心識相即是無明相，與本覺非一非異，非是可壞、非不可壞，如海水與波非一非異，波因風動，非水性動；若風止時，波動即滅，非水性滅。眾生亦爾，自性清淨心，因無明風動，起識波浪。如是三事，皆無形相、非一非異。然性淨心是動識本，無明滅時動識隨滅，智性不壞。不思議用相者，依於淨智能起一切勝妙境界常無斷絕，謂如來身具足無量增上功德，隨眾生根示現成就無量利益。復次覺相有四種大義，清淨如虛空明鏡。一、真實空大義如虛空明鏡，謂一切心境界相及覺相皆不可得故。二、真實不空大義如虛空明鏡，謂一切法圓滿成就無能壞性。一切世間境界之相皆於中現，不出不入、不滅不壞、常住一心，一切染法所不能染。智體具足無邊無漏功德為因，熏習一切眾生心故。三、真實不空離障大義如虛空明鏡，謂煩惱、所知二障永斷，和合識滅，本性清淨常安住故。四、真實不空示現大義如虛空明鏡，謂依離障法，隨所應化現如來等種種色聲，令彼修行諸善根故。不覺義者，謂從無始來不如實知真法一故，不覺心起而有妄念。然彼妄念自無實相、不離本覺，猶如迷人依方故迷，迷無自相、不離於方。眾生亦爾，依於覺故而有不覺妄念迷生，然彼不覺自無實相、不離本覺。復待不覺以說真覺，不覺既無真覺亦遣。復次依於覺故而有不覺，生三種相不相捨離。一無明業相，以依不覺，心動為業，覺則不動。動則有苦，果不離因故。二能見相，以依心動能見境界，不動則無見。三境界相，以依能見，妄境相現，離見則無境。以有虛妄境界緣故。復生六種相。一智相，謂緣境界生愛非愛心。二相續相，謂依於智苦樂覺念相應不斷。三執著相，謂依苦樂覺念相續而生執著。四執名等相，謂依執著分別名等諸安立相。五起業相，謂依執名等起於種種諸差別業。六業繫苦相，謂依業受苦不得自在。是故當知，一切染法悉無有相，皆因無明而生起故。復次覺與不覺有二種相，一同相、二異相。言同相者，如種種瓦器皆同土相，如是無漏無明種種幻用皆同真相。是故佛說：一切眾生無始已來常入涅槃。菩提非可修相、非可生相，畢竟無得。無有色相而可得見，見色相者當知皆是隨染幻用，非是智色不空之相，以智相不可得故。廣如彼說。言異相者，如種種瓦器各各不同，此亦如是，無漏無明種種幻用相差別故。復次生滅因緣者，謂諸眾生依心意識轉。此義云何？以依阿賴耶識有無明不覺起，能見能現能取境界分別相續，說名為意。此意復有五種異名。一名業識，謂無明力不覺心動。二名轉識，謂依動心能見境相。三名現識，謂現一切諸境界相，猶如明鏡現眾色像，現識亦爾。如其五境對至即現，無有前後，不由功力。四名智識，謂分別染淨諸差別法。五名相續識，謂恒作意相應不斷，任持過去善惡等業令無失壞，成熟現未苦樂等報使無違越，已曾經事忽然憶念、未曾經事妄生分別。是故三界一切皆以心為自性，離心則無六塵境界。何以故？一切諸法以心為主、從妄念起，凡所分別皆分別自心，心不見心無相可得。是故當知，一切世間境界之相，皆依眾生無明妄念而得建立。如鏡中像無體可得，唯從虛妄分別心轉心生則種種法生，心滅則種種法滅故。言意識者，謂一切凡夫依相續識執我我所，種種妄取六種境界。亦名分離識，亦名分別事識，以依見愛等熏而增長故。無始無明熏所起識，非諸凡夫二乘智慧之所能知，解行地菩薩始學觀察，法身菩薩能少分知，至究竟地猶未知盡，唯有如來能總明了。此義云何？以其心性本來清淨，無明力故染心相現，雖有染心而常明潔無有改變。復以本性無分別故，雖復遍生一切境界而無變易，以不覺一法界故不相應。無明分別起生諸染心，如是之義甚深難測，唯佛能知，非餘所了。此所生染心有六種別。一執相應染，聲聞緣覺及信相應地諸菩薩能遠離。二不斷相應染，信地菩薩勤修力能少分離，至淨心地永盡無餘。三分別智相應染，從具戒地乃至具慧地能少分離，至無相行地方得永盡。四現色不相應染，此色自在地之所除滅。五見心不相應染，此心自在地之所除滅。六根本業不相應染，此從菩薩究竟地入如來地之所除滅。不覺一法界者，始從信地觀察起行，至淨心地能少分離，入如來地方得永盡。相應義者，心分別異、染淨分別異，知相、緣相同。不相應義者，即心不覺，常無別異，知相、緣相不同。染心者，是煩惱障，能障真如根本智故。無明者，是所知障，能障世間業自在智故。此義云何？以依染心，執著無量能取所取虛妄境界，違一切法平等之性。一切法性平等寂滅無有生相，無明不覺，妄與覺違。是故於一切世間種種境界差別業用，皆悉不能如實而知。復次分別心生滅相者，有二種別，一麁謂相應心、二細謂不相應心。麁中之麁、凡夫智境；麁中之細及細中之麁，菩薩智境。此二種相皆由無明熏習力起，然依因依緣，因是不覺、緣是妄境；因滅則緣滅，緣滅故相應心滅、因滅故不相應心滅。問：若心滅者，云何相續？若相續者，云何言滅？答：實然。今言滅者，但心相滅，非心體滅。如水因風而有動相，以風滅故動相即滅，非水體滅。若水滅者，動相應斷，以無所依無能依故；以水體不滅，動相相續。眾生亦爾，以無明力令其心動，無明滅故動相即滅，非心體滅。若心滅者，則眾生斷，以無所依無能依故；以心體不滅，心動相續。復次以四種法熏習義故，染淨法起無有斷絕。一淨法，謂真如；二染因，謂無明；三妄心，謂業識；四妄境，謂六塵。熏習義者，如世衣服非臭非香，隨以物熏則有彼氣。真如淨法性非是染，無明熏故則有染相。無明染法實無淨業，真如熏故說有淨用。云何熏習染法不斷？所謂依真如故而起無明為諸染因，然此無明即熏真如，既熏習已生妄念心，此妄念心復熏無明，以熏習故不覺真法，以不覺故妄境相現。以妄念心熏習力故，生於種種差別執著、造種種業，受身心等眾苦果報。妄境熏義有二種別，一增長分別熏、二增長執取熏。妄心熏義亦二種別，一增長根本業識熏，令阿羅漢辟支佛一切菩薩受生滅苦；二增長分別事識熏，令諸凡夫受業繫苦。無明熏義亦二種別，一根本熏，成就業識義；二見愛熏，成就分別事識義。云何熏習淨法不斷？謂以真如熏於無明，以熏習因緣力故，令妄念心厭生死苦求涅槃樂。以此妄心厭求因緣復熏真如，以熏習故則自信己身有真如法本性清淨，知一切境界唯心妄動畢竟無有。以能如是如實知故，修遠離法，起於種種諸隨順行，無所分別無所取著，經於無量阿僧祇劫，慣習力故無明則滅，無明滅故心相不起，心不起故境界相滅。如是一切染因染緣及以染果心相都滅，名得涅槃，成就種種自在業用。妄心熏義有二種別，一分別事識熏，令一切凡夫二乘厭生死苦，隨己堪能趣無上道；二意熏，令諸菩薩發心勇猛，速疾趣入無住涅槃。真如熏義亦二種別，一體熏、二用熏。體熏者，所謂真如從無始來具足一切無量無漏，亦具難思勝境界用，常無間斷熏眾生心。以此力故，令諸眾生厭生死苦求涅槃樂，自信己身有真實法發心修行。問：若一切眾生同有真如等皆熏習，云何而有信不信者？從初發意乃至涅槃，前後不同無量差別，如是一切悉應齊等。答：雖一切眾生等有真如，然無始來無明厚薄無量差別過恒沙數，我見愛等纏縛煩惱亦復如是，唯如來智之所能知，故令信等前後差別。又諸佛法有因有緣，因緣具足事乃成辦。如木中火性是火正因，若無人知或、有雖知而不施功，欲令出火焚燒木者無有是處。眾生亦爾，雖有真如體熏因力，若不遇佛諸菩薩等善知識緣，或雖不修勝行、不生智慧、不斷煩惱，能得涅槃無有是處。又復雖有善知識緣，儻內無真如熏習因力，必亦不能厭生死苦求涅槃樂，要因緣具足乃能如是。云何具足？謂自相續中有熏習力，諸佛菩薩慈悲攝護，乃能厭生死苦信有涅槃，種諸善根修習成熟。以是復值諸佛菩薩示教利喜，令修勝行，乃至成佛入于涅槃。用熏者，即是眾生外緣之力有無量義。略說二種，一差別緣、二平等緣。差別緣者，謂諸眾生從初發心乃至成佛，蒙佛菩薩等諸善知識隨所應化而為現身，或為父母、或為妻子、或為眷屬、或為僕使、或為知友、或作怨家、或復示現天王等形，或以四攝、或以六度，乃至一切菩提行緣，以大悲柔軟心廣大福智藏，熏所應化一切眾生，令其見聞及以憶念如來等形增長善根。此緣有二，一近緣，速得菩提故；二遠緣，久遠方得故。此二差別復各二種，一增行緣、二入道緣。平等緣者，謂一切諸佛及諸菩薩，以平等智慧、平等志願普欲拔濟一切眾生，任運相續常無斷絕。以此智願熏眾生故，令其憶念諸佛菩薩，或見或聞而作利益，入淨三昧隨所斷障得無礙眼，於念念中一切世界平等現見無量諸佛及諸菩薩。此體用熏復有二別，一未相應、二已相應。未相應者，謂凡夫二乘初行菩薩，以意意識熏，唯依信力修行，未得無分別心修行，未與真如體相應故；未得自在業修行，未與真如用相應故。已相應者，謂法身菩薩得無分別心，與一切如來自體相應故，得自在業與一切如來智用相應故，唯依法力任運修行，熏習真如滅無明故。復次染熏習，從無始來不斷，成佛乃斷。淨熏習，盡於未來畢竟無斷，以真如法熏習故，妄心則滅、法身顯現，用熏習起故無有斷。復次真如自體相者，一切凡夫聲聞緣覺菩薩諸佛無有增減，非前際生非後際滅常恒究竟，從無始來本性具足一切功德，謂大智慧光明義、遍照法界義、如實了知義、本性清淨心義、常樂我淨義、寂靜不變自在義。如是等過恒沙數非同非異不思議佛法無有斷絕，依此義故名如來藏，亦名法身。問：上說真如離一切相，云何今說具足一切諸功德相？答：雖實具有一切功德，然無差別相，彼一切法皆同一味一真，離分別相無二性故。以依業識等生滅相，而立彼一切差別之相。此云何立？以一切法本來唯心實無分別，以不覺故分別心起見有境界，名為無明。心性本淨無明不起，即於真如立大智慧光明義。若心性見境則有不見之相，心性無見則無不見，即於真如立遍照法界義。若心有動則非真了知，非本性清淨、非常樂我淨、非寂靜，是變異不自在，由是具起過於恒沙虛妄雜染。以心性無動故，即立真實了知義，乃至過於恒沙清淨功德相義。若心有起、見有餘境可分別求，則於內法有所不足。以無邊功德即一心自性，不見有餘法而可更求，是故滿足過於恒沙非異非一不可思議諸佛之法無有斷絕，故說真如名如來藏，亦復名為如來法身。復次真如用者，謂一切諸佛在因地時發大慈悲，修行諸度四攝等行，觀物同己普皆救脫，盡未來際不限劫數，如實了知自他平等，而亦不取眾生之相。以如是大方便智，滅無始無明、證本法身，任運起於不思議業種種自在差別作用，周遍法界與真如等，而亦無有用相可得。何以故？一切如來唯是法身，第一義諦無有世諦境界作用，但隨眾生見聞等故而有種種作用不同。此用有二，一依分別事識，謂凡夫二乘心所見者是名化身，此人不知轉識影現，見從外來取色分限，然佛化身無有限量；二依業識，謂諸菩薩從初發心乃至菩薩究竟地心所見者名受用身，身有無量色、色有無量相、相有無量好，所住依果亦具無量功德莊嚴，隨所應見無量無邊無際無斷，非於心外如是而見。此諸功德皆因波羅蜜等無漏行熏及不思議熏之所成就，具無邊喜樂功德相故亦名報身。又凡夫等所見是其麁用，隨六趣異種種差別，無有無邊功德樂相，名為化身。初行菩薩見中品用，以深信真如故得少分見，知如來身無去無來無有斷絕，唯心影現不離真如。然此菩薩猶未能離微細分別，以未入法身位故。淨心菩薩見微細用，如是轉勝乃至菩薩究竟地中見之方盡。此微細用是受用身，以有業識見受用身，若離業識則無可見。一切如來皆是法身，無有彼此差別色相，互相見故。問：若佛法身無有種種差別色相，云何能現種種諸色？答：以法身是色實體故，能現種種色。謂從本已來色心無二，以色本性即心自性，說名智身；以心本性即色自性，說名法身。依於法身，一切如來所現色身遍一切處無有間斷，十方菩薩隨所堪任、隨所願樂，見無量受用身、無量莊嚴土各各差別，不相障礙無有斷絕。此所現色身，一切眾生心意識不能思量，以是真如自在甚深用故。復次為令眾生從心生滅門入真如門故，令觀色等相皆不成就。云何不成就？謂分析麁色漸至微塵，復以方分析此微塵。是故若麁若細一切諸色，唯是妄心分別影像實無所有。推求餘蘊漸至剎那，求此剎那相，別非一無為之法，亦復如是，離於法界終不可得。如是十方一切諸法應知悉然。猶如迷人謂東為西，方實不轉。眾生亦爾，無明迷故謂心為動，而實不動。若知動心，即不生滅，即得入於真如之門。</p>
+</blockquote>
+<h3 id="节题释义-2">节题释义</h3> <p>「显示正义」是解释分的第一子目，也是全论义理主体。此分就一心开二门：<strong>心真如门</strong>显心之本体（不生不灭、平等离相），<strong>心生灭门</strong>显心之随缘（不觉起浪、染净相续），再由觉与不觉、熏习染净，明从生灭门还入真如门的路向。所显即第二节「一心二门三大」之正义。</p>
+<h3 id="字源与名相-2">字源与名相</h3>
+<ul>
+<li><strong>心真如门</strong>：就心之真如相观入；心体不生不灭、离言离名、毕竟平等，是大乘体。</li>
+<li><strong>心生灭门</strong>：就心之生灭因缘相观入；依如来藏，不生不灭与生灭和合，染净生起相续。</li>
+<li><strong>阿梨耶识（阿赖耶识 ·
+ālayavijñāna）</strong>：梁译「阿梨耶」、唐译「阿賴耶」，译藏识；即生灭与不生不灭和合之识，能摄一切法、生一切法。</li>
+<li><strong>本觉／始觉</strong>：本觉是心体离念、自性清净之本具觉性；始觉是依本觉、对不觉而修还之觉；始觉究竟即同本觉。</li>
+<li><strong>不觉</strong>：不如实知真如法一，心起妄念；念无自相，不离本觉。</li>
+<li><strong>三细相／六粗相</strong>：不觉所生——三细：无明业相、能见相、境界相；境界缘复生六粗：智相、相续相、执取相、计名字相、起业相、业系苦相。</li>
+<li><strong>熏习</strong>：真如与无明、业识、妄境四法辗转相熏；染熏起染法不断，净熏起净法不断。</li>
+<li><strong>如来藏</strong>：真如自性从本以来性自满足一切功德，在缠名如来藏，出缠名法身。</li>
+<li><strong>应身／报身</strong>：真如依用现二身——凡夫二乘所见麁色名应身（化身）；菩萨依业识所见微妙功德相名报身（受用身）。</li>
+</ul>
+<h3 id="白话讲读-2">白话讲读</h3> <p>这一节是全论的心脏。先说：同一个心，从两条路看进去——一条看它本来清净、不生不灭的样子，叫真如门；一条看它随缘起灭、忽染忽净的样子，叫生灭门。两门不相离，都收在这一个心里。</p>
+<p>真如门这边：心本来没有生灭，一切差别都是妄念分别出来的；离了妄念，就没有境界相。真如又说「空」与「不空」：空，是它从本以来不与一切染法相应；不空，是它自体具足无量清净功德。</p>
+<p>生灭门这边：依如来藏有了生灭心，不生不灭的本体与生灭和合，非一非异，叫阿梨耶识。这个识有觉、不觉两面。觉的一面：心体离念，等虚空遍法界，就是如来平等法身，叫本觉；顺着本觉修还，叫始觉。不觉的一面：不认识真如本来是一，忽然起念，于是先动（业相）、再见（能见相）、再现境界（境界相），境界现前又起分别、相续、执取、立名、造业、受苦，一层粗过一层。</p>
+<p>末后说熏习：真如、无明、业识、妄境四样辗转熏习，染的熏来熏去不断，净的也熏来熏去不断。众生虽有真如内因，还要遇善知识外缘，因缘具足才能厌苦求涅槃。最后明：从生灭门推求五阴六尘毕竟无念，心实不动，迷时谓东作西，悟时方知心本不生灭，由此还入真如门。</p>
+<h3 id="逐段深解-2">逐段深解</h3>
+<p><strong>一、二门总标。</strong>
+依一心法有二种门：心真如门、心生灭门。二门各总摄一切法，以不相离故。离一心则无别二门，离二门亦无以显一心。</p>
+<p><strong>二、真如门：空与不空。</strong>
+心真如即一法界大总相法门体，心性不生不灭；一切诸法唯依妄念有差别，离妄念则无境界之相。故一切法离言说相、离名字相、离心缘相，毕竟平等、无变异、不可破坏，唯是一心，故名真如。真如依言说分二义：<strong>如实空</strong>，从本以来不与染法相应，离差别相、无虚妄心念，非有非无、非一非异，离妄心则实无可空；<strong>如实不空</strong>，法体空无妄故，真心常恒不变、净法满足，然亦无相可取，唯离念智所证。</p>
+<p><strong>三、生灭门：如来藏与阿梨耶识。</strong>
+心生灭者，依如来藏故有生灭心，所谓不生不灭与生灭和合，非一非异，名为阿梨耶识。此识二义：能摄一切法、能生一切法；复有觉义、不觉义。此即「依如来藏故有生灭性」之枢纽：真如不守自性，随缘成识；识体不离真如，故非一非异。</p>
+<p><strong>四、觉义：本觉始觉与四觉。</strong>
+觉即心体离念；离念相者等虚空界、无所不遍，法界一相即如来平等法身，依此法身说名本觉。本觉对始觉说，始觉依本觉而有不觉、依不觉说有始觉，觉心源名究竟觉，不觉心源非究竟觉。觉有深浅四位：凡夫觉知前念恶、止后念，犹是不觉；二乘与初发意菩萨舍粗分别，名相似觉；法身菩萨离中品分别，名随分觉；菩萨地尽、一念相应、见心性常住，名究竟觉。本觉随染复分二相：<strong>智净相</strong>（依法力熏习、如实修行，破和合识、显法身智净）、<strong>不思议业相</strong>（依智净起胜妙境界，随众生根自然得益）。觉体复有四镜：如实空镜、因熏习镜、法出离镜、缘熏习镜。</p>
+<p><strong>五、不觉义：三细六粗。</strong>
+不觉谓不如实知真如法一，不觉心起而有其念；念无自相，不离本觉，如迷人依方故迷，离方则无迷。依不觉生三细相：无明业相（心動為業）、能见相（依動能見）、境界相（依見妄現）；依境界缘复生六粗：智相（分别爱不爱）、相续相（苦乐不断）、执取相（住持苦乐生著）、计名字相（分别假名言相）、起业相（寻名取著造业）、业系苦相（依业受果不自在）。无明能生一切染法，一切染法皆是不觉相。</p>
+<p><strong>六、同相异相与心意意识。</strong>
+觉与不觉有同相、异相：同相如瓦器同微尘性，无漏无明皆同真如性相；异相如瓦器各各不同，随染幻差别。生灭因缘依心、意、意识转：依阿梨耶识有无明不觉而起，能见、能现、能取境界、起念相续，说名为意；意有五名——业识、转识、现识、智识、相续识。意识即相续识，凡夫取著转深、计我我所、攀缘六尘，亦名分離识、分别事识。染心有六种，分相应染与不相应染；染心名烦恼碍，障真如根本智；无明名智碍，障世间自然业智。生灭复分粗细：麁与心相应、細与心不相应；麁中麁凡夫境，麁中細及細中麁菩萨境，細中細佛境。</p>
+<p><strong>七、唯心相灭，非心体灭。</strong>
+设问心灭何以相续、相续何以说灭？答：所言灭者唯心相灭，非心体灭。如水因风有動相，风灭则動相随灭，非水體灭；无明依心体而动，痴灭故心相随灭，非心智灭。此明真如心体不随染净生灭。</p>
+<p><strong>八、熏习与还入真如。</strong>
+四法熏习：净法真如、染因无明、妄心业识、妄境六尘。熏习如衣服染香：真如净法本无染，无明熏故有染相；无明染法本无净，真如熏故有净用。染法不断：真如→无明→妄心→妄境辗转增長；净法不断：真如熏无明，令妄心厌生死苦、乐求涅槃，熏真如而自信己性，久習无明则灭，因缘俱灭、心相皆尽，名得涅槃。真如熏又分体熏（自体相熏习）、用熏（外缘差别缘、平等缘）；众生虽有正因熏习，必遇佛菩萨善知识为缘，因缘具足乃得成办，如木中火性是正因，无人方便不能自烧。真如自体相：凡夫至诸佛无有增减、毕竟常恒，性自满足大智慧光明、遍照法界、真实识知、自性清净、常乐我净等功德，名如来藏，亦名如来法身。真如用：诸佛因地发慈悲、摄化众生，除无明、见法身，自然起不思议业用；依分别事识所见名应身，依业识所见名报身，色心不二、法身能现诸色。终令众生从生灭门推求五阴六尘毕竟无念，知心无形、十方求之不可得；如迷人谓东为西，方实不转，无明迷故谓心为念，心实不动；观知心无念，即随顺入真如门。</p>
+<blockquote class="sutra">
+<p><strong>杯管模型相应</strong>：杯喻真如门——能容之体自性清净、平等不减，虽受风而动，湿性不坏；管喻生灭门——不觉起浪、三细六粗沿管流转，染净相续。熏习如风触杯管：染熏则浪起，净熏则浪息；息浪非碎杯，唯心相灭、非心体灭。二门同属一器，还觉之路即由管观回杯。</p>
+</blockquote>
+<figure class="fig">
+<div class="fig-bg"
+style="padding-bottom:71.05%;background-image:url(&#39;data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22760%22%20height%3D%22540%22%20viewBox%3D%220%200%20760%20540%22%3E%0A%3Cdefs%3E%3Cmarker%20id%3D%22ah%22%20markerWidth%3D%228%22%20markerHeight%3D%228%22%20refX%3D%227%22%20refY%3D%223%22%20orient%3D%22auto%22%3E%3Cpath%20d%3D%22M0%2C0%20L7%2C3%20L0%2C6%20z%22%20fill%3D%22%237C6D5C%22%2F%3E%3C%2Fmarker%3E%3C%2Fdefs%3E%0A%3Crect%20x%3D%2210%22%20y%3D%2216%22%20width%3D%22740%22%20height%3D%22508%22%20fill%3D%22%23F7F4EE%22%20stroke%3D%22%237C6D5C%22%20stroke-width%3D%221.0%22%2F%3E%0A%3Crect%20x%3D%2222%22%20y%3D%2228%22%20width%3D%22716%22%20height%3D%22484%22%20fill%3D%22none%22%20stroke%3D%22%23DCD5C8%22%20stroke-width%3D%220.8%22%2F%3E%0A%3Ctext%20x%3D%22380%22%20y%3D%2252%22%20font-size%3D%2215%22%20fill%3D%22%2325211D%22%20text-anchor%3D%22middle%22%20font-family%3D%22Noto%20Serif%20CJK%20SC%2C%20Noto%20Serif%20SC%2C%20Songti%20SC%2C%20serif%22%20letter-spacing%3D%223%22%3E%E5%9B%BE%E4%B8%89%E3%80%80%E6%98%BE%E7%A4%BA%E6%AD%A3%E4%B9%89%C2%B7%E8%A7%89%E4%B8%8E%E4%B8%8D%E8%A7%89%3C%2Ftext%3E%0A%3Cline%20x1%3D%22230%22%20y1%3D%2266%22%20x2%3D%22530%22%20y2%3D%2266%22%20stroke%3D%22%23994433%22%20stroke-width%3D%221.0%22%2F%3E%0A%3Crect%20x%3D%2260%22%20y%3D%22108%22%20width%3D%22300%22%20height%3D%22226%22%20fill%3D%22%23F7F4EE%22%20stroke%3D%22%237C6D5C%22%20stroke-width%3D%221.0%22%2F%3E%0A%3Ctext%20x%3D%22210%22%20y%3D%22132%22%20font-size%3D%2213%22%20fill%3D%22%2325211D%22%20text-anchor%3D%22middle%22%20font-family%3D%22Noto%20Serif%20CJK%20SC%2C%20Noto%20Serif%20SC%2C%20Songti%20SC%2C%20serif%22%3E%E8%A7%89%20%C2%B7%20%E6%9C%AC%E8%A7%89%3C%2Ftext%3E%0A%3Ctext%20x%3D%22210%22%20y%3D%22168%22%20font-size%3D%2210%22%20fill%3D%22%237C6D5C%22%20text-anchor%3D%22middle%22%20font-family%3D%22Noto%20Serif%20CJK%20SC%2C%20Noto%20Serif%20SC%2C%20Songti%20SC%2C%20serif%22%3E%E5%BF%83%E4%BD%93%E7%A6%BB%E5%BF%B5%EF%BC%8C%E7%AD%89%E8%99%9A%E7%A9%BA%E7%95%8C%3C%2Ftext%3E%0A%3Ctext%20x%3D%22210%22%20y%3D%22202%22%20font-size%3D%2210%22%20fill%3D%22%237C6D5C%22%20text-anchor%3D%22middle%22%20font-family%3D%22Noto%20Serif%20CJK%20SC%2C%20Noto%20Serif%20SC%2C%20Songti%20SC%2C%20serif%22%3E%E5%A7%8B%E8%A7%89%E8%BF%98%E5%BD%92%EF%BC%8C%E5%90%8C%E4%BA%8E%E6%9C%AC%E8%A7%89%3C%2Ftext%3E%0A%3Ctext%20x%3D%22210%22%20y%3D%22236%22%20font-size%3D%2210%22%20fill%3D%22%237C6D5C%22%20text-anchor%3D%22middle%22%20font-family%3D%22Noto%20Serif%20CJK%20SC%2C%20Noto%20Serif%20SC%2C%20Songti%20SC%2C%20serif%22%3E%E7%9B%B8%E4%BC%BC%C2%B7%E9%9A%8F%E5%88%86%C2%B7%E7%A9%B6%E7%AB%9F%EF%BC%8C%E8%A7%89%E6%9C%89%E6%B7%B1%E6%B5%85%3C%2Ftext%3E%0A%3Crect%20x%3D%22400%22%20y%3D%22108%22%20width%3D%22300%22%20height%3D%22226%22%20fill%3D%22%23F7F4EE%22%20stroke%3D%22%237C6D5C%22%20stroke-width%3D%221.0%22%2F%3E%0A%3Ctext%20x%3D%22550%22%20y%3D%22132%22%20font-size%3D%2213%22%20fill%3D%22%2325211D%22%20text-anchor%3D%22middle%22%20font-family%3D%22Noto%20Serif%20CJK%20SC%2C%20Noto%20Serif%20SC%2C%20Songti%20SC%2C%20serif%22%3E%E4%B8%8D%E8%A7%89%20%C2%B7%20%E4%B8%89%E7%BB%86%E5%85%AD%E7%B2%97%3C%2Ftext%3E%0A%3Ctext%20x%3D%22550%22%20y%3D%22168%22%20font-size%3D%2210%22%20fill%3D%22%237C6D5C%22%20text-anchor%3D%22middle%22%20font-family%3D%22Noto%20Serif%20CJK%20SC%2C%20Noto%20Serif%20SC%2C%20Songti%20SC%2C%20serif%22%3E%E4%B8%89%E7%BB%86%EF%BC%9A%E4%B8%9A%E7%9B%B8%C2%B7%E8%83%BD%E8%A7%81%C2%B7%E5%A2%83%E7%95%8C%3C%2Ftext%3E%0A%3Ctext%20x%3D%22550%22%20y%3D%22202%22%20font-size%3D%2210%22%20fill%3D%22%237C6D5C%22%20text-anchor%3D%22middle%22%20font-family%3D%22Noto%20Serif%20CJK%20SC%2C%20Noto%20Serif%20SC%2C%20Songti%20SC%2C%20serif%22%3E%E5%85%AD%E7%B2%97%EF%BC%9A%E6%99%BA%C2%B7%E7%BB%AD%C2%B7%E6%89%A7%C2%B7%E5%90%8D%C2%B7%E4%B8%9A%C2%B7%E8%8B%A6%3C%2Ftext%3E%0A%3Ctext%20x%3D%22550%22%20y%3D%22236%22%20font-size%3D%2210%22%20fill%3D%22%237C6D5C%22%20text-anchor%3D%22middle%22%20font-family%3D%22Noto%20Serif%20CJK%20SC%2C%20Noto%20Serif%20SC%2C%20Songti%20SC%2C%20serif%22%3E%E4%BE%9D%E4%B8%8D%E8%A7%89%E7%94%9F%E6%9F%93%EF%BC%8C%E5%BF%B5%E6%97%A0%E8%87%AA%E7%9B%B8%E4%B8%8D%E7%A6%BB%E8%A7%89%3C%2Ftext%3E%0A%3Cline%20x1%3D%22360%22%20y1%3D%22200%22%20x2%3D%22400%22%20y2%3D%22200%22%20stroke%3D%22%23994433%22%20stroke-width%3D%221.0%22%20marker-end%3D%22url%28%23ah%29%22%2F%3E%0A%3Cline%20x1%3D%22400%22%20y1%3D%22236%22%20x2%3D%22360%22%20y2%3D%22236%22%20stroke%3D%22%23994433%22%20stroke-width%3D%221.0%22%20marker-end%3D%22url%28%23ah%29%22%2F%3E%0A%3Ctext%20x%3D%22380%22%20y%3D%22188%22%20font-size%3D%229%22%20fill%3D%22%23994433%22%20text-anchor%3D%22middle%22%20font-family%3D%22Noto%20Serif%20CJK%20SC%2C%20Noto%20Serif%20SC%2C%20Songti%20SC%2C%20serif%22%3E%E6%97%A0%E6%98%8E%E7%86%8F%3C%2Ftext%3E%0A%3Ctext%20x%3D%22380%22%20y%3D%22252%22%20font-size%3D%229%22%20fill%3D%22%23994433%22%20text-anchor%3D%22middle%22%20font-family%3D%22Noto%20Serif%20CJK%20SC%2C%20Noto%20Serif%20SC%2C%20Songti%20SC%2C%20serif%22%3E%E7%9C%9F%E5%A6%82%E7%86%8F%3C%2Ftext%3E%0A%3Cline%20x1%3D%2260%22%20y1%3D%22444%22%20x2%3D%22700%22%20y2%3D%22444%22%20stroke%3D%22%237C6D5C%22%20stroke-width%3D%220.9%22%20stroke-dasharray%3D%223%2C3%22%2F%3E%0A%3Ctext%20x%3D%22380%22%20y%3D%22470%22%20font-size%3D%2213%22%20fill%3D%22%2325211D%22%20text-anchor%3D%22middle%22%20font-family%3D%22Noto%20Serif%20CJK%20SC%2C%20Noto%20Serif%20SC%2C%20Songti%20SC%2C%20serif%22%20letter-spacing%3D%221%22%3E%E4%BE%9D%E4%B8%8D%E8%A7%89%E8%B5%B7%E7%94%9F%E7%81%AD%EF%BC%8C%E4%BE%9D%E6%9C%AC%E8%A7%89%E8%BF%98%E8%A7%89%EF%BC%8C%E7%86%8F%E4%B9%A0%E7%9B%B8%E7%BB%AD%3C%2Ftext%3E%0A%3C%2Fsvg%3E&#39;)">
+
+</div>
+<figcaption>
+显示正义·觉与不觉：二门不一不异，无明熏习成流转<br><span>左觉本觉，右不觉三细六粗，中间无明熏、真如熏双向相续</span>
+</figcaption>
+</figure>
+<h3 id="俗见勘破-2">俗见勘破</h3> <ul>
+<li><strong>误</strong>：真如门与生灭门是两个心，一个清净、一个污染。<strong>正</strong>：二门不相离，同依一心；真如门观其体，生灭门观其随缘，非两物各立。</li>
+<li><strong>误</strong>：觉是修行新得到的一个东西，从前没有。<strong>正</strong>：本觉是心体本具，始觉是还复本觉；始觉究竟即同本觉，觉非外来、非新得。</li>
+<li><strong>误</strong>：无明断尽、心体也就灭掉了，修行是把妄心连根除空。<strong>正</strong>：唯心相灭、非心体灭；如風滅浪息，水體不壞。除的是不觉妄念相续，不是清净心体。</li>
+<li><strong>误</strong>：成佛是另往一个清净世界，与当下这颗心无关。<strong>正</strong>：即此一心染尽相显，法身、报应皆不离真如用；三界唯心，离心则无六尘境界。</li>
+<li><strong>误</strong>：三细六粗是心外另有一套烦恼在生起。<strong>正</strong>：皆依不觉妄心而转，心不見心、无相可得；境界如镜中像，无体可得。</li>
+</ul>
+<h3 id="跨典互参-2">跨典互参</h3>
+<ul>
+<li><strong>《楞伽经》</strong>：辨藏识与真心不一不异；此论「不生不灭与生灭和合，非一非异，名阿梨耶识」直承其绪，而以觉／不觉二门统摄。两论对读，可见藏识系如何开出真常唯心。</li>
+<li><strong>《楞严经》</strong>：常住见性、迷时谓东作西，与此节「如迷人谓东为西，方实不转」「心实不动」义相印；真如门旁参常住真心。</li>
+<li><strong>《坛经》</strong>：无念为宗、般若自性；此节「观无念者则向佛智」「知心无念即入真如门」，为宗下无念法门的论典先导。</li>
+<li><strong>旁参</strong>：本觉／始觉与《起信》一心二门为枢纽，后世禅宗「本来面目」「迷凡悟圣」皆沿此脉。</li>
+</ul>
+<h3 id="历代诸说-2">历代诸说</h3> <p>〔待补：法藏《大乘起信论义记》释二门、本觉始觉、熏习诸义；憨山德清《起信论直解》；印顺《起信论讲记》对一心二门与如来藏系的判摄。核到原说后入栏；近代真伪之辨另置附录。〕</p>
+<h2 class="part" id="第四节-解释分对治邪执"><span class="pn">第四节</span><span class="pt">解释分·对治邪执</span><span class="ltag">显义</span></h2><p class="lead">对治邪执：离我执、法执，遣除邪见妄执。</p>
+<h3 id="原文底本-3">原文底本</h3> <p><strong>梁译（真谛译 · T1666）</strong></p>
+<blockquote class="sutra">
+<p>對治邪執者，一切邪執皆依我見，若離於我則無邪執。是我見有二種。云何為二？一者、人我見，二者、法我見。人我見者，依諸凡夫說有五種。云何為五？一者、聞修多羅說如來法身畢竟寂寞猶如虛空，以不知為破著故，即謂虛空是如來性。云何對治？明虛空相是其妄法、體無不實，以對色故有，是可見相令心生滅。以一切色法本來是心，實無外色。若無色者，則無虛空之相。所謂一切境界唯心妄起故有，若心離於妄動則一切境界滅，唯一真心無所不遍。此謂如來廣大性智究竟之義，非如虛空相故。二者、聞修多羅說世間諸法畢竟體空，乃至涅槃真如之法亦畢竟空，從本已來自空離一切相。以不知為破著故，即謂真如、涅槃之性唯是其空。云何對治？明真如法身自體不空，具足無量性功德故。三者、聞修多羅說如來之藏無有增減，體備一切功德之法。以不解故，即謂如來之藏有色心法自相差別。云何對治？以唯依真如義說故，因生滅染義示現說差別故。四者、聞修多羅說一切世間生死染法皆依如來藏而有，一切諸法不離真如。以不解故，謂如來藏自體具有一切世間生死等法。云何對治？以如來藏從本已來唯有過恒沙等諸淨功德，不離、不斷、不異真如義故。以過恒沙等煩惱染法，唯是妄有，性自本無，從無始世來未曾與如來藏相應故。若如來藏體有妄法，而使證會永息妄者，則無是處故。五者、聞修多羅說依如來藏故有生死，依如來藏故得涅槃。以不解故，謂眾生有始。以見始故，復謂如來所得涅槃，有其終盡，還作眾生。云何對治？以如來藏無前際故，無明之相亦無有始。若說三界外更有眾生始起者，即是外道經說。又如來藏無有後際，諸佛所得涅槃與之相應則無後際故。法我見者，依二乘鈍根故，如來但為說人無我。以說不究竟，見有五陰生滅之法，怖畏生死、妄取涅槃。云何對治？以五陰法自性不生則無有滅，本來涅槃故。復次，究竟離妄執者，當知染法、淨法皆悉相待，無有自相可說，是故一切法從本已來，非色非心、非智非識、非有非無，畢竟不可說相。而有言說者，當知如來善巧方便，假以言說引導眾生，其旨趣者皆為離念歸於真如，以念一切法令心生滅不入實智故。</p>
+</blockquote>
+<p><strong>唐译（实叉难陀译 · T1667）</strong></p>
+<blockquote class="sutra">
+<p>對治邪執者，一切邪執莫不皆依我見而起，若離我見則無邪執。我見有二種，一人我見、二法我見。人我見者，依諸凡夫說有五種：一者如經中說，如來法身究竟寂滅猶如虛空，凡愚聞之不解其義，則執如來性同於虛空常恒遍有。為除彼執，明虛空相唯是分別實不可得，有見有對待於諸色，以心分別說名虛空。色既唯是妄心分別，當知虛空亦無有體，一切境相唯是妄心之所分別。若離妄心即境界相滅，唯真如心無所不遍。此是如來自性如虛空義，非謂如空是常是有。二者如經中說，一切世法皆畢竟空，乃至涅槃真如法亦畢竟空，本性如是離一切相。凡愚聞之不解其義，即執涅槃真如法唯空無物。為除彼執，明真如法身自體不空，具足無量性功德故。三者如經中說，如來藏具足一切諸性功德不增不減。凡愚聞已不解其義，則執如來藏有色心法自相差別。為除此執，明以真如本無染法差別，立有無邊功德相，非是染相。四者如經中說，一切世間諸雜染法，皆依如來藏起，一切法不異真如。凡愚聞之不解其義，則謂如來藏具有一切世間染法。為除此執，明如來藏從本具有過恒沙數清淨功德不異真如，過恒沙數煩惱染法唯是妄有本無自性，從無始來未曾暫與如來藏相應。若如來藏染法相應而令證會息妄染者，無有是處。五者如經中說，依如來藏有生死得涅槃。凡愚聞之不知其義，則謂依如來藏生死有始，以見始故復謂涅槃有其終盡。為除此執，明如來藏無有初際，無明依之生死無始。若言三界外更有眾生始起者，是外道經中說，非是佛教。以如來藏無有後際，證此永斷生死種子，得於涅槃亦無後際。依人我見四種見生，是故於此安立彼四。法我見者，以二乘鈍根，世尊但為說人無我。彼人便於五蘊生滅畢竟執著，怖畏生死妄取涅槃。為除此執，明五蘊法本性不生，不生故亦無有滅，不滅故本來涅槃。若究竟離分別執著，則知一切染法淨法皆相待立。是故當知，一切諸法從本已來，非色非心、非智非識、非無非有，畢竟皆是不可說相。而有言說示教之者，皆是如來善巧方便，假以言語引導眾生，令捨文字入於真實。若隨言執義增妄分別，不生實智、不得涅槃。</p>
+</blockquote>
+<h3 id="节题释义-3">节题释义</h3>
+<p>「对治邪执」是解释分第二子目。一切邪执皆依<strong>我见</strong>而起；我见分<strong>人我见</strong>（凡夫执自身）与<strong>法我见</strong>（二乘执五阴涅槃）。此分先列五种人我见的误解，逐条对治；再破法我见；终明染净相待、毕竟离言，言说皆是引导众生归真如的方便。</p>
+<h3 id="字源与名相-3">字源与名相</h3> <ul>
+<li><strong>我见（人我见）</strong>：于自身五阴法中计有实我、实主宰；凡夫所执，约为五种邪见。</li>
+<li><strong>法我见（法执）</strong>：于法上执有实法；二乘闻说人无我，犹执五阴生灭实有、怖生死而取涅槃。</li>
+<li><strong>邪执</strong>：随经文只言片语，误解成定见；皆依我见起，离我见则无邪执。</li>
+<li><strong>五阴（五蕴 ·
+pañca-skandha）</strong>：色、受、想、行、识，身心聚集之法；自性不生则无灭。</li>
+<li><strong>涅槃</strong>：烦恼息灭、法身显证；此分对治「涅槃唯空」与「怖生死取涅槃」二边。</li>
+<li><strong>相待</strong>：染与净、空与有、生死与涅槃，皆相待而立，无各自孤立自相。</li>
+</ul>
+<h3 id="白话讲读-3">白话讲读</h3>
+<p>这一节专门破偏见。所有偏见根子都是「我见」：觉得有个实我、实法。我见分两种——凡夫在自己身上计较，叫人我见；二乘在法上计较，叫法我见。</p>
+<p>人我见有五种，都是听经会错了意思：<br />
+1.
+经上说如来法身寂寞如虚空，愚人就以为虚空就是佛性。其实虚空是对着色法才有的妄相；一切色本来是心，心离妄动，境界都灭，唯一真心遍一切处，这才是如来性，不是那个虚空相。<br />
+2.
+经上说诸法毕竟空，愚人就以为真如涅槃也是空无一物。其实真如法身自体不空，具足无量清净功德。<br />
+3.
+经上说如来藏不增不减、备有功德，愚人就以为如来藏里有色心等自相差別。其实那差别是随生灭染义示现，真如本身无染相差别。<br />
+4.
+经上说生死染法皆依如来藏、不离真如，愚人就以为如来藏里装着一切生死染法。其实如来藏本具恒沙净功德，烦恼染法唯是妄有、本无自性，从未与如来藏相应。<br />
+5.
+经上说依如来藏有生死、得涅槃，愚人就以为众生有个开头、涅槃到后来还会退转作众生。其实如来藏无前际后际，无明无始，涅槃亦无后际；说三界外另有众生始起，那是外道说法。</p>
+<p>法我见是二乘：根器钝，佛只说人无我，他们便执五阴实有生灭，害怕生死、贪取涅槃。对治就说：五阴自性不生，不生故无灭，本来涅槃。</p>
+<p>最后说透：染法净法都是相待而立，一切法非色非心、非智非识、非有非无，毕竟不可说。经文言说都是善巧方便，引众生离念归真如；若顺着言相起分别，就入不了实智。</p>
+<h3 id="逐段深解-3">逐段深解</h3> <p><strong>一、邪执根本是我见。</strong>
+一切邪执皆依我见，离我见则无邪执。我见二人我、法我二门；下文先凡夫人我五执，次二乘法我一执。</p>
+<p><strong>二、人我见五执及对治。</strong><br />
+1.
+<strong>执虚空为如来性</strong>：闻法身如虚空，不识「破著」之意，便认虚空是佛性。对治：虚空相是妄法，对色故有、是可见相令心生灭；色法本來是心、實無外色，心離妄動則境界滅，唯一真心遍一切，是如来广大性智究竟义，非虚空相。<br />
+2.
+<strong>执真如涅槃唯空</strong>：闻诸法毕竟空、涅槃空，便谓真如唯是空。对治：真如法身自体不空，具足无量性功德。<br />
+3.
+<strong>执如来藏有色心差别相</strong>：闻藏体备德，便谓藏内有色心自相差别。对治：唯依真如义说，差别因生灭染义示现，真如本无染相差别。<br />
+4.
+<strong>执如来藏具生死染法</strong>：闻染法依藏、不离真如，便谓藏体具染。对治：藏从本以来唯有恒沙净功德，不离不断不异真如；烦恼染法唯是妄有、性自本无，无始未曾与藏相应；若藏体本有妄法，证会永息妄者无有是处。<br />
+5.
+<strong>执生死有始、涅槃有终</strong>：闻依藏有生死得涅槃，便谓众生有始、涅槃终尽还作众生。对治：如来藏无前际，无明亦无始；说三界外更有众生始起，是外道经说；藏无后际，诸佛涅槃与之相应，亦无后际。</p>
+<p><strong>三、法我见与对治。</strong>
+二乘钝根，佛但为说人无我；其说不究竟，彼见五阴生灭法，怖畏生死、妄取涅槃。对治：五阴法自性不生则无有灭，本来涅槃——生死涅槃俱是相待，岂有实生死可怖、实涅槃可取。</p>
+<p><strong>四、究竟离执与言说方便。</strong>
+究竟离妄执者，应知染法净法皆悉相待，无有自相可说；一切法从本已来非色非心、非智非识、非有非无，毕竟不可说相。言说皆是如来善巧方便，假言引导众生，旨趣皆为离念归真如；若念一切法令心生灭，即不入实智。</p>
+<blockquote class="sutra">
+<p><strong>杯管模型相应</strong>：执空是把杯体看成顽空死寂，执有是把管中流转的染法当成杯里实装之物；对邪执，即不破杯体、只破对杯管影像的执取。五种人我见与法我见，皆于影像上立实法，离念归真如则影像自泯。</p>
+</blockquote>
+<figure class="fig">
+<div class="fig-bg"
+style="padding-bottom:71.05%;background-image:url(&#39;data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22760%22%20height%3D%22540%22%20viewBox%3D%220%200%20760%20540%22%3E%0A%3Cdefs%3E%3Cmarker%20id%3D%22ah%22%20markerWidth%3D%228%22%20markerHeight%3D%228%22%20refX%3D%227%22%20refY%3D%223%22%20orient%3D%22auto%22%3E%3Cpath%20d%3D%22M0%2C0%20L7%2C3%20L0%2C6%20z%22%20fill%3D%22%237C6D5C%22%2F%3E%3C%2Fmarker%3E%3C%2Fdefs%3E%0A%3Crect%20x%3D%2210%22%20y%3D%2216%22%20width%3D%22740%22%20height%3D%22508%22%20fill%3D%22%23F7F4EE%22%20stroke%3D%22%237C6D5C%22%20stroke-width%3D%221.0%22%2F%3E%0A%3Crect%20x%3D%2222%22%20y%3D%2228%22%20width%3D%22716%22%20height%3D%22484%22%20fill%3D%22none%22%20stroke%3D%22%23DCD5C8%22%20stroke-width%3D%220.8%22%2F%3E%0A%3Ctext%20x%3D%22380%22%20y%3D%2252%22%20font-size%3D%2215%22%20fill%3D%22%2325211D%22%20text-anchor%3D%22middle%22%20font-family%3D%22Noto%20Serif%20CJK%20SC%2C%20Noto%20Serif%20SC%2C%20Songti%20SC%2C%20serif%22%20letter-spacing%3D%223%22%3E%E5%9B%BE%E5%9B%9B%E3%80%80%E5%AF%B9%E6%B2%BB%E9%82%AA%E6%89%A7%C2%B7%E6%88%91%E6%B3%95%E5%8F%8C%E9%81%A3%3C%2Ftext%3E%0A%3Cline%20x1%3D%22230%22%20y1%3D%2266%22%20x2%3D%22530%22%20y2%3D%2266%22%20stroke%3D%22%23994433%22%20stroke-width%3D%221.0%22%2F%3E%0A%3Crect%20x%3D%2270%22%20y%3D%22120%22%20width%3D%22110%22%20height%3D%2264%22%20fill%3D%22%23F7F4EE%22%20stroke%3D%22%237C6D5C%22%20stroke-width%3D%221.0%22%2F%3E%0A%3Ctext%20x%3D%22125%22%20y%3D%22146%22%20font-size%3D%229%22%20fill%3D%22%2325211D%22%20text-anchor%3D%22middle%22%20font-family%3D%22Noto%20Serif%20CJK%20SC%2C%20Noto%20Serif%20SC%2C%20Songti%20SC%2C%20serif%22%3E%E6%89%A7%E8%99%9A%E7%A9%BA%E4%B8%BA%E4%BD%9B%E6%80%A7%3C%2Ftext%3E%0A%3Cline%20x1%3D%22120%22%20y1%3D%22161%22%20x2%3D%22130%22%20y2%3D%22171%22%20stroke%3D%22%23994433%22%20stroke-width%3D%221.2%22%2F%3E%0A%3Cline%20x1%3D%22120%22%20y1%3D%22171%22%20x2%3D%22130%22%20y2%3D%22161%22%20stroke%3D%22%23994433%22%20stroke-width%3D%221.2%22%2F%3E%0A%3Crect%20x%3D%22200%22%20y%3D%22120%22%20width%3D%22110%22%20height%3D%2264%22%20fill%3D%22%23F7F4EE%22%20stroke%3D%22%237C6D5C%22%20stroke-width%3D%221.0%22%2F%3E%0A%3Ctext%20x%3D%22255%22%20y%3D%22146%22%20font-size%3D%229%22%20fill%3D%22%2325211D%22%20text-anchor%3D%22middle%22%20font-family%3D%22Noto%20Serif%20CJK%20SC%2C%20Noto%20Serif%20SC%2C%20Songti%20SC%2C%20serif%22%3E%E6%89%A7%E7%9C%9F%E5%A6%82%E5%94%AF%E6%98%AF%E9%A1%BD%E7%A9%BA%3C%2Ftext%3E%0A%3Cline%20x1%3D%22250%22%20y1%3D%22161%22%20x2%3D%22260%22%20y2%3D%22171%22%20stroke%3D%22%23994433%22%20stroke-width%3D%221.2%22%2F%3E%0A%3Cline%20x1%3D%22250%22%20y1%3D%22171%22%20x2%3D%22260%22%20y2%3D%22161%22%20stroke%3D%22%23994433%22%20stroke-width%3D%221.2%22%2F%3E%0A%3Crect%20x%3D%22330%22%20y%3D%22120%22%20width%3D%22110%22%20height%3D%2264%22%20fill%3D%22%23F7F4EE%22%20stroke%3D%22%237C6D5C%22%20stroke-width%3D%221.0%22%2F%3E%0A%3Ctext%20x%3D%22385%22%20y%3D%22146%22%20font-size%3D%229%22%20fill%3D%22%2325211D%22%20text-anchor%3D%22middle%22%20font-family%3D%22Noto%20Serif%20CJK%20SC%2C%20Noto%20Serif%20SC%2C%20Songti%20SC%2C%20serif%22%3E%E6%89%A7%E8%97%8F%E6%9C%89%E8%89%B2%E5%BF%83%E5%B7%AE%E5%88%AB%3C%2Ftext%3E%0A%3Cline%20x1%3D%22380%22%20y1%3D%22161%22%20x2%3D%22390%22%20y2%3D%22171%22%20stroke%3D%22%23994433%22%20stroke-width%3D%221.2%22%2F%3E%0A%3Cline%20x1%3D%22380%22%20y1%3D%22171%22%20x2%3D%22390%22%20y2%3D%22161%22%20stroke%3D%22%23994433%22%20stroke-width%3D%221.2%22%2F%3E%0A%3Crect%20x%3D%22460%22%20y%3D%22120%22%20width%3D%22110%22%20height%3D%2264%22%20fill%3D%22%23F7F4EE%22%20stroke%3D%22%237C6D5C%22%20stroke-width%3D%221.0%22%2F%3E%0A%3Ctext%20x%3D%22515%22%20y%3D%22146%22%20font-size%3D%229%22%20fill%3D%22%2325211D%22%20text-anchor%3D%22middle%22%20font-family%3D%22Noto%20Serif%20CJK%20SC%2C%20Noto%20Serif%20SC%2C%20Songti%20SC%2C%20serif%22%3E%E6%89%A7%E8%97%8F%E4%BD%93%E5%85%B7%E7%94%9F%E6%AD%BB%E6%9F%93%3C%2Ftext%3E%0A%3Cline%20x1%3D%22510%22%20y1%3D%22161%22%20x2%3D%22520%22%20y2%3D%22171%22%20stroke%3D%22%23994433%22%20stroke-width%3D%221.2%22%2F%3E%0A%3Cline%20x1%3D%22510%22%20y1%3D%22171%22%20x2%3D%22520%22%20y2%3D%22161%22%20stroke%3D%22%23994433%22%20stroke-width%3D%221.2%22%2F%3E%0A%3Crect%20x%3D%22590%22%20y%3D%22120%22%20width%3D%22110%22%20height%3D%2264%22%20fill%3D%22%23F7F4EE%22%20stroke%3D%22%237C6D5C%22%20stroke-width%3D%221.0%22%2F%3E%0A%3Ctext%20x%3D%22645%22%20y%3D%22146%22%20font-size%3D%229%22%20fill%3D%22%2325211D%22%20text-anchor%3D%22middle%22%20font-family%3D%22Noto%20Serif%20CJK%20SC%2C%20Noto%20Serif%20SC%2C%20Songti%20SC%2C%20serif%22%3E%E6%89%A7%E4%BC%97%E7%94%9F%E6%9C%89%E5%A7%8B%E6%B6%85%E6%A7%83%E6%9C%89%E7%BB%88%3C%2Ftext%3E%0A%3Cline%20x1%3D%22640%22%20y1%3D%22161%22%20x2%3D%22650%22%20y2%3D%22171%22%20stroke%3D%22%23994433%22%20stroke-width%3D%221.2%22%2F%3E%0A%3Cline%20x1%3D%22640%22%20y1%3D%22171%22%20x2%3D%22650%22%20y2%3D%22161%22%20stroke%3D%22%23994433%22%20stroke-width%3D%221.2%22%2F%3E%0A%3Ctext%20x%3D%22380%22%20y%3D%22214%22%20font-size%3D%2210%22%20fill%3D%22%239A9186%22%20text-anchor%3D%22middle%22%20font-family%3D%22Noto%20Serif%20CJK%20SC%2C%20Noto%20Serif%20SC%2C%20Songti%20SC%2C%20serif%22%3E%E4%BA%BA%E6%88%91%E8%A7%81%20%C2%B7%20%E4%BA%94%E7%A7%8D%E9%82%AA%E6%89%A7%3C%2Ftext%3E%0A%3Crect%20x%3D%22290%22%20y%3D%22244%22%20width%3D%22180%22%20height%3D%2252%22%20fill%3D%22%23F7F4EE%22%20stroke%3D%22%237C6D5C%22%20stroke-width%3D%221.0%22%2F%3E%0A%3Ctext%20x%3D%22380%22%20y%3D%22266%22%20font-size%3D%2212%22%20fill%3D%22%2325211D%22%20text-anchor%3D%22middle%22%20font-family%3D%22Noto%20Serif%20CJK%20SC%2C%20Noto%20Serif%20SC%2C%20Songti%20SC%2C%20serif%22%3E%E6%B3%95%E6%88%91%E6%89%A7%3C%2Ftext%3E%0A%3Ctext%20x%3D%22380%22%20y%3D%22284%22%20font-size%3D%2210%22%20fill%3D%22%237C6D5C%22%20text-anchor%3D%22middle%22%20font-family%3D%22Noto%20Serif%20CJK%20SC%2C%20Noto%20Serif%20SC%2C%20Songti%20SC%2C%20serif%22%3E%E6%80%96%E7%94%9F%E6%AD%BB%EF%BC%8C%E5%A6%84%E5%8F%96%E6%B6%85%E6%A7%83%3C%2Ftext%3E%0A%3Cline%20x1%3D%22440%22%20y1%3D%22265%22%20x2%3D%22450%22%20y2%3D%22275%22%20stroke%3D%22%23994433%22%20stroke-width%3D%221.2%22%2F%3E%0A%3Cline%20x1%3D%22440%22%20y1%3D%22275%22%20x2%3D%22450%22%20y2%3D%22265%22%20stroke%3D%22%23994433%22%20stroke-width%3D%221.2%22%2F%3E%0A%3Ctext%20x%3D%22380%22%20y%3D%22326%22%20font-size%3D%2210%22%20fill%3D%22%239A9186%22%20text-anchor%3D%22middle%22%20font-family%3D%22Noto%20Serif%20CJK%20SC%2C%20Noto%20Serif%20SC%2C%20Songti%20SC%2C%20serif%22%3E%E5%AF%B9%E6%B2%BB%EF%BC%9A%E4%BA%94%E9%98%B4%E8%87%AA%E6%80%A7%E4%B8%8D%E7%94%9F%EF%BC%8C%E6%9C%AC%E6%9D%A5%E6%B6%85%E6%A7%83%3C%2Ftext%3E%0A%3Cline%20x1%3D%2260%22%20y1%3D%22444%22%20x2%3D%22700%22%20y2%3D%22444%22%20stroke%3D%22%237C6D5C%22%20stroke-width%3D%220.9%22%20stroke-dasharray%3D%223%2C3%22%2F%3E%0A%3Ctext%20x%3D%22380%22%20y%3D%22470%22%20font-size%3D%2213%22%20fill%3D%22%2325211D%22%20text-anchor%3D%22middle%22%20font-family%3D%22Noto%20Serif%20CJK%20SC%2C%20Noto%20Serif%20SC%2C%20Songti%20SC%2C%20serif%22%20letter-spacing%3D%221%22%3E%E7%A6%BB%E6%88%91%E8%A7%81%E5%88%99%E6%97%A0%E9%82%AA%E6%89%A7%EF%BC%8C%E6%9F%93%E5%87%80%E7%9B%B8%E5%BE%85%E6%AF%95%E7%AB%9F%E7%A6%BB%E8%A8%80%3C%2Ftext%3E%0A%3C%2Fsvg%3E&#39;)">
+
+</div>
+<figcaption>
+对治邪执·我法双遣：外破人我、内破法我<br><span>上排五个人我执皆遣除，下法我执一并双破</span>
+</figcaption>
+</figure>
+<h3 id="俗见勘破-3">俗见勘破</h3>
+<ul>
+<li><strong>误</strong>：真如、涅槃就是什么都没有的顽空，修成了归于断灭。<strong>正</strong>：真如法身自体不空，具足无量性功德；空是离妄念差别，不是拨无净法。</li>
+<li><strong>误</strong>：如来藏像一个容器，里面装着生死烦恼，修行了再把它倒空。<strong>正</strong>：藏体本具净功德，染法唯是妄有、从未相应；离的是妄念，不是藏中有染可除。</li>
+<li><strong>误</strong>：众生生命有个开头，涅槃也有个尽头，到尽头又退成众生。<strong>正</strong>：如来藏无前际后际，无明无始、涅槃无后际；有始有终是外道见。</li>
+<li><strong>误</strong>：二乘怖生死、欣涅槃，已经算解脱。<strong>正</strong>：犹执法执，落生死涅槃两边；五阴本来不生不灭，本自涅槃，无可怖亦无可取。</li>
+<li><strong>误</strong>：把经论文字当成实义，背得多、解得细就是修行。<strong>正</strong>：言说只是方便，旨趣在离念归真如；随言起分别、令心生灭，反入不了实智。</li>
+</ul>
+<h3 id="跨典互参-3">跨典互参</h3> <ul>
+<li><strong>《楞伽经》</strong>：广辨我执、法执与藏识无我；此分「人我／法我」二门对治，承唯识—真常系破执脉络。</li>
+<li><strong>《楞严经》</strong>：破认虚空、认见闻为自性诸谬，与此分「执虚空为如来性」对治相印。</li>
+<li><strong>《坛经》</strong>：自性不堕断常、不取涅槃相；此分破执空执有、生死涅槃相待，为宗下「平常心是道」先导。</li>
+<li><strong>旁参</strong>：五执皆闻经误解，可见论典对治的是「依言起执」，与教下解经防偏一脉。</li>
+</ul>
+<h3 id="历代诸说-3">历代诸说</h3>
+<p>〔待补：法藏《义记》释五执对治；憨山《直解》；印顺《讲记》论此分如何双破我法二执。核到原说后入栏；近代真伪之辨另置附录。〕</p>
+<h2 class="part" id="第五节-解释分分别发趣道相"><span class="pn">第五节</span><span class="pt">解释分·分别发趣道相</span><span class="ltag">显义</span></h2><p class="lead">分别发趣道相：三贤十地，修行位次次第。</p> <h3 id="原文底本-4">原文底本</h3>
+<p><strong>梁译（真谛译 · T1666）</strong></p>
+<blockquote class="sutra">
+<p>分別發趣道相者，謂一切諸佛所證之道，一切菩薩發心修行趣向義故。略說發心有三種。云何為三？一者、信成就發心，二者、解行發心，三者、證發心。信成就發心者，依何等人、修何等行，得信成就堪能發心？所謂依不定聚眾生，有熏習善根力故，信業果報，能起十善，厭生死苦、欲求無上菩提，得值諸佛，親承供養修行信心，經一萬劫信心成就故，諸佛菩薩教令發心；或以大悲故，能自發心；或因正法欲滅，以護法因緣，能自發心。如是信心成就得發心者，入正定聚，畢竟不退，名住如來種中正因相應。若有眾生善根微少，久遠已來煩惱深厚，雖值於佛亦得供養，然起人天種子，或起二乘種子。設有求大乘者，根則不定，若進若退。或有供養諸佛未經一萬劫，於中遇緣亦有發心，所謂見佛色相而發其心；或因供養眾僧而發其心；或因二乘之人教令發心；或學他發心。如是等發心悉皆不定，遇惡因緣，或便退失墮二乘地。復次，信成就發心者，發何等心？略說有三種。云何為三？一者、直心，正念真如法故。二者、深心，樂集一切諸善行故。三者、大悲心，欲拔一切眾生苦故。問曰：「上說法界一相、佛體無二，何故不唯念真如，復假求學諸善之行？」答曰：「譬如大摩尼寶體性明淨，而有鑛穢之垢。若人雖念寶性，不以方便種種磨治，終無得淨。如是眾生真如之法體性空淨，而有無量煩惱染垢。若人雖念真如，不以方便種種熏修，亦無得淨。以垢無量遍一切法故，修一切善行以為對治。若人修行一切善法，自然歸順真如法故。略說方便有四種。云何為四？一者、行根本方便。謂觀一切法自性無生，離於妄見，不住生死。觀一切法因緣和合，業果不失，起於大悲修諸福德，攝化眾生不住涅槃，以隨順法性無住故。二者、能止方便。謂慚愧悔過，能止一切惡法不令增長，以隨順法性離諸過故。三者、發起善根增長方便。謂勤供養、禮拜三寶，讚歎、隨喜、勸請諸佛，以愛敬三寶淳厚心故，信得增長，乃能志求無上之道。又因佛法僧力所護故，能消業障，善根不退，以隨順法性離癡障故。四者、大願平等方便。所謂發願盡於未來，化度一切眾生使無有餘，皆令究竟無餘涅槃，以隨順法性無斷絕故，法性廣大，遍一切眾生，平等無二，不念彼此，究竟寂滅故。菩薩發是心故，則得少分見於法身。以見法身故，隨其願力能現八種利益眾生。所謂從兜率天退，入胎，住胎，出胎，出家，成道，轉法輪，入於涅槃。然是菩薩未名法身，以其過去無量世來有漏之業未能決斷，隨其所生與微苦相應，亦非業繫，以有大願自在力故。如修多羅中，或說有退墮惡趣者，非其實退，但為初學菩薩未入正位而懈怠者，恐怖令使勇猛故。又是菩薩一發心後，遠離怯弱，畢竟不畏墮二乘地。若聞無量無邊阿僧祇劫勤苦難行乃得涅槃，亦不怯弱，以信知一切法從本已來自涅槃故。解行發心者，當知轉勝。以是菩薩從初正信已來，於第一阿僧祇劫將欲滿故，於真如法中，深解現前，所修離相。以知法性體無慳貪故，隨順修行檀波羅蜜；以知法性無染，離五欲過故，隨順修行尸波羅蜜；以知法性無苦，離瞋惱故，隨順修行羼提波羅蜜；以知法性無身心相，離懈怠故，隨順修行毘梨耶波羅蜜；以知法性常定，體無亂故，隨順修行禪波羅蜜；以知法性體明，離無明故，隨順修行般若波羅蜜。證發心者，從淨心地乃至菩薩究竟地，證何境界？所謂真如，以依轉識說為境界，而此證者無有境界，唯真如智名為法身。是菩薩於一念頃能至十方無餘世界，供養諸佛、請轉法輪，唯為開導利益眾生。不依文字，或示超地速成正覺，以為怯弱眾生故；或說我於無量阿僧祇劫當成佛道，以為懈慢眾生故。能示如是無數方便不可思議，而實菩薩種性根等，發心則等，所證亦等，無有超過之法。以一切菩薩皆經三阿僧祇劫故，但隨眾生世界不同，所見所聞根欲性異，故示所行亦有差別。又是菩薩發心相者，有三種心微細之相。云何為三？一者、真心，無分別故。二者、方便心，自然遍行，利益眾生故。三者、業識心，微細起滅故。又是菩薩功德成滿，於色究竟處示一切世間最高大身。謂以一念相應慧，無明頓盡，名一切種智，自然而有不思議業，能現十方利益眾生。」問曰：「虛空無邊故世界無邊，世界無邊故眾生無邊，眾生無邊故心行差別亦復無邊。如是境界不可分齊，難知難解。若無明斷無有心想，云何能了，名一切種智？」答曰：「一切境界，本來一心離於想念，以眾生妄見境界故心有分齊，以妄起想念不稱法性故不能決了。諸佛如來離於見想無所不遍，心真實故，即是諸法之性。自體顯照一切妄法，有大智用無量方便，隨諸眾生所應得解，皆能開示種種法義，是故得名一切種智。」又問曰：「若諸佛有自然業，能現一切處利益眾生者，一切眾生若見其身、若覩神變、若聞其說，無不得利。云何世間多不能見？」答曰：「諸佛如來法身平等遍一切處，無有作意故。而說自然，但依眾生心現。眾生心者猶如於鏡，鏡若有垢，色像不現。如是眾生心若有垢，法身不現故。」</p>
+</blockquote>
+<p><strong>唐译（实叉难陀译 · T1667）</strong></p>
+<blockquote class="sutra">
+<p>分別修行正道相者，謂一切如來得道正因，一切菩薩發心修習令現前故。略說發心有三種相，一信成就發心、二解行發心、三證發心。信成就發心者，依何位、修何行得信成就堪能發心？當知是人依不定聚，以法熏習善根力故，深信業果行十善道，厭生死苦求無上覺，值遇諸佛及諸菩薩，承事供養修行諸行，經十千劫信乃成就。從是已後，或以諸佛菩薩教力、或以大悲、或因正法將欲壞滅，以護法故而能發心。既發心已，入正定聚畢竟不退，住佛種性勝因相應。或有眾生久遠已來善根微少，煩惱深厚覆其心故，雖值諸佛及諸菩薩承事供養，唯種人天受生種子，或種二乘菩提種子，或有雖求大菩提道然根不定或進或退，或有值佛及諸菩薩供養承事修行諸行，未得滿足十千大劫中間遇緣而發於心。遇何等緣？所謂或見佛形相、或供養眾僧、或二乘所教、或見他發心，此等發心皆悉未定，若遇惡緣或時退墮二乘地故。復次信成就發心，略說有三，一發正直心，如理正念真如法故；二發深重心，樂集一切諸善行故；三發大悲心，願拔一切眾生苦故。問：一切眾生、一切諸法，皆同一法界、無有二相，據理但應正念真如，何假復修一切善行救一切眾生？答：不然。如摩尼寶本性明潔，在鑛穢中，假使有人勤加憶念，而不作方便不施功力，欲求清淨終不可得。真如之法亦復如是，體雖明潔具足功德，而被無邊客塵所染，假使有人勤加憶念，而不作方便不修諸行，欲求清淨終無得理。是故要當集一切善行、救一切眾生，離彼無邊客塵垢染，顯現真法。彼方便行略有四種：一行根本方便。謂觀一切法本性無生，離於妄見不住生死。又觀一切法因緣和合業果不失，起於大悲修諸善行，攝化眾生不住涅槃。以真如離於生死涅槃相故，此行隨順以為根本，是名行根本方便。二能止息方便。所謂慚愧及以悔過，此能止息一切惡法令不增長。以真如離一切過失相故，隨順真如止息諸惡，是名能止息方便。三生長善根方便。謂於三寶所起愛敬心，尊重供養頂禮稱讚，隨喜勸請正信增長，乃至志求無上菩提，為佛法僧威力所護，業障清淨善根不退。以真如離一切障具一切功德故，隨順真如修行善業，是名生長善根方便。四大願平等方便。謂發誓願盡未來際，平等救拔一切眾生，令其安住無餘涅槃。以知一切法本性無二故、彼此平等故、究竟寂滅故，隨順真如此三種相發大誓願，是名大願平等方便。菩薩如是發心之時，則得少分見佛法身，能隨願力現八種事，謂從兜率天宮來下、入胎、住胎、出胎、出家、成佛、轉法輪、般涅槃。然猶未得名為法身，以其過去無量世來有漏之業未除斷故。或由惡業受於微苦，願力所持非久被繫。有經中說，信成就發心菩薩或有退墮惡趣中者，此為初學心多懈怠不入正位，以此語之令增勇猛，非如實說。又此菩薩一發心後，自利利他修諸苦行心無怯弱，尚不畏墮二乘之地，況於惡道。若聞無量阿僧祇劫勤修種種難行苦行方始得佛，不驚不怖，何況有起二乘之心及墮惡趣，以決定信一切諸法從本已來性涅槃故。解行發心者，當知轉勝，初無數劫將欲滿故、於真如中得深解故、修一切行皆無著故。此菩薩知法性離慳貪相是清淨施度，隨順修行檀那波羅蜜；知法性離五欲境無破戒相是清淨戒度，隨順修行尸羅波羅蜜；知法性無有苦惱離瞋害相是清淨忍度，隨順修行羼提波羅蜜；知法性離身心相無有懈怠是清淨進度，隨順修行毘梨耶波羅蜜；知法性無動無亂是清淨禪度，隨順修行禪那波羅蜜；知法性離諸癡闇是清淨慧度，隨順修行般若波羅蜜。證發心者，從淨心地乃至菩薩究竟地。證何境界？所謂真如以依轉識說為境界，而實證中無境界相。此菩薩以無分別智，證離言說真如法身故，能於一念遍往十方一切世界，供養諸佛請轉法輪，唯為眾生而作利益，不求聽受美妙音詞；或為怯弱眾生故示大精進，超無量劫速成正覺；或為懈怠眾生故，經於無量阿僧祇劫，久修苦行方始成佛。如是示現無數方便，皆為饒益一切眾生。而實菩薩種性諸根發心作證，皆悉同等無超過法，決定皆經三無數劫成正覺故。但隨眾生世界不同，所見所聞根欲性異，示所修行種種差別。此證發心中有三種心：一真心，無有分別故；二方便心，任運利他故；三業識心，微細起滅故。又此菩薩福德智慧二種莊嚴悉圓滿已，於色究竟得一切世間最尊勝身，以一念相應慧頓拔無明根、具一切種智，任運而有不思議業，於十方無量世界普化眾生。問：虛空無邊故世界無邊，世界無邊故眾生無邊，眾生無邊故心行差別亦復無邊。如是境界無有齊限難知難解。若無明斷永無心相，云何能了一切種、成一切種智？答：一切妄境從本已來理實唯一心為性，一切眾生執著妄境，不能得知一切諸法第一義性；諸佛如來無有執著，則能現見諸法實性，而有大智顯照一切染淨差別，以無量無邊善巧方便，隨其所應利樂眾生。是故妄念心滅，了一切種、成一切種智。問：若諸佛有無邊方便，能於十方任運利益諸眾生者，何故眾生不常見佛、或覩神變、或聞說法？答：如來實有如是方便，但要待眾生其心清淨乃為現身。如鏡有垢色像不現，垢除則現。眾生亦爾，心未離垢，法身不現；離垢則現。</p>
+</blockquote>
+<h3 id="节题释义-4">节题释义</h3> <p>「分别发趣道相」（唐译「分别修行正道相」）是解释分第三子目，明菩萨从发心到成佛的修行位次与趣向。略说<strong>发心有三种</strong>：信成就发心、解行发心、证发心，对应信位、解行位、证位的递进；后接六度、三阿僧祇劫、法身与一切种智，明修行阶位不离一心真如。</p>
+<h3 id="字源与名相-4">字源与名相</h3>
+<ul>
+<li><strong>三发心</strong>：信成就发心（信心满已入正定聚）、解行发心（深解现前、修六度离相）、证发心（证真如法身）。</li>
+<li><strong>正定聚</strong>：已入不退之位；与不定聚（善根未熟、或进或退）相对。信成就发心者入正定聚，毕竟不退。</li>
+<li><strong>三心</strong>：直心（正念真如法）、深心（乐集一切诸善行）、大悲心（欲拔一切众生苦）。</li>
+<li><strong>四方便</strong>：行根本方便、能止方便、发起善根增长方便、大愿平等方便。</li>
+<li><strong>六度（波罗蜜 ·
+pāramitā）</strong>：檀（施）、尸（戒）、羼提（忍）、毘梨耶（进）、禅那（定）、般若（慧）；解行位中皆随顺法性而修，离相不著。</li>
+<li><strong>三阿僧祇劫</strong>：三大无数劫；菩萨皆经三劫成佛，随众生根欲示现差别。</li>
+<li><strong>一切种智</strong>：佛智；离见想、心真实故，自体显照一切妄法，随众生机宜开示法义。</li>
+<li><strong>八相成道</strong>：兜率退、入胎、住胎、出胎、出家、成道、转法轮、入涅槃；信成就菩萨少分见法身，随愿力示现。</li>
+</ul>
+<h3 id="白话讲读-4">白话讲读</h3> <p>这一节讲修行的路是怎么走上去的。总说发心分三种，一层比一层深。</p>
+<p><strong>第一种，信成就发心。</strong>
+本来是根器不定的众生，靠熏习善根，信业果、行十善、厌生死、求菩提，值遇佛菩萨承事供养，修了一万劫信心才成熟；这时或由佛菩萨教发心，或自己大悲、或为护正法而发心。一发心就入正定聚，毕竟不退，住进佛种里。善根浅、烦恼重的，虽然供养佛，还只能种人天或二乘种子；没满一万劫遇缘发心的，也还不定，遇恶缘可能退堕。</p>
+<p>发的是哪三种心？直心，正念真如；深心，乐意集一切善行；大悲心，拔一切众生苦。有人问：法界一相、佛体无二，为什么不只念真如，还要修善行、度众生？答：比如摩尼宝本来明净，却裹着矿秽污垢；只念宝性、不肯种种磨治，终究不得净。真如也是这样，虽体空净，有无量烦恼染垢，必须修一切善行对治，自然归顺真如。方便有四种：根本方便（观法自性无生不住生死，观因缘业果不失、起大悲不住涅槃）、能止方便（惭愧悔过、止恶不增）、善根增长方便（供养礼拜三宝、赞叹随喜劝请，信得增长、善根不退）、大愿平等方便（尽未来际度尽众生，皆令入无余涅槃）。这样发心，便少分见法身，随愿力示现八相成道；但还不算法身，过去有漏业未断尽，只受微苦、不被业系。</p>
+<p><strong>第二种，解行发心。</strong>
+转胜，第一阿僧祇劫将满，于真如深解现前，所修离相。知法性无悭贪修施度，无染离五欲修戒度，无苦离瞋恼修忍度，无身心相离懈怠修进度，常定体无乱修禅度，体明离无明修慧度。</p>
+<p><strong>第三种，证发心。</strong>
+从净心地到菩萨究竟地，所证就是真如；依转识说为境界，实证中无境界，唯真如智名法身。一念顷遍至十方世界供养诸佛、请转法轮，只为开导利益众生。或示超地速成正觉（为怯弱者），或说无量劫当成佛（为懈慢者）；实则种性根等、发心等、所证等，皆经三阿僧祇劫，随众生世界根欲不同而示现差别。证发心有三微细心：真心（无分别）、方便心（自然遍行利他）、业识心（微细起灭）。功德圆满，于色究竟处示世间最高大身，一念相应慧无明顿尽，名一切种智。</p>
+<p>末后两问：境界无边，无明断、无心想，怎么能了一切种、成一切种智？答：一切境界本来一心离念，众生妄见故有分齐；佛离见想、无所不遍，心真实即是诸法性，显照妄法、有大智用方便，随宜开示，故名一切种智。又问：佛既有自然业利益众生，为什么世人多不见？答：法身平等遍一切处，依众生心现；心如镜，镜有垢像不现，心有垢法身不现，离垢则现。</p>
+<h3 id="逐段深解-4">逐段深解</h3>
+<p><strong>一、发趣道相总标。</strong>
+一切诸佛所证之道、一切菩萨发心修行趣向之义，略摄为三发心；位次虽广，不出信、解、证三阶。</p>
+<p><strong>二、信成就发心。</strong>
+根器上由不定聚，依熏习善根力，信业果、起十善、厌生死、求菩提，值佛承事、经一万劫信心成就，入正定聚、毕竟不退，名住如来种中正因相应。善根微少者虽值佛，唯种人天、二乘种子；未满万劫遇缘发心者皆未定，遇恶缘或退堕二乘地。所发三心：直心、深心、大悲心。念真如与修善行不相违，以摩尼宝磨治为喻：垢无量遍一切法，故修一切善行以为对治，修善法自然归顺真如。四方便各随顺法性：根本方便不住生死、不住涅槃；能止方便离诸过；善根增长方便离痴障；大愿平等方便随法性无断绝、遍众生平等无二。菩萨发心即少分见法身，随愿示八相；然未名法身，有漏业未断，与微苦相应而非业系。经说退堕恶趣，实为懈惰初学怖令勇猛，非实退。</p>
+<p><strong>三、解行发心。</strong>
+转胜；从初正信以来，第一阿僧祇劫将欲满，真如深解现前，所修离相。六度皆以知法性本无度门所对之法而随顺修行：无悭贪故施，无染离欲故戒，无苦离瞋故忍，无身心相离懈怠故进，常定无乱故禅，体明离无明故般若。是离相六度，非著相有为善行。</p>
+<p><strong>四、证发心。</strong>
+从净心地乃至究竟地，所证即真如；依转识假说境界，实证无有境界，唯真如智名法身。一念遍往十方供佛请轮，唯为利益众生、不依文字；随怯弱、懈慢众生示现速成、久修等无量方便。实则种性根等、发心等、所证等，无超过法，皆经三阿僧祇劫，随众生世界根欲性异示现差别。三微细心：真心无分别、方便心自然遍行利他、业识心微细起灭。功德成满，色究竟示最高大身，一念相应慧无明顿尽，名一切种智，自然有不思议业现十方利益众生。</p>
+<p><strong>五、两问答。</strong>
+其一，一切种智：妄境本来一心离念，众生妄见故心有分齐、不称法性不能决了；佛离见想无所不遍，心真实即诸法性，自体显照一切妄法，有大智用、无量方便，随众生所应得解开示法义，故名一切种智。其二，法身现否：法身平等遍一切处、无有作意，说为自然，但依众生心现；心如明镜，镜垢则像不现，心垢则法身不现，离垢乃现。</p>
+<blockquote class="sutra">
+<p><strong>杯管模型相应</strong>：三发心是还觉的渐阶。信成就发心是初出管、入不退位；解行发心是沿管随顺离相、六度磨治；证发心是归杯显法身。八相成道、报身应身，皆杯体随缘之用；众生不见，是管中妄念之垢未除，非杯体不遍。</p>
+</blockquote>
+<figure class="fig">
+<div class="fig-bg"
+style="padding-bottom:71.05%;background-image:url(&#39;data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22760%22%20height%3D%22540%22%20viewBox%3D%220%200%20760%20540%22%3E%0A%3Cdefs%3E%3Cmarker%20id%3D%22ah%22%20markerWidth%3D%228%22%20markerHeight%3D%228%22%20refX%3D%227%22%20refY%3D%223%22%20orient%3D%22auto%22%3E%3Cpath%20d%3D%22M0%2C0%20L7%2C3%20L0%2C6%20z%22%20fill%3D%22%237C6D5C%22%2F%3E%3C%2Fmarker%3E%3C%2Fdefs%3E%0A%3Crect%20x%3D%2210%22%20y%3D%2216%22%20width%3D%22740%22%20height%3D%22508%22%20fill%3D%22%23F7F4EE%22%20stroke%3D%22%237C6D5C%22%20stroke-width%3D%221.0%22%2F%3E%0A%3Crect%20x%3D%2222%22%20y%3D%2228%22%20width%3D%22716%22%20height%3D%22484%22%20fill%3D%22none%22%20stroke%3D%22%23DCD5C8%22%20stroke-width%3D%220.8%22%2F%3E%0A%3Ctext%20x%3D%22380%22%20y%3D%2252%22%20font-size%3D%2215%22%20fill%3D%22%2325211D%22%20text-anchor%3D%22middle%22%20font-family%3D%22Noto%20Serif%20CJK%20SC%2C%20Noto%20Serif%20SC%2C%20Songti%20SC%2C%20serif%22%20letter-spacing%3D%223%22%3E%E5%9B%BE%E4%BA%94%E3%80%80%E5%8F%91%E8%B6%A3%E9%81%93%E7%9B%B8%C2%B7%E4%B8%89%E5%8F%91%E5%BF%83%E9%80%92%E5%8D%87%3C%2Ftext%3E%0A%3Cline%20x1%3D%22230%22%20y1%3D%2266%22%20x2%3D%22530%22%20y2%3D%2266%22%20stroke%3D%22%23994433%22%20stroke-width%3D%221.0%22%2F%3E%0A%3Crect%20x%3D%22110%22%20y%3D%22320%22%20width%3D%22170%22%20height%3D%2264%22%20fill%3D%22%23F7F4EE%22%20stroke%3D%22%237C6D5C%22%20stroke-width%3D%221.0%22%2F%3E%0A%3Ctext%20x%3D%22195%22%20y%3D%22346%22%20font-size%3D%2212%22%20fill%3D%22%2325211D%22%20text-anchor%3D%22middle%22%20font-family%3D%22Noto%20Serif%20CJK%20SC%2C%20Noto%20Serif%20SC%2C%20Songti%20SC%2C%20serif%22%3E%E4%BF%A1%E6%88%90%E5%B0%B1%E5%8F%91%E5%BF%83%3C%2Ftext%3E%0A%3Ctext%20x%3D%22195%22%20y%3D%22366%22%20font-size%3D%229%22%20fill%3D%22%239A9186%22%20text-anchor%3D%22middle%22%20font-family%3D%22Noto%20Serif%20CJK%20SC%2C%20Noto%20Serif%20SC%2C%20Songti%20SC%2C%20serif%22%3E%E4%B8%87%E5%8A%AB%E5%85%A5%E6%AD%A3%E5%AE%9A%E8%81%9A%3C%2Ftext%3E%0A%3Crect%20x%3D%22295%22%20y%3D%22248%22%20width%3D%22170%22%20height%3D%2264%22%20fill%3D%22%23F7F4EE%22%20stroke%3D%22%237C6D5C%22%20stroke-width%3D%221.0%22%2F%3E%0A%3Ctext%20x%3D%22380%22%20y%3D%22274%22%20font-size%3D%2212%22%20fill%3D%22%2325211D%22%20text-anchor%3D%22middle%22%20font-family%3D%22Noto%20Serif%20CJK%20SC%2C%20Noto%20Serif%20SC%2C%20Songti%20SC%2C%20serif%22%3E%E8%A7%A3%E8%A1%8C%E5%8F%91%E5%BF%83%3C%2Ftext%3E%0A%3Ctext%20x%3D%22380%22%20y%3D%22294%22%20font-size%3D%229%22%20fill%3D%22%239A9186%22%20text-anchor%3D%22middle%22%20font-family%3D%22Noto%20Serif%20CJK%20SC%2C%20Noto%20Serif%20SC%2C%20Songti%20SC%2C%20serif%22%3E%E5%85%AD%E5%BA%A6%E7%A6%BB%E7%9B%B8%EF%BC%8C%E6%B7%B1%E8%A7%A3%E7%8E%B0%E5%89%8D%3C%2Ftext%3E%0A%3Crect%20x%3D%22480%22%20y%3D%22176%22%20width%3D%22170%22%20height%3D%2264%22%20fill%3D%22%23F7F4EE%22%20stroke%3D%22%237C6D5C%22%20stroke-width%3D%221.0%22%2F%3E%0A%3Ctext%20x%3D%22565%22%20y%3D%22202%22%20font-size%3D%2212%22%20fill%3D%22%2325211D%22%20text-anchor%3D%22middle%22%20font-family%3D%22Noto%20Serif%20CJK%20SC%2C%20Noto%20Serif%20SC%2C%20Songti%20SC%2C%20serif%22%3E%E8%AF%81%E5%8F%91%E5%BF%83%3C%2Ftext%3E%0A%3Ctext%20x%3D%22565%22%20y%3D%22222%22%20font-size%3D%229%22%20fill%3D%22%239A9186%22%20text-anchor%3D%22middle%22%20font-family%3D%22Noto%20Serif%20CJK%20SC%2C%20Noto%20Serif%20SC%2C%20Songti%20SC%2C%20serif%22%3E%E8%AF%81%E7%9C%9F%E5%A6%82%EF%BC%8C%E5%90%8D%E6%B3%95%E8%BA%AB%3C%2Ftext%3E%0A%3Cline%20x1%3D%22280%22%20y1%3D%22330%22%20x2%3D%22295%22%20y2%3D%22286%22%20stroke%3D%22%237C6D5C%22%20stroke-width%3D%221.0%22%20marker-end%3D%22url%28%23ah%29%22%2F%3E%0A%3Cline%20x1%3D%22465%22%20y1%3D%22258%22%20x2%3D%22480%22%20y2%3D%22214%22%20stroke%3D%22%237C6D5C%22%20stroke-width%3D%221.0%22%20marker-end%3D%22url%28%23ah%29%22%2F%3E%0A%3Cline%20x1%3D%2260%22%20y1%3D%22444%22%20x2%3D%22700%22%20y2%3D%22444%22%20stroke%3D%22%237C6D5C%22%20stroke-width%3D%220.9%22%20stroke-dasharray%3D%223%2C3%22%2F%3E%0A%3Ctext%20x%3D%22380%22%20y%3D%22470%22%20font-size%3D%2213%22%20fill%3D%22%2325211D%22%20text-anchor%3D%22middle%22%20font-family%3D%22Noto%20Serif%20CJK%20SC%2C%20Noto%20Serif%20SC%2C%20Songti%20SC%2C%20serif%22%20letter-spacing%3D%221%22%3E%E7%94%B1%E4%BF%A1%E8%80%8C%E8%A7%A3%E8%A1%8C%EF%BC%8C%E7%94%B1%E8%A7%A3%E8%A1%8C%E8%80%8C%E8%AF%81%E6%B3%95%E8%BA%AB%3C%2Ftext%3E%0A%3C%2Fsvg%3E&#39;)">
+
+</div>
+<figcaption>
+发趣道相·三发心递升：修行位次逐级升进<br><span>信成就发心→解行发心→证发心，逐级升进</span>
+</figcaption>
+</figure>
+<h3 id="俗见勘破-4">俗见勘破</h3> <ul>
+<li><strong>误</strong>：发了菩提心就一步到位，不必再经历位次。<strong>正</strong>：三发心递进，信成就犹未名法身，有漏业未断；解行修六度离相，证发心方证法身，位次分明。</li>
+<li><strong>误</strong>：修行只要专念真如，修善行、度众生是多余的有为法。<strong>正</strong>：念真如须以方便磨治垢染；摩尼宝虽明，不磨终不得净。集善行、救众生正是显真如的对治方便。</li>
+<li><strong>误</strong>：六度是按标准做善事，布施、持戒等各有相可得。<strong>正</strong>：解行位六度皆随顺法性、离相不著；知法性无悭贪、无染、无苦等，方是清净度门。</li>
+<li><strong>误</strong>：成佛快慢不一，有人超劫速成、有人久修，根机决定果证高低。<strong>正</strong>：种性根等、发心等、所证等，皆经三阿僧祇劫；速成、久修只是随众生根欲示现的方便，实无超过之法。</li>
+<li><strong>误</strong>：见不到佛、法身不现，是佛菩萨不加被。<strong>正</strong>：法身平等遍一切处，依众生心现；如镜垢不现像，垢除自现，障碍在自心垢染，不在佛边。</li>
+</ul>
+<h3 id="跨典互参-4">跨典互参</h3>
+<ul>
+<li><strong>《楞伽经》</strong>：辨菩萨阶位与藏识转依；此分三发心、六度、法身位次，可与唯识—真常系修道位次对读。</li>
+<li><strong>《楞严经》</strong>：五十阴魔、干慧至如来地修证位次，与此分信解证三阶相映；镜垢喻与楞严磨镜去垢一脉。</li>
+<li><strong>《坛经》</strong>：自性本具、不假外得；此分「一切法从本已来自涅槃」「种性根等」，为宗下顿悟说留论典依据。</li>
+<li><strong>旁参</strong>：六度通大小乘，此分以「知法性本无」贯之，是大乘离相六度，非人天福报行。</li>
+</ul>
+<h3 id="历代诸说-4">历代诸说</h3> <p>〔待补：法藏《义记》释三发心与六度位次；憨山《直解》；印顺《讲记》论此分修道次第与真如熏习的关系。核到原说后入栏；近代真伪之辨另置附录。〕</p>
+<h2 class="part" id="第六节-修行信心分"><span class="pn">第六节</span><span class="pt">修行信心分</span><span class="ltag">修行</span></h2><p class="lead">修行信心分：四信、五行、往生方便，起行入道。</p>
+<h3 id="原文底本-5">原文底本</h3> <p><strong>梁译（真谛译 · T1666）</strong></p>
+<blockquote class="sutra">
+<p>已說解釋分。次說修行信心分。是中依未入正定眾生故，說修行信心。何等信心？云何修行？略說信心有四種。云何為四？一者、信根本，所謂樂念真如法故。二者、信佛有無量功德，常念親近供養恭敬，發起善根，願求一切智故。三者、信法有大利益，常念修行諸波羅蜜故。四者、信僧能正修行自利利他，常樂親近諸菩薩眾，求學如實行故。修行有五門，能成此信。云何為五？一者、施門，二者、戒門，三者、忍門，四者、進門，五者、止觀門。云何修行施門？若見一切來求索者，所有財物隨力施與，以自捨慳貪令彼歡喜。若見厄難恐怖危逼，隨己堪任施與無畏。若有眾生來求法者，隨己能解方便為說。不應貪求名利恭敬，唯念自利利他迴向菩提故。云何修行戒門？所謂不殺、不盜、不婬、不兩舌、不惡口、不妄言、不綺語，遠離貪嫉、欺詐、諂曲、瞋恚、邪見。若出家者為折伏煩惱故，亦應遠離憒閙、常處寂靜，修習少欲知足頭陀等行。乃至小罪心生怖畏，慚愧改悔，不得輕於如來所制禁戒。當護譏嫌，不令眾生妄起過罪故。云何修行忍門？所謂應忍他人之惱，心不懷報；亦當忍於利、衰、毀、譽、稱、譏、苦、樂等法故。云何修行進門？所謂於諸善事心不懈退，立志堅強遠離怯弱。當念過去久遠已來，虛受一切身心大苦無有利益，是故應勤修諸功德，自利利他速離眾苦。復次，若人雖修行信心，以從先世來多有重罪惡業障故，為魔邪諸鬼之所惱亂，或為世間事務種種牽纏，或為病苦所惱。有如是等眾多障礙，是故應當勇猛精勤，晝夜六時禮拜諸佛，誠心懺悔、勸請、隨喜、迴向菩提，常不休廢，得免諸障、善根增長故。云何修行止觀門？所言止者，謂止一切境界相，隨順奢摩他觀義故。所言觀者，謂分別因緣生滅相，隨順毘鉢舍那觀義故。云何隨順？以此二義，漸漸修習不相捨離，雙現前故。若修止者，住於靜處端坐正意，不依氣息、不依形色、不依於空、不依地水火風，乃至不依見聞覺知。一切諸想隨念皆除，亦遣除想，以一切法本來無相，念念不生、念念不滅，亦不得隨心外念境界，後以心除心。心若馳散，即當攝來住於正念。是正念者，當知唯心，無外境界。即復此心亦無自相，念念不可得，若從坐起去來進止有所施作，於一切時常念方便隨順觀察，久習淳熟其心得住。以心住故漸漸猛利，隨順得入真如三昧，深伏煩惱信心增長，速成不退。唯除疑惑、不信、誹謗、重罪、業障、我慢、懈怠，如是等人所不能入。復次，依如是三昧故，則知法界一相。謂一切諸佛法身與眾生身平等無二，即名一行三昧。當知真如是三昧根本，若人修行，漸漸能生無量三昧。或有眾生無善根力，則為諸魔外道鬼神之所惑亂，若於坐中現形恐怖，或現端正男女等相，當念唯心，境界則滅，終不為惱。或現天像、菩薩像，亦作如來像相好具足，若說陀羅尼，若說布施、持戒、忍辱、精進、禪定、智慧，或說平等、空、無相、無願、無怨無親、無因無果、畢竟空寂是真涅槃。或令人知宿命過去之事，亦知未來之事，得他心智辯才無礙，能令眾生貪著世間名利之事。又令使人數瞋數喜，性無常准。或多慈愛多睡多病，其心懈怠。或卒起精進後便休廢，生於不信多疑多慮。或捨本勝行更修雜業。若著世事種種牽纏，亦能使人得諸三昧少分相似，皆是外道所得，非真三昧。或復令人若一日若二日若三日，乃至七日住於定中，得自然香美飲食，身心適悅不飢不渴，使人愛著。或亦令人食無分齊，乍多乍少顏色變異。以是義故，行者常應智慧觀察，勿令此心墮於邪網。當勤正念不取不著，則能遠離是諸業障。應知外道所有三昧，皆不離見愛我慢之心，貪著世間名利恭敬故。真如三昧者，不住見相、不住得相，乃至出定亦無懈慢，所有煩惱漸漸微薄。若諸凡夫不習此三昧法，得入如來種性，無有是處。以修世間諸禪三昧多起味著，依於我見繫屬三界，與外道共。若離善知識所護，則起外道見故。復次，精勤專心修學此三昧者，現世當得十種利益。云何為十？一者、常為十方諸佛菩薩之所護念。二者、不為諸魔惡鬼所能恐怖。三者、不為九十五種外道鬼神之所惑亂。四者、遠離誹謗甚深之法重罪，業障漸漸微薄。五者、滅一切疑諸惡覺觀。六者、於如來境界信得增長。七者、遠離憂悔，於生死中勇猛不怯。八者、其心柔和，捨於憍慢，不為他人所惱。九者、雖未得定，於一切時一切境界處，則能減損煩惱、不樂世間。十者、若得三昧，不為外緣一切音聲之所驚動。復次，若人唯修於止，則心沈沒或起懈怠，不樂眾善、遠離大悲，是故修觀。修習觀者，當觀一切世間有為之法，無得久停須臾變壞，一切心行念念生滅，以是故苦。應觀過去所念諸法恍惚如夢，應觀現在所念諸法猶如電光，應觀未來所念諸法猶如於雲忽爾而起，應觀世間一切有身悉皆不淨，種種穢污無一可樂。如是當念：「一切眾生從無始世來，皆因無明所熏習故令心生滅，已受一切身心大苦。現在即有無量逼迫，未來所苦亦無分齊，難捨難離而不覺知。眾生如是，甚為可愍。」作此思惟，即應勇猛立大誓願：「願令我心離分別故，遍於十方修行一切諸善功德，盡其未來，以無量方便救拔一切苦惱眾生，令得涅槃第一義樂。」以起如是願故，於一切時、一切處，所有眾善，隨已堪能不捨修學，心無懈怠，唯除坐時專念於止。若餘一切，悉當觀察應作不應作。若行若住、若臥若起，皆應止觀俱行。所謂雖念諸法自性不生，而復即念因緣和合善惡之業，苦樂等報不失不壞。雖念因緣善惡業報，而亦即念性不可得。若修止者，對治凡夫住著世間，能捨二乘怯弱之見。若修觀者，對治二乘不起大悲狹劣心過，遠離凡夫不修善根。以此義故，是止觀二門，共相助成，不相捨離。若止觀不具，則無能入菩提之道。復次，眾生初學是法欲求正信，其心怯弱。以住於此娑婆世界，自畏不能常值諸佛、親承供養。懼謂信心難可成就，意欲退者，當知如來有勝方便攝護信心。謂以專意念佛因緣，隨願得生他方佛土，常見於佛永離惡道。如修多羅說，若人專念西方極樂世界阿彌陀佛，所修善根，迴向願求生彼世界，即得往生，常見佛故，終無有退。若觀彼佛真如法身，常勤修習畢竟得生，住正定故。</p>
+</blockquote>
+<p><strong>唐译（实叉难陀译 · T1667）</strong></p>
+<blockquote class="sutra">
+<p>云何修習信分？此依未入正定眾生說。何者為信心？云何而修習？信有四種：一信根本，謂樂念真如法故。二信佛具足無邊功德，謂常樂頂禮恭敬供養，聽聞正法如法修行，迴向一切智故。三信法有大利益，謂常樂修行諸波羅蜜故。四信正行僧，謂常供養諸菩薩眾，正修自利利他行故。修五門行能成此信，所謂施門、戒門、忍門、精進門、止觀門。云何修施門？謂若見眾生來從乞求，以己資財隨力施與，捨自慳著令其歡喜。若見眾生危難逼迫，方便救濟令無怖畏。若有眾生而來求法，以己所解隨宜為說。修行如是三種施時，不為名聞不求利養，亦不貪著世間果報，但念自他利益安樂，迴向阿耨多羅三藐三菩提。云何修戒門？所謂在家菩薩當離殺生、偷盜、邪婬、妄言、兩舌、惡口、綺語、慳貪、瞋嫉、諂誑、邪見。若出家者，為欲折伏諸煩惱故，應離憒閙常依寂靜，修習止足頭陀等行，乃至小罪心生大怖慚愧悔責，護持如來所制禁戒，不令見者有所譏嫌，能使眾生捨惡修善。云何修忍門？所謂見惡不嫌、遭苦不動，常樂觀察甚深句義。云何修精進門？所謂修諸善行心不懈退。當念過去無數劫來，為求世間貪欲境界，虛受一切身心大苦，畢竟無有少分滋味；為令未來遠離此苦，應勤精進不生懈怠，大悲利益一切眾生。其初學菩薩雖修行信心，以先世來多有重罪惡業障故，或為魔邪所惱、或為世務所纏、或為種種病緣之所逼迫，如是等事為難非一，令其行人廢修善品。是故宜應勇猛精進，晝夜六時禮拜諸佛，供養、讚歎、懺悔、勸請、隨喜、迴向無上菩提，發大誓願無有休息，令惡障銷滅善根增長。云何修止觀門？謂息滅一切戲論境界是止義，明見因果生滅之相是觀義。初各別修，漸次增長，至于成就任運雙行。其修止者，住寂靜處，結加趺坐端身正意，不依氣息、不依形色、不依虛空、不依地水火風，乃至不依見聞覺知，一切分別想念皆除亦遣除想，以一切法不生不滅皆無相故。前心依境次捨於境，後念依心復捨於心，以心馳外境攝住內心，後復起心不取心相，以離真如不可得故。行住坐臥於一切時如是修行恒不斷絕，漸次得入真如三昧，究竟折伏一切煩惱，信心增長速成不退。若心懷疑惑誹謗不信、業障所纏我慢懈怠，如是等人所不能入。復次依此三昧證法界相，知一切如來法身與一切眾生身平等無二皆是一相，是故說名一相三昧。若修習此三昧，能生無量三昧，以真如是一切三昧根本處故。或有眾生善根微少，為諸魔外道鬼神惑亂，或現惡形以怖其心、或示美色以迷其意，或現天形或菩薩形乃至佛形相好莊嚴，或說總持或說諸度、或復演說諸解脫門無怨無親無因無果，一切諸法畢竟空寂本性涅槃；或復令知過去未來及他心事，辯才演說無滯無斷，使其貪著名譽利養，或數瞋數喜、或多悲多愛、或恒樂昏寐、或久不睡眠、或身嬰疹疾、或性不勤策、或卒起精進即便休廢、或情多疑惑不生信受、或捨本勝行更修雜業愛著世事溺情從好，或令證得外道諸定，一日二日乃至七日住於定中得好飲食，身心適悅不饑不渴，或復勸令受女等色、或令其飲食乍少乍多、或使其形容或好或醜、若為諸見煩惱所亂，即便退失往昔善根。是故宜應審諦觀察，當作是念：此皆以我善根微薄業障厚重，為魔鬼等之所迷惑。如是知已，念彼一切皆唯是心。如是思惟剎那即滅，遠離諸相入真三昧。心相既離真相亦盡，從於定起諸見煩惱皆不現行，以三昧力壞其種故。殊勝善品隨順相續，一切障難悉皆遠離，起大精進恒無斷絕。若不修行此三昧者，無有得入如來種性。以餘三昧皆是有相、與外道共，不得值遇佛菩薩故。是故菩薩於此三昧當勤修習，令成就究竟。修此三昧，現身即得十種利益：一者常為十方諸佛菩薩之所護念；二者不為一切諸魔惡鬼之所惱亂；三者不為一切邪道所惑；四者令誹謗深法重罪業障皆悉微薄；五者滅一切疑諸惡覺觀；六者於如來境界信得增長；七者遠離憂悔於生死中勇猛不怯；八者遠離憍慢柔和忍辱常為一切世間所敬；九者設不住定於一切時一切境中煩惱種薄終不現起；十者若住於定不為一切音聲等緣之所動亂。復次若唯修止，心則沈沒或生懈怠，不樂眾善遠離大悲，是故宜應兼修於觀。云何修耶？謂當觀世間一切諸法生滅不停，以無常故苦、苦故無我。應觀過去法如夢、現在法如電、未來法如雲，忽爾而起。應觀有身悉皆不淨，諸蟲穢污煩惱和雜。觀諸凡愚所見諸法，於無物中妄計為有。觀察一切從緣生法，皆如幻等畢竟無實。觀第一義諦非心所行，不可譬喻不可言說。觀一切眾生，從無始來皆因無明熏習力故，受於無量身心大苦，現在未來亦復如是，無邊無限難出難度，常在其中不能覺察，甚為可愍。如是觀已，生決定智、起廣大悲、發大勇猛、立大誓願，願令我心離諸顛倒斷諸分別，親近一切諸佛菩薩，頂禮供養、恭敬讚歎、聽聞正法、如說修行，盡未來際無有休息。以無量方便拔濟一切苦海眾生，令住涅槃第一義樂。作是願已，於一切時隨己堪能修行自利利他之行，行住坐臥常勤觀察應作不應作，是名修觀。復次若唯修觀則心不止息，多生疑惑不隨順第一義諦，不出生無分別智，是故止觀應並修行。謂雖念一切法皆無自性，不生不滅本來寂滅自性涅槃，而亦即見因緣和合善惡業報不失不壞。雖念因緣善惡業報，而亦即見一切諸法無生無性乃至涅槃。然修行止者，對治凡夫樂著生死，亦治二乘執著生死而生怖畏。修行觀者，對治凡夫不修善根，亦治二乘不起大悲狹劣心過。是故止觀互相助成，不相捨離。若止觀不具，必不能得無上菩提。復次初學菩薩住此娑婆世界，或值寒熱風雨不時飢饉等苦，或見不善可畏眾生，三毒所纏邪見顛倒，棄背善道習行惡法。菩薩在中心生怯弱，恐不可值遇諸佛菩薩、恐不能成就清淨信心，生疑欲退者，應作是念：十方所有諸佛菩薩，皆得大神通無有障礙，能以種種善巧方便救拔一切險厄眾生。作是念已發大誓願，一心專念佛及菩薩。以生如是決定心故，於此命終必得往生餘佛剎中，見佛菩薩信心成就永離惡趣。如經中說：若善男子善女人，專念西方極樂世界阿彌陀佛，以諸善根迴向願生，決定得生。常見彼佛，信心增長永不退轉。於彼聞法、觀佛法身，漸次修行得入正位。</p>
+</blockquote>
+<h3 id="节题释义-5">节题释义</h3>
+<p>「修行信心分」为全论第五分（解释分之后，就未入正定众生的修行位说）。先立<strong>四信</strong>为所信，再开<strong>五门</strong>为能修；五门中止观一门最详，明真如三昧、一行三昧与止观双行；末后摄怯弱众生以专念往生为方便。此分承接解释分正义，落到具体行持。</p>
+<h3 id="字源与名相-5">字源与名相</h3> <ul>
+<li><strong>四信</strong>：信根本（乐念真如法）、信佛（佛有无量功德，亲近供养发善根、求一切智）、信法（法有大利益，修诸波罗蜜）、信僧（僧正修行自利利他，亲近菩萨求学实行）。</li>
+<li><strong>五门</strong>：施门、戒门、忍门、进门（精进）、止观门；前四为方便善行，止观为悟入正行。</li>
+<li><strong>奢摩他（śamatha · 止）／毗钵舍那（vipaśyanā ·
+观）</strong>：止谓止息一切境界相，观谓分别因缘生灭相；二门渐修不相舍离、双现前。</li>
+<li><strong>真如三昧</strong>：心住正念、知唯心无外境界，心亦无自相念念不可得；久习淳熟，随顺得入。</li>
+<li><strong>一行三昧（法界一相三昧）</strong>：依真如三昧知法界一相，诸佛法身与众生身平等无二；真如是三昧根本，能生无量三昧。</li>
+<li><strong>往生方便</strong>：初学怯弱、畏不能值佛成就信心者，专意念佛因缘，随愿生他方佛土常见佛、永离恶道；专念西方极乐阿弥陀佛，善根回向愿生。</li>
+<li><strong>六时忏悔</strong>：昼夜六时礼拜诸佛，诚心忏悔、劝请、随喜、回向菩提，对治先世重罪业障、魔邪牵缠。</li>
+</ul>
+<h3 id="白话讲读-5">白话讲读</h3>
+<p>这一节是给还没入正定聚的众生说怎么修信心。先讲信哪四样：信根本真如，信佛功德，信法利益，信僧正行。再讲修五门把这信养成：布施、持戒、忍辱、精进、止观。</p>
+<p><strong>施门</strong>：有人来求财物，随力给，舍自己悭贪；见人厄难恐怖，力所能及施无畏；有人来求法，随自己理解方便讲。不求名利恭敬，只念自利利他、回向菩提。<br />
+<strong>戒门</strong>：不杀盗、不邪婬、不两舌恶口妄言绮语，远离贪嫉欺诈谄曲瞋恚邪见；出家者离愦闹、修少欲知足头陀行，小罪也心生怖畏惭愧改悔，护戒护讥嫌。<br />
+<strong>忍门</strong>：忍他人恼害不怀报复，也忍利、衰、毁、誉、称、讥、苦、乐八风。<br />
+<strong>进门</strong>：善事不懈退，立志坚强；念过去虚受身心大苦无利益，勤修功德自利利他。若被先世重罪、魔邪、世务、病苦所障，就勇猛精进，昼夜六时礼佛、忏悔、劝请、随喜、回向不休，免障增长善根。</p>
+<p><strong>止观门</strong>最细。止是止息一切境界相（奢摩他），观是明见因缘生灭相（毗钵舍那）。修止：住静处端坐正意，不依气息、形色、虚空、地水火风，乃至不依见闻觉知；一切诸想随念皆除，也遣除想——一切法本来无相，念念不生不灭，不能心外念境、再以心除心。心驰散就摄回正念；这正念当知唯心、无外境界，此心也无自相、念念不可得。行住坐卧常念方便随顺观察，久习心住，渐入真如三昧，深伏烦恼、信心增长、速成不退；唯疑惑、不信、诽谤、重罪、业障、我慢、懈怠者不能入。依此三昧知法界一相，诸佛法身与众生身平等无二，名一行三昧；真如是三昧根本，渐生无量三昧。</p>
+<p>修定中或遇魔外惑乱：现恐怖形、端正男女、天像菩萨像佛像，说陀罗尼、六度、空无相无愿、毕竟空寂，或知宿命未来、得他心辩才，令人贪著名利、数瞋数喜、多睡多病、懈怠多疑、舍胜行修杂业，或得少分相似外道定、美味适悦使人爱著。行者应常以智慧观察，勤正念不取不著；外道道三昧不离见爱我慢、贪著名利，真如三昧不住见相、不住得相，出定亦无懈慢，烦恼渐薄。不习此三昧，无由入如来种性。修此三昧现世得十种利益（护念、不恐怖、不惑乱、业障薄、灭疑、信增长、不忧悔、心柔和、减烦恼、不为音声所动）。</p>
+<p>唯修止则心沉没、起懈怠、不乐众善、离大悲，故修观：观有为法无常变坏、心行念念生灭故苦；过去如梦、现在如电、未来如云起；有身不净、秽污无可乐。念众生无始无明熏习、受身心大苦甚可愍，便立大誓愿：离分别故遍十方修诸善功德，尽未来以无量方便救拔苦恼众生，令得涅槃第一义乐。除坐时专念止外，一切时皆观察应作不应作，行住卧起止观俱行：虽念诸法自性不生，亦念因缘善恶业报不失不坏；虽念业报，亦念性不可得。止对治凡夫著世、二乘怯弱；观对治二乘不起大悲狭劣、凡夫不修善根。止观互助相成，不相舍离；止观不具，不能入菩提道。</p>
+<p>最后是往生方便：初学住此娑婆，畏不能常值佛、信心难成、意欲退者，当知如来有胜方便摄护信心——专意念佛因缘，随愿生他方佛土常见佛、永离恶道。经说专念西方极乐阿弥陀佛，所修善根回向愿生彼土即得往生，常见佛故终不退转；观彼佛真如法身、常勤修习，毕竟得生、住正定。</p>
+<h3 id="逐段深解-5">逐段深解</h3> <p><strong>一、总标与四信。</strong>
+此分依未入正定众生说。四信以信根本真如为体，信佛、信法、信僧为所缘三宝；信僧指正修自利利他之菩萨众，非泛泛僧相。</p>
+<p><strong>二、五门。</strong>
+施门开财施、无畏施、法施三种，皆不贪名利、回向菩提；戒门兼在家五戒与出家头陀，重护讥嫌、不令众生起过罪；忍门忍人与忍八风；进门念苦起勤，对障以六时忏悔、劝请、随喜、回向为助缘。</p>
+<p><strong>三、止观门。</strong><br />
+-
+<strong>修止</strong>：不依气息、形色、虚空、四大、见闻觉知，离一切相；除想亦遣除想，唯心无外境、心无自相。久习入真如三昧，进为一行三昧（法界一相、生佛平等）。魔外境界虽现，皆唯心所现，不取不著则不为恼；外道道定不离我见贪著，真如三昧不住见得相。十种利益为修止现前效验。<br />
+-
+<strong>修观</strong>：观无常、苦、无我、不净，观过去梦、现在电、未来云；愍众生苦而起大悲大愿，遍修善根、度尽众生。<br />
+-
+<strong>止观双行</strong>：唯止则沉没懈怠、离大悲；唯观则心不止息、多疑惑、不出生无分别智。止观互助：虽念自性不生，亦念业报不失；虽念业报，亦念性不可得。止治凡夫著世与二乘怖生死，观治二乘狭劣与凡夫不修善根。止观不具，菩提道无由入。</p>
+<p><strong>四、往生方便。</strong>
+对初学力弱、怯弱欲退者，示专念佛菩萨、求生他方佛土之胜方便；以见佛为缘，续熏信心、永离恶道，再于彼土闻法观身、渐入正位。此与第三节「内因真如熏习、外缘善知识，因缘具足乃成办」相贯：往生是借佛外缘护持信心，非舍内修。</p>
+<blockquote class="sutra">
+<p><strong>杯管模型相应</strong>：五门是沿管净除客尘垢染；止观是从管流回杯体——止归杯之能容，观照管之生灭而不著。魔外境界皆管中影像，唯心故不取不著。往生方便是怯弱行者暂借佛土为安稳管渠，令熏修相续不退，终归于杯。</p>
+</blockquote>
+<figure class="fig">
+<div class="fig-bg"
+style="padding-bottom:71.05%;background-image:url(&#39;data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22760%22%20height%3D%22540%22%20viewBox%3D%220%200%20760%20540%22%3E%0A%3Cdefs%3E%3Cmarker%20id%3D%22ah%22%20markerWidth%3D%228%22%20markerHeight%3D%228%22%20refX%3D%227%22%20refY%3D%223%22%20orient%3D%22auto%22%3E%3Cpath%20d%3D%22M0%2C0%20L7%2C3%20L0%2C6%20z%22%20fill%3D%22%237C6D5C%22%2F%3E%3C%2Fmarker%3E%3C%2Fdefs%3E%0A%3Crect%20x%3D%2210%22%20y%3D%2216%22%20width%3D%22740%22%20height%3D%22508%22%20fill%3D%22%23F7F4EE%22%20stroke%3D%22%237C6D5C%22%20stroke-width%3D%221.0%22%2F%3E%0A%3Crect%20x%3D%2222%22%20y%3D%2228%22%20width%3D%22716%22%20height%3D%22484%22%20fill%3D%22none%22%20stroke%3D%22%23DCD5C8%22%20stroke-width%3D%220.8%22%2F%3E%0A%3Ctext%20x%3D%22380%22%20y%3D%2252%22%20font-size%3D%2215%22%20fill%3D%22%2325211D%22%20text-anchor%3D%22middle%22%20font-family%3D%22Noto%20Serif%20CJK%20SC%2C%20Noto%20Serif%20SC%2C%20Songti%20SC%2C%20serif%22%20letter-spacing%3D%223%22%3E%E5%9B%BE%E5%85%AD%E3%80%80%E4%BF%AE%E8%A1%8C%E4%BF%A1%E5%BF%83%C2%B7%E5%9B%9B%E4%BF%A1%E4%BA%94%E9%97%A8%3C%2Ftext%3E%0A%3Cline%20x1%3D%22230%22%20y1%3D%2266%22%20x2%3D%22530%22%20y2%3D%2266%22%20stroke%3D%22%23994433%22%20stroke-width%3D%221.0%22%2F%3E%0A%3Ccircle%20cx%3D%22170%22%20cy%3D%22132%22%20r%3D%225%22%20fill%3D%22%2325211D%22%2F%3E%0A%3Ctext%20x%3D%22170%22%20y%3D%22156%22%20font-size%3D%229%22%20fill%3D%22%237C6D5C%22%20text-anchor%3D%22middle%22%20font-family%3D%22Noto%20Serif%20CJK%20SC%2C%20Noto%20Serif%20SC%2C%20Songti%20SC%2C%20serif%22%3E%E4%BF%A1%E6%A0%B9%E6%9C%AC%C2%B7%E4%B9%90%E5%BF%B5%E7%9C%9F%E5%A6%82%3C%2Ftext%3E%0A%3Ccircle%20cx%3D%22330%22%20cy%3D%22132%22%20r%3D%225%22%20fill%3D%22%2325211D%22%2F%3E%0A%3Ctext%20x%3D%22330%22%20y%3D%22156%22%20font-size%3D%229%22%20fill%3D%22%237C6D5C%22%20text-anchor%3D%22middle%22%20font-family%3D%22Noto%20Serif%20CJK%20SC%2C%20Noto%20Serif%20SC%2C%20Songti%20SC%2C%20serif%22%3E%E4%BF%A1%E4%BD%9B%C2%B7%E5%8A%9F%E5%BE%B7%E6%97%A0%E9%87%8F%3C%2Ftext%3E%0A%3Ccircle%20cx%3D%22490%22%20cy%3D%22132%22%20r%3D%225%22%20fill%3D%22%2325211D%22%2F%3E%0A%3Ctext%20x%3D%22490%22%20y%3D%22156%22%20font-size%3D%229%22%20fill%3D%22%237C6D5C%22%20text-anchor%3D%22middle%22%20font-family%3D%22Noto%20Serif%20CJK%20SC%2C%20Noto%20Serif%20SC%2C%20Songti%20SC%2C%20serif%22%3E%E4%BF%A1%E6%B3%95%C2%B7%E4%BF%AE%E8%AF%B8%E6%B3%A2%E7%BD%97%E8%9C%9C%3C%2Ftext%3E%0A%3Ccircle%20cx%3D%22650%22%20cy%3D%22132%22%20r%3D%225%22%20fill%3D%22%2325211D%22%2F%3E%0A%3Ctext%20x%3D%22650%22%20y%3D%22156%22%20font-size%3D%229%22%20fill%3D%22%237C6D5C%22%20text-anchor%3D%22middle%22%20font-family%3D%22Noto%20Serif%20CJK%20SC%2C%20Noto%20Serif%20SC%2C%20Songti%20SC%2C%20serif%22%3E%E4%BF%A1%E5%83%A7%C2%B7%E4%BA%B2%E8%BF%91%E8%8F%A9%E8%90%A8%3C%2Ftext%3E%0A%3Ctext%20x%3D%22380%22%20y%3D%22192%22%20font-size%3D%2210%22%20fill%3D%22%239A9186%22%20text-anchor%3D%22middle%22%20font-family%3D%22Noto%20Serif%20CJK%20SC%2C%20Noto%20Serif%20SC%2C%20Songti%20SC%2C%20serif%22%3E%E6%89%80%E4%BF%A1%3C%2Ftext%3E%0A%3Crect%20x%3D%2280%22%20y%3D%22230%22%20width%3D%22110%22%20height%3D%2252%22%20fill%3D%22%23F7F4EE%22%20stroke%3D%22%237C6D5C%22%20stroke-width%3D%221.0%22%2F%3E%0A%3Ctext%20x%3D%22135%22%20y%3D%22261%22%20font-size%3D%2211%22%20fill%3D%22%2325211D%22%20text-anchor%3D%22middle%22%20font-family%3D%22Noto%20Serif%20CJK%20SC%2C%20Noto%20Serif%20SC%2C%20Songti%20SC%2C%20serif%22%3E%E6%96%BD%E9%97%A8%3C%2Ftext%3E%0A%3Crect%20x%3D%22210%22%20y%3D%22230%22%20width%3D%22110%22%20height%3D%2252%22%20fill%3D%22%23F7F4EE%22%20stroke%3D%22%237C6D5C%22%20stroke-width%3D%221.0%22%2F%3E%0A%3Ctext%20x%3D%22265%22%20y%3D%22261%22%20font-size%3D%2211%22%20fill%3D%22%2325211D%22%20text-anchor%3D%22middle%22%20font-family%3D%22Noto%20Serif%20CJK%20SC%2C%20Noto%20Serif%20SC%2C%20Songti%20SC%2C%20serif%22%3E%E6%88%92%E9%97%A8%3C%2Ftext%3E%0A%3Crect%20x%3D%22340%22%20y%3D%22230%22%20width%3D%22110%22%20height%3D%2252%22%20fill%3D%22%23F7F4EE%22%20stroke%3D%22%237C6D5C%22%20stroke-width%3D%221.0%22%2F%3E%0A%3Ctext%20x%3D%22395%22%20y%3D%22261%22%20font-size%3D%2211%22%20fill%3D%22%2325211D%22%20text-anchor%3D%22middle%22%20font-family%3D%22Noto%20Serif%20CJK%20SC%2C%20Noto%20Serif%20SC%2C%20Songti%20SC%2C%20serif%22%3E%E5%BF%8D%E9%97%A8%3C%2Ftext%3E%0A%3Crect%20x%3D%22470%22%20y%3D%22230%22%20width%3D%22110%22%20height%3D%2252%22%20fill%3D%22%23F7F4EE%22%20stroke%3D%22%237C6D5C%22%20stroke-width%3D%221.0%22%2F%3E%0A%3Ctext%20x%3D%22525%22%20y%3D%22261%22%20font-size%3D%2211%22%20fill%3D%22%2325211D%22%20text-anchor%3D%22middle%22%20font-family%3D%22Noto%20Serif%20CJK%20SC%2C%20Noto%20Serif%20SC%2C%20Songti%20SC%2C%20serif%22%3E%E8%BF%9B%E9%97%A8%3C%2Ftext%3E%0A%3Crect%20x%3D%22600%22%20y%3D%22230%22%20width%3D%22110%22%20height%3D%2252%22%20fill%3D%22%23F7F4EE%22%20stroke%3D%22%237C6D5C%22%20stroke-width%3D%221.0%22%2F%3E%0A%3Ctext%20x%3D%22655%22%20y%3D%22261%22%20font-size%3D%2211%22%20fill%3D%22%2325211D%22%20text-anchor%3D%22middle%22%20font-family%3D%22Noto%20Serif%20CJK%20SC%2C%20Noto%20Serif%20SC%2C%20Songti%20SC%2C%20serif%22%3E%E6%AD%A2%E8%A7%82%E9%97%A8%3C%2Ftext%3E%0A%3Ctext%20x%3D%22380%22%20y%3D%22312%22%20font-size%3D%2210%22%20fill%3D%22%239A9186%22%20text-anchor%3D%22middle%22%20font-family%3D%22Noto%20Serif%20CJK%20SC%2C%20Noto%20Serif%20SC%2C%20Songti%20SC%2C%20serif%22%3E%E8%83%BD%E4%BF%AE%3C%2Ftext%3E%0A%3Ctext%20x%3D%22380%22%20y%3D%22344%22%20font-size%3D%2210%22%20fill%3D%22%237C6D5C%22%20text-anchor%3D%22middle%22%20font-family%3D%22Noto%20Serif%20CJK%20SC%2C%20Noto%20Serif%20SC%2C%20Songti%20SC%2C%20serif%22%3E%E6%AD%A2%E8%A7%82%E5%8F%8C%E8%A1%8C%EF%BC%9A%E6%AD%A2%E5%BD%92%E7%9C%9F%E5%A6%82%EF%BC%8C%E8%A7%82%E7%85%A7%E7%94%9F%E7%81%AD%EF%BC%8C%E4%BA%92%E5%8A%A9%E7%9B%B8%E6%88%90%3C%2Ftext%3E%0A%3Cline%20x1%3D%2260%22%20y1%3D%22444%22%20x2%3D%22700%22%20y2%3D%22444%22%20stroke%3D%22%237C6D5C%22%20stroke-width%3D%220.9%22%20stroke-dasharray%3D%223%2C3%22%2F%3E%0A%3Ctext%20x%3D%22380%22%20y%3D%22470%22%20font-size%3D%2213%22%20fill%3D%22%2325211D%22%20text-anchor%3D%22middle%22%20font-family%3D%22Noto%20Serif%20CJK%20SC%2C%20Noto%20Serif%20SC%2C%20Songti%20SC%2C%20serif%22%20letter-spacing%3D%221%22%3E%E5%9B%9B%E4%BF%A1%E4%B8%BA%E6%89%80%E4%BF%A1%EF%BC%8C%E4%BA%94%E9%97%A8%E4%B8%BA%E8%83%BD%E4%BF%AE%EF%BC%8C%E6%AD%A2%E8%A7%82%E4%B8%8D%E7%9B%B8%E8%88%8D%E7%A6%BB%3C%2Ftext%3E%0A%3C%2Fsvg%3E&#39;)">
+
+</div>
+<figcaption>
+修行信心·四信五门：信根本佛法宝僧，行施戒忍进止观<br><span>上四点为所信，下五门为能修，止观双行互助相成</span>
+</figcaption>
+</figure>
+<h3 id="俗见勘破-5">俗见勘破</h3>
+<ul>
+<li><strong>误</strong>：修行只要信佛拜菩萨，不必信真如、修善行。<strong>正</strong>：四信以信根本真如为体，佛法宝僧围绕此根本；五门善行是成信的方便，缺一则信不固。</li>
+<li><strong>误</strong>：布施就是给钱给物。<strong>正</strong>：施门含财施、无畏施、法施三种；且施时不贪名利果报，唯念自利利他、回向菩提。</li>
+<li><strong>误</strong>：打坐修止，守着气息、形色或一个空境就是入定。<strong>正</strong>：真如三昧不依气息、形色、虚空、四大、见闻觉知；离心外境界、心亦无自相，才是入真如三昧。</li>
+<li><strong>误</strong>：定中现佛形菩萨相、说佛法、得神通，就是成就。<strong>正</strong>：魔外亦能现佛形、说六度空寂、现宿命他心；外道定不离见爱我慢、贪著名利。真如三昧不住见相、不住得相，须以智慧辨邪正。</li>
+<li><strong>误</strong>：修止偏静、修观偏慧，选一门专修即可。<strong>正</strong>：唯止沉没懈怠、离大悲，唯观疑惑不出生无分别智；止观互助相成，止观不具不能入菩提道。</li>
+<li><strong>误</strong>：求生净土是消极避世、舍离现实修行。<strong>正</strong>：往生是为怯弱众生设的胜方便，借见佛外缘护持信心、续熏不退，终在彼土渐入正位；内因外缘具足，非舍内修。</li>
+</ul>
+<h3 id="跨典互参-5">跨典互参</h3> <ul>
+<li><strong>《楞严经》</strong>：五十阴魔境界与定中邪正辨，与此分魔外惑乱、不取不著一段相印；二十五圆通、观音耳根圆通可参止观修法。</li>
+<li><strong>《坛经》</strong>：一行三昧、无念为宗；此分「法界一相」「唯心无外境界」，为宗下一行三昧与自性定的论典先导。</li>
+<li><strong>《楞伽经》</strong>：熏习与转依；此分五门、止观、往生皆真如熏习的具体行门。</li>
+<li><strong>旁参</strong>：专念弥陀、回向愿生，为后世净土法门所依论典源头之一；与般若系「求生他方净土」思想相通。</li>
+</ul>
+<h3 id="历代诸说-5">历代诸说</h3>
+<p>〔待补：法藏《义记》释四信五门、止观三昧；憨山《直解》论往生方便与禅净关系；印顺《讲记》判此分为易行行道。核到原说后入栏；近代真伪之辨另置附录。〕</p>
+<h2 class="part" id="第七节-劝修利益分"><span class="pn">第七节</span><span class="pt">劝修利益分</span><span class="ltag">修行</span></h2><p class="lead">劝修利益分：结劝持说，利益回向，流通后世。</p> <h3 id="原文底本-6">原文底本</h3>
+<p><strong>梁译（真谛译 · T1666）</strong></p>
+<blockquote class="sutra">
+<p>已說修行信心分。次說勸修利益分。如是摩訶衍諸佛祕藏，我已總說。若有眾生，欲於如來甚深境界得生正信，遠離誹謗入大乘道，當持此論思量修習，究竟能至無上之道。若人聞是法已不生怯弱，當知此人定紹佛種，必為諸佛之所授記。假使有人能化三千大千世界滿中眾生令行十善，不如有人於一食頃正思此法，過前功德不可為喻。復次，若人受持此論觀察修行，若一日一夜，所有功德無量無邊不可得說。假令十方一切諸佛，各於無量無邊阿僧祇劫，歎其功德，亦不能盡。何以故？謂法性功德無有盡故。此人功德亦復如是，無有邊際。其有眾生，於此論中毀謗不信，所獲罪報，經無量劫受大苦惱。是故眾生但應仰信，不應誹謗，以深自害亦害他人，斷絕一切三寶之種，以一切如來皆依此法得涅槃故，一切菩薩因之修行入佛智故。當知過去菩薩已依此法得成淨信，現在菩薩今依此法得成淨信，未來菩薩當依此法得成淨信，是故眾生應勤修學。諸佛甚深廣大義，我今隨分總持說，迴此功德如法性，普利一切眾生界。</p>
+</blockquote>
+<p><strong>唐译（实叉难陀译 · T1667）</strong></p>
+<blockquote class="sutra">
+<p>云何利益分？如是大乘祕密句義今已略說。若有眾生，欲於如來甚深境界廣大法中生淨信覺解心，入大乘道無有障礙，於此略論當勤聽受思惟修習，當知是人決定速成一切種智。若聞此法不生驚怖，當知此人定紹佛種速得授記。假使有人，化三千大千世界眾生令住十善道，不如於須臾頃正思此法過前功德無量無邊。若一日一夜如說修行，所生功德無量無邊不可稱說。假令十方一切諸佛，各於無量阿僧祇劫，說不能盡，以真如功德無邊際故，修行功德亦復無邊。若於此法生誹謗者，獲無量罪，於阿僧祇劫受大苦惱。是故於此應決定信，勿生誹謗，自害害他、斷三寶種。一切諸佛依此修行成無上智，一切菩薩由此證得如來法身。過去菩薩依此得成大乘淨信，現在今成、未來當成，是故欲成自利利他殊勝行者，當於此論勤加修學。我今已解釋，甚深廣大義，功德施群生，令見真如法。</p>
+</blockquote>
+<h3 id="节题释义-6">节题释义</h3> <p>「劝修利益分」是全论结劝分：总摄大乘诸佛秘藏，劝人受持此论、思惟修习；较量持说修行的功德，明诽谤不信之过；末以三世菩萨同依此论成净信，回向功德、普利众生。此分收束前六分，归于劝修。</p>
+<h3 id="字源与名相-6">字源与名相</h3>
+<ul>
+<li><strong>绍佛种</strong>：闻法不生怯弱，定接续佛种；佛种不断，即堪能入大乘道。</li>
+<li><strong>授记</strong>：诸佛为其记别当来成佛；闻法不怖者，必为诸佛授记。</li>
+<li><strong>法性功德</strong>：真如法性功德无有穷尽；依此修行所得功德，亦随法性无边际。</li>
+<li><strong>三宝种</strong>：佛、法、圣僧种性；诽谤深法自害害他，断绝一切三宝之种。</li>
+<li><strong>回向</strong>：将所修功德归趣法性，普皆回向一切众生界，不执自利。</li>
+</ul>
+<h3 id="白话讲读-6">白话讲读</h3> <p>这是全论最后一分，劝人修学、讲功德。</p>
+<p>论主说：大乘诸佛秘藏，我已总摄讲完。若有人想于如来甚深境界生起正信、远离诽谤、入大乘道，应当受持此论、思量修习，究竟能到无上道。听了这法不生怯弱，这人必定接续佛种，会被诸佛授记。</p>
+<p>功德怎么较量？假使有人化三千大千世界满中众生都行十善，还不如有人一食顷正思惟此法，功德超过前者不可为喻。受持此论、观察修行，哪怕一日一夜，功德无量无边；十方诸佛各于无量阿僧祇劫赞叹，也说不尽——因为法性功德无尽，这人功德也无边际。</p>
+<p>反过来，若有人诽谤不信这论，所得罪报应无量劫受大苦恼。所以只应仰信，不应诽谤；诽谤是深自害又害他人，断绝三宝种。因为一切如来都依此法得涅槃，一切菩萨因之修行入佛智。过去菩萨已依此法成净信，现在菩萨今依此法成净信，未来菩萨当依此法成净信，所以应当勤修学。</p>
+<p>末后回向：诸佛甚深广大义，我今随分总持宣说，把这功德回向等同法性，普利一切众生界。</p>
+<h3 id="逐段深解-6">逐段深解</h3>
+<p><strong>一、结劝持论。</strong>
+如是摩诃衍诸佛秘藏已总说；欲于如来甚深境界生正信、离诽谤、入大乘道者，当持此论思惟修习，究竟至无上道。闻法不怯弱，定绍佛种、必蒙授记。</p>
+<p><strong>二、功德较量。</strong>
+化三千大千世界众生令行十善，不如一食顷正思此法；一日一夜如说修行，功德无量无边，诸佛于无量劫叹不能尽。所以者何：法性功德无有尽故，修行功德亦随法性无边际。此显思惟真如深法的功德，胜于人天有相善法。</p>
+<p><strong>三、诽谤之过。</strong>
+于论诽谤不信，获无量罪、经阿僧祇劫受大苦恼；但应仰信，勿生诽谤。诽谤自害害他、断三宝种；以一切如来依此法得涅槃，一切菩萨由此修行入佛智故。</p>
+<p><strong>四、三世同依与回向。</strong>
+过去、现在、未来菩萨皆依此法得成大乘净信，欲成自利利他殊胜行者，当于此论勤加修学。末以偈结：解释甚深广大义，功德施群生、令见真如法；迴此功德如法性，普利一切众生界。</p>
+<blockquote class="sutra">
+<p><strong>杯管模型相应</strong>：受持此论即是净法熏习相续，由管流回杯体；功德较量显真如杯体功德无量，非有相善法可比。回向是将所修功德等同法性杯体，普润一切管中众生，不执自利、不局自果。</p>
+</blockquote>
+<figure class="fig">
+<div class="fig-bg"
+style="padding-bottom:71.05%;background-image:url(&#39;data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22760%22%20height%3D%22540%22%20viewBox%3D%220%200%20760%20540%22%3E%0A%3Cdefs%3E%3Cmarker%20id%3D%22ah%22%20markerWidth%3D%228%22%20markerHeight%3D%228%22%20refX%3D%227%22%20refY%3D%223%22%20orient%3D%22auto%22%3E%3Cpath%20d%3D%22M0%2C0%20L7%2C3%20L0%2C6%20z%22%20fill%3D%22%237C6D5C%22%2F%3E%3C%2Fmarker%3E%3C%2Fdefs%3E%0A%3Crect%20x%3D%2210%22%20y%3D%2216%22%20width%3D%22740%22%20height%3D%22508%22%20fill%3D%22%23F7F4EE%22%20stroke%3D%22%237C6D5C%22%20stroke-width%3D%221.0%22%2F%3E%0A%3Crect%20x%3D%2222%22%20y%3D%2228%22%20width%3D%22716%22%20height%3D%22484%22%20fill%3D%22none%22%20stroke%3D%22%23DCD5C8%22%20stroke-width%3D%220.8%22%2F%3E%0A%3Ctext%20x%3D%22380%22%20y%3D%2252%22%20font-size%3D%2215%22%20fill%3D%22%2325211D%22%20text-anchor%3D%22middle%22%20font-family%3D%22Noto%20Serif%20CJK%20SC%2C%20Noto%20Serif%20SC%2C%20Songti%20SC%2C%20serif%22%20letter-spacing%3D%223%22%3E%E5%9B%BE%E4%B8%83%E3%80%80%E5%8A%9D%E4%BF%AE%E5%88%A9%E7%9B%8A%C2%B7%E6%8C%81%E8%AF%B4%E5%9B%9E%E5%90%91%3C%2Ftext%3E%0A%3Cline%20x1%3D%22230%22%20y1%3D%2266%22%20x2%3D%22530%22%20y2%3D%2266%22%20stroke%3D%22%23994433%22%20stroke-width%3D%221.0%22%2F%3E%0A%3Crect%20x%3D%22110%22%20y%3D%22150%22%20width%3D%22320%22%20height%3D%2256%22%20fill%3D%22%23F7F4EE%22%20stroke%3D%22%237C6D5C%22%20stroke-width%3D%221.0%22%2F%3E%0A%3Ctext%20x%3D%22270%22%20y%3D%22174%22%20font-size%3D%2212%22%20fill%3D%22%2325211D%22%20text-anchor%3D%22middle%22%20font-family%3D%22Noto%20Serif%20CJK%20SC%2C%20Noto%20Serif%20SC%2C%20Songti%20SC%2C%20serif%22%3E%E6%8C%81%E8%AE%BA%E4%BF%AE%E8%A1%8C%3C%2Ftext%3E%0A%3Ctext%20x%3D%22270%22%20y%3D%22194%22%20font-size%3D%2210%22%20fill%3D%22%237C6D5C%22%20text-anchor%3D%22middle%22%20font-family%3D%22Noto%20Serif%20CJK%20SC%2C%20Noto%20Serif%20SC%2C%20Songti%20SC%2C%20serif%22%3E%E5%8A%9F%E5%BE%B7%E9%9A%8F%E6%B3%95%E6%80%A7%EF%BC%8C%E6%97%A0%E8%BE%B9%E9%99%85%3C%2Ftext%3E%0A%3Cpath%20d%3D%22M430%2C178%20Q560%2C210%20500%2C292%22%20fill%3D%22%23F7F4EE%22%20stroke%3D%22%237C6D5C%22%20stroke-width%3D%221.2%22%2F%3E%0A%3Cline%20x1%3D%22500%22%20y1%3D%22292%22%20x2%3D%22470%22%20y2%3D%22300%22%20stroke%3D%22%237C6D5C%22%20stroke-width%3D%221.0%22%20marker-end%3D%22url%28%23ah%29%22%2F%3E%0A%3Crect%20x%3D%22300%22%20y%3D%22300%22%20width%3D%22200%22%20height%3D%2250%22%20fill%3D%22%23F7F4EE%22%20stroke%3D%22%237C6D5C%22%20stroke-width%3D%221.0%22%2F%3E%0A%3Ctext%20x%3D%22400%22%20y%3D%22330%22%20font-size%3D%2212%22%20fill%3D%22%2325211D%22%20text-anchor%3D%22middle%22%20font-family%3D%22Noto%20Serif%20CJK%20SC%2C%20Noto%20Serif%20SC%2C%20Songti%20SC%2C%20serif%22%3E%E4%B8%80%E5%88%87%E4%BC%97%E7%94%9F%E7%95%8C%3C%2Ftext%3E%0A%3Ctext%20x%3D%22270%22%20y%3D%22248%22%20font-size%3D%2210%22%20fill%3D%22%239A9186%22%20text-anchor%3D%22middle%22%20font-family%3D%22Noto%20Serif%20CJK%20SC%2C%20Noto%20Serif%20SC%2C%20Songti%20SC%2C%20serif%22%3E%E6%80%9D%E6%B3%95%E8%83%9C%E5%8C%96%E4%BC%97%E5%96%84%EF%BC%8C%E8%B0%A4%E6%B3%95%E8%87%AA%E5%AE%B3%E5%AE%B3%E4%BB%96%3C%2Ftext%3E%0A%3Cline%20x1%3D%2260%22%20y1%3D%22444%22%20x2%3D%22700%22%20y2%3D%22444%22%20stroke%3D%22%237C6D5C%22%20stroke-width%3D%220.9%22%20stroke-dasharray%3D%223%2C3%22%2F%3E%0A%3Ctext%20x%3D%22380%22%20y%3D%22470%22%20font-size%3D%2213%22%20fill%3D%22%2325211D%22%20text-anchor%3D%22middle%22%20font-family%3D%22Noto%20Serif%20CJK%20SC%2C%20Noto%20Serif%20SC%2C%20Songti%20SC%2C%20serif%22%20letter-spacing%3D%221%22%3E%E5%8A%9F%E5%BE%B7%E5%9B%9E%E5%90%91%E5%A6%82%E6%B3%95%E6%80%A7%EF%BC%8C%E6%99%AE%E5%88%A9%E4%B8%80%E5%88%87%E4%BC%97%E7%94%9F%E7%95%8C%3C%2Ftext%3E%0A%3C%2Fsvg%3E&#39;)">
+
+</div>
+<figcaption>
+劝修利益·持说回向：结劝受持，利益回向流通<br><span>持论修行功德随法性无尽，回向普润一切众生界</span>
+</figcaption>
+</figure>
+<h3 id="俗见勘破-6">俗见勘破</h3> <ul>
+<li><strong>误</strong>：行善度人最稳妥，思惟深法是虚的。<strong>正</strong>：化众行十善是有相人天善；一食顷正思真如深法，功德超胜——所缘是法性，故功德无尽。</li>
+<li><strong>误</strong>：修行功德有限，修多少算多少。<strong>正</strong>：随法性功德无尽，修行功德亦无边际；诸佛赞叹不能尽，非算数量可得。</li>
+<li><strong>误</strong>：不信、谤法只是个人看法不同，没有后果。<strong>正</strong>：诽谤深法自害害他、断三宝种，感无量劫苦恼；此显毁法之重，非教义威吓。</li>
+<li><strong>误</strong>：学佛功德归自己成就就够了。<strong>正</strong>：末后回向法性、普利一切众生界；自利利他、功德普回向，方合大乘体用。</li>
+</ul>
+<h3 id="跨典互参-6">跨典互参</h3>
+<ul>
+<li><strong>《楞伽经》</strong>：同为如来藏系论典结劝；三世菩萨同依一心真如成信，可与楞伽宗通相印。</li>
+<li><strong>《楞严经》</strong>：末后结劝持名、护持正法；此分诽谤断三宝种、勤修学之意相通。</li>
+<li><strong>《坛经》</strong>：法度与人、功德回向；宗下「自性本具、功不唐捐」与此分法性功德无尽相贯。</li>
+<li><strong>旁参</strong>：论末回向偈为译经论典常规回向体例，与诸经卷首归敬、卷尾回向相类。</li>
+</ul>
+<h3 id="历代诸说-6">历代诸说</h3>
+<p>〔待补：法藏《义记》释功德较量与回向；憨山《直解》；印顺《讲记》论此分结劝与全论旨归。核到原说后入栏；近代真伪之辨另置附录。〕</p>
+</main>
+  <div class="foot">润泽说 道可道之起信论 · 通释<br>一心开二门，真如与生灭；不觉还觉，信入修行</div>
+</div>
+<div id="progress"></div>
+<script>
+(function(){
+var INDEX = [{"t": "摩訶衍（mahāyāna）", "s": "因缘分", "href": "#第一节-因缘分"}, {"t": "信根", "s": "因缘分", "href": "#第一节-因缘分"}, {"t": "五分", "s": "因缘分", "href": "#第一节-因缘分"}, {"t": "修多羅（sūtra）", "s": "因缘分", "href": "#第一节-因缘分"}, {"t": "根行不等、受解缘别", "s": "因缘分", "href": "#第一节-因缘分"}, {"t": "法、义", "s": "立义分", "href": "#第二节-立义分"}, {"t": "众生心（一心）", "s": "立义分", "href": "#第二节-立义分"}, {"t": "心真如相／心生灭因缘相", "s": "立义分", "href": "#第二节-立义分"}, {"t": "体大", "s": "立义分", "href": "#第二节-立义分"}, {"t": "相大", "s": "立义分", "href": "#第二节-立义分"}, {"t": "用大", "s": "立义分", "href": "#第二节-立义分"}, {"t": "心真如门", "s": "解释分·显示正义", "href": "#第三节-解释分显示正义"}, {"t": "心生灭门", "s": "解释分·显示正义", "href": "#第三节-解释分显示正义"}, {"t": "阿梨耶识（阿赖耶识 · ālayavijñāna）", "s": "解释分·显示正义", "href": "#第三节-解释分显示正义"}, {"t": "本觉／始觉", "s": "解释分·显示正义", "href": "#第三节-解释分显示正义"}, {"t": "不觉", "s": "解释分·显示正义", "href": "#第三节-解释分显示正义"}, {"t": "三细相／六粗相", "s": "解释分·显示正义", "href": "#第三节-解释分显示正义"}, {"t": "熏习", "s": "解释分·显示正义", "href": "#第三节-解释分显示正义"}, {"t": "如来藏", "s": "解释分·显示正义", "href": "#第三节-解释分显示正义"}, {"t": "应身／报身", "s": "解释分·显示正义", "href": "#第三节-解释分显示正义"}, {"t": "我见（人我见）", "s": "解释分·对治邪执", "href": "#第四节-解释分对治邪执"}, {"t": "法我见（法执）", "s": "解释分·对治邪执", "href": "#第四节-解释分对治邪执"}, {"t": "邪执", "s": "解释分·对治邪执", "href": "#第四节-解释分对治邪执"}, {"t": "五阴（五蕴 · pañca-skandha）", "s": "解释分·对治邪执", "href": "#第四节-解释分对治邪执"}, {"t": "涅槃", "s": "解释分·对治邪执", "href": "#第四节-解释分对治邪执"}, {"t": "相待", "s": "解释分·对治邪执", "href": "#第四节-解释分对治邪执"}, {"t": "三发心", "s": "解释分·分别发趣道相", "href": "#第五节-解释分分别发趣道相"}, {"t": "正定聚", "s": "解释分·分别发趣道相", "href": "#第五节-解释分分别发趣道相"}, {"t": "三心", "s": "解释分·分别发趣道相", "href": "#第五节-解释分分别发趣道相"}, {"t": "四方便", "s": "解释分·分别发趣道相", "href": "#第五节-解释分分别发趣道相"}, {"t": "六度（波罗蜜 · pāramitā）", "s": "解释分·分别发趣道相", "href": "#第五节-解释分分别发趣道相"}, {"t": "三阿僧祇劫", "s": "解释分·分别发趣道相", "href": "#第五节-解释分分别发趣道相"}, {"t": "一切种智", "s": "解释分·分别发趣道相", "href": "#第五节-解释分分别发趣道相"}, {"t": "八相成道", "s": "解释分·分别发趣道相", "href": "#第五节-解释分分别发趣道相"}, {"t": "四信", "s": "修行信心分", "href": "#第六节-修行信心分"}, {"t": "五门", "s": "修行信心分", "href": "#第六节-修行信心分"}, {"t": "奢摩他（śamatha · 止）／毗钵舍那（vipaśyanā · 观）", "s": "修行信心分", "href": "#第六节-修行信心分"}, {"t": "真如三昧", "s": "修行信心分", "href": "#第六节-修行信心分"}, {"t": "一行三昧（法界一相三昧）", "s": "修行信心分", "href": "#第六节-修行信心分"}, {"t": "往生方便", "s": "修行信心分", "href": "#第六节-修行信心分"}, {"t": "六时忏悔", "s": "修行信心分", "href": "#第六节-修行信心分"}, {"t": "绍佛种", "s": "劝修利益分", "href": "#第七节-劝修利益分"}, {"t": "授记", "s": "劝修利益分", "href": "#第七节-劝修利益分"}, {"t": "法性功德", "s": "劝修利益分", "href": "#第七节-劝修利益分"}, {"t": "三宝种", "s": "劝修利益分", "href": "#第七节-劝修利益分"}, {"t": "回向", "s": "劝修利益分", "href": "#第七节-劝修利益分"}];
+var q = document.getElementById('q'), sr = document.getElementById('sr');
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function render(list){
+  if(!list.length){sr.innerHTML='<div class="none">无相近条目</div>';sr.hidden=false;return;}
+  sr.innerHTML=list.slice(0,40).map(function(x){return '<a href="'+x.href+'">'+esc(x.t)+'<span class="ss">'+esc(x.s)+'</span></a>';}).join('');
+  sr.hidden=false;
+}
+q.addEventListener('input',function(){
+  var v=q.value.trim().toLowerCase();
+  if(!v){sr.hidden=true;sr.innerHTML='';return;}
+  render(INDEX.filter(function(x){return x.t.toLowerCase().indexOf(v)>=0 || x.s.toLowerCase().indexOf(v)>=0;}));
+});
+document.addEventListener('click',function(e){if(!sr.contains(e.target)&&e.target!==q) sr.hidden=true;});
+var bar=document.getElementById('progress');
+function upd(){var h=document.documentElement;var p=h.scrollTop/(h.scrollHeight-h.clientHeight||1);bar.style.width=(p*100)+'%';}
+window.addEventListener('scroll',upd,{passive:true});upd();
+})();
+</script>
+</body>
+</html>
