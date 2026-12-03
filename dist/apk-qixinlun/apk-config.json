@@ -3,8 +3,8 @@
   "out": "daokedao-qixinlun",
   "package": "com.daokedao.qixinlun",
   "app_name": "道可道·起信论",
-  "version_code": 100,
-  "version_name": "0.1.0",
+  "version_code": 630,
+  "version_name": "0.6.3",
   "docs": "docs",
   "entry": "book.html",
   "copy_files": [
