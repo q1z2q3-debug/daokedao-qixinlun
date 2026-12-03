@@ -10,3 +10,6 @@ dist/*.apk
 *.idsig
 .debug.keystore
 .tmp-qx/
+
+# 注疏本地归档（可从 CBETA 重下，不入库）
+notes/commentary/
