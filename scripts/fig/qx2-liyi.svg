@@ -13,6 +13,7 @@
 <text x="210" y="225" font-size="12" fill="#25211D" text-anchor="middle" font-family="Noto Serif CJK SC, Noto Serif SC, Songti SC, serif">真如门</text>
 <rect x="460" y="196" width="180" height="48" fill="#F7F4EE" stroke="#7C6D5C" stroke-width="1.0"/>
 <text x="550" y="225" font-size="12" fill="#25211D" text-anchor="middle" font-family="Noto Serif CJK SC, Noto Serif SC, Songti SC, serif">生灭门</text>
+<line x1="380" y1="244" x2="380" y2="292" stroke="#DCD5C8" stroke-width="0.8" stroke-dasharray="3 3"/>
 <rect x="180" y="292" width="400" height="32" fill="#F7F4EE" stroke="#7C6D5C" stroke-width="1.0"/>
 <text x="380" y="313" font-size="10" fill="#25211D" text-anchor="middle" font-family="Noto Serif CJK SC, Noto Serif SC, Songti SC, serif">体大　真如平等，不增不减</text>
 <rect x="180" y="332" width="400" height="32" fill="#F7F4EE" stroke="#7C6D5C" stroke-width="1.0"/>
