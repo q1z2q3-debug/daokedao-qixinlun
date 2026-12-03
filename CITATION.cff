@@ -1,11 +1,11 @@
 cff-version: 1.2.0
 message: "若引用本书，请用下列格式。"
 title: "润泽说 道可道之起信论"
-abstract: "《大乘起信论》通释：以一心二门为纲，辨真如与生灭和合、无明熏习、不觉还觉，明四信五门与三发心位次。一卷七节七段体例，两译会勘并列，真伪考辨另置附录；母本内容成型、八图已配，诸说栏待注疏源回填，义理待作者定见复核。"
+abstract: "《大乘起信论》通释：以一心二门为纲，辨真如与生灭和合、无明熏习、不觉还觉，明四信五门与三发心位次。一卷七节七段体例，两译会勘并列，真伪考辨另置附录；母本内容成型、八图已配，七节历代诸说栏已据大正藏五部注疏回填，续藏与现代著述待核，义理待作者定见复核。"
 authors:
   - name: "润泽"
 date-released: 2026-12-03
-version: 0.4.1
+version: 0.5.0
 license: CC-BY-NC-SA-4.0
 repository-code: "https://github.com/q1z2q3-debug/daokedao-qixinlun"
 url: "https://q1z2q3-debug.github.io/daokedao-qixinlun/"
